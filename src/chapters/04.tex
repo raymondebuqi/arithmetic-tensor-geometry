@@ -1,0 +1,185 @@
+\Chap{The geometry of the spectrum}
+
+\Pair{A pair of sites can be tested by matrix rank. On a triangle we would like a single test that sees all three sides, adds on direct sums, and respects every local map. We shall first let a test tell us what the distances are. Only then shall we ask which tests realize a prescribed plane.}
+
+\Sec{The asymptotic spectrum}
+
+\Def{Spectral point}{Fix a field \(k\) and a finite set \(I\) of at least two sites. A spectral point assigns a number \(f(T)\in\R_{\ge0}\) to each tensor on \(I\). It preserves \(0,1\), satisfies \(X\le Y\Rightarrow f(X)\le f(Y)\), and obeys
+\[
+ f(X\oplus Y)=f(X)+f(Y),\qquad f(X\otimes Y)=f(X)f(Y).
+\]
+All such tests form the asymptotic spectrum \(\mathcal X_I(k)\).}
+
+\Pair{Every nontrivial cut gives a spectral point by flattening rank. For any spectral point, \(f(D_I(r))=r\), since the full diagonal is a direct sum of \(r\) units. Thus \(Q(T)\le f(T)\le R(T)\). The spectrum is compact for pointwise convergence. Indeed, in coordinate spaces the axioms define a closed subset of the compact product \(\prod_T[0,R(T)]\), by the product compactness theorem.}
+
+\Thm{Strict comparison}{Let \(X,Y\ne0\). If \(f(X)<f(Y)\) for \emph{every} \(f\in\mathcal X_I(k)\), some integer \(C\ge1\) satisfies
+\[
+ X^{\otimes n}\le D_I(C)\otimes Y^{\otimes n}\qquad(n\ge1).
+\]
+This deep input from Strassen's theory is proved in \src{E}{Lemma~2.2}.}
+
+\Cor{Weak comparison}{For \(X,Y\ne0\), \(f(X)\le f(Y)\) throughout the spectrum if and only if the displayed restriction holds with \(C=C_n\) and \(\log C_n=o(n)\).}
+
+\Proof{Apply \(f\), take \(n\)-th roots, and use \(C_n^{1/n}\to1\) to obtain the spectral inequalities. Conversely, let \(C_n\) be the least admissible integer, finite by the rank bound. For fixed \(m\ge1\), compare \(X^{\otimes m}\) strictly with \(D_I(2)\otimes Y^{\otimes m}\). Writing \(n=jm+r\), \(0\le r<m\), we get
+\[
+ C_n\le C(m)\,2^j R(X)^r .
+\]
+Thus \(\limsup_n n^{-1}\log C_n\le 1/m\) for every \(m\).}
+
+\Rem{Extending the field}{For \(k\subseteq K\), each spectral point over \(K\) restricts to one over \(k\). The converse extension is possible too, by \src{E}{Lemma~2.3}. In particular the same test values can be kept \emph{simultaneously} on all rational tensors when passing to complex scalars. The statement concerns the exact restriction order.}
+
+\Sec{Distances and changes of scale}
+
+\Def{Price and placement}{For \(a>0\) put \(H(T)=a\log f(T)\) on nonzero tensors, with \(H(0)=-\infty\). We call \(H\) a spectral functional of scale \(a\). A placement \(x\) assigns the factors of \(T\) to sites. In \(H(T;x)\) we group factors at the same site and insert the scalar \(1\) at unused sites. For \(\varnothing\ne S\subseteq I\) put
+\[
+ \delta(S)=H(D_S(2)),\qquad d(u,v)=\delta(\{u,v\}).
+\]}
+
+\Prop{Transport}{We have \(\delta(I)=a\), \(H(D_S(q))=\delta(S)\log q\) for \(q\ge1\), and \(d\) is a pseudometric. If the factors of \(T\ne0\) have dimensions \(q_i\), then
+\[
+ \abs{H(T;x)-H(T;y)}\le\sum_i d(x_i,y_i)\log q_i.
+\]}
+
+\Proof{For \(m=\lfloor n\log q\rfloor\), the diagonal of size \(q^n\) lies between those of sizes \(2^m\) and \(2^{m+1}\) in restriction order. Take prices, divide by \(n\) and pass to the limit. A singleton costs zero. Contracting two binary wires at their common end gives the triangle inequality. Finally a wire \(B_{x_i y_i}(q_i)\) transports factor \(i\) by contracting its old index with one end. Sum the costs and reverse the journey.}
+
+\Pair{A diagonal supplies a wire between any two readers by summing out the other indices. Conversely, binary wires on a tree joining \(S\) supply \(D_S(2)\) by enforcing equality at each vertex. Hence
+\[
+ \operatorname{diam} S\le\delta(S)\le\sum_{uv\text{ in the tree}}d(u,v).
+\]
+For a cut rank with \(a=1\), all sites on one side have distance zero from each other. Identifying sites at distance zero leaves just two points at distance one. Transport guarantees that this quotient preserves every price.}
+
+\Lem{Normalization on a subset}{Evaluate tensors on \(\varnothing\ne S\subseteq I\) by padding with trivial factors. If \(\delta(S)>0\), then \(f_S(T)=2^{H(T)/\delta(S)}\) is a spectral point on \(S\). If \(\delta(S)=0\), every nonzero tensor on \(S\) costs zero.}
+
+\Proof{For zero scale, bound the tensor by a diagonal on \(S\). Otherwise write \(e=\delta(S)/a\). The only issue is additivity, since \(\oplus_S\) leaves the padded slots untouched. In \((U\oplus_S V)^{\otimes n}\) collect the words with \(j\) letters \(U\). Local permutations identify their block with
+\[
+ D_S\bigl(\tbinom nj\bigr)\otimes U^{\otimes j}\otimes V^{\otimes(n-j)}.
+\]
+Its \(f\)-value is \(b_j^e\), where \(b_j=\binom nj f_S(U)^j f_S(V)^{n-j}\). Projection selects a block. The sum of all blocks is a restriction of their direct sum on \(I\). With \(M=\max_j b_j\) this gives
+\[
+ M^e\le f(U\oplus_S V)^n\le(n+1)M^e.
+\]
+Also \(M\le(f_S(U)+f_S(V))^n\le(n+1)M\). Taking roots and passing to the limit proves additivity.}
+
+\Def{Spectral space}{A spectral space is a metric space with prices for all finite placements over \(k\). On each finite set \(S\) of positive diameter the prices come from one spectral point at scale \(\delta(S)\). Binary wires cost their distances, nonzero tensors at a single site cost zero, and inserting trivial factors preserves prices. The last condition is called compatibility.}
+
+\Pair{A single finite spectral point now gives a spectral space on its metric quotient. Transport lets us move all factors in a zero-distance class to one representative. The normalization lemma supplies the spectral point on every set of representatives. For \(S\subseteq I\) of positive diameter the change of scale reads \(f_I(T\otimes1)=f_S(T)^{\delta(S)/\delta(I)}\).}
+
+\Cor{The sum bound}{Let \(T_1,\ldots,T_m\) have common output spaces on \(S\). Then
+\[
+ H\Big(\sum_{j=1}^m T_j\Big)\le\max_j H(T_j)+\delta(S)\log m.
+\]}
+
+\Proof{For positive scale, fold the blocks of the direct sum into the outputs. This bounds the \(f_S\)-value by \(\sum_j f_S(T_j)\le m\max_j f_S(T_j)\). Take scaled logarithms. At zero scale check directly. Crucially, each construction can discard its own auxiliary sites before we form the sum.}
+
+\Sec{Which distances occur?}
+
+\Pair{A geodesic from \(u\) to \(v\) is a path \(\gamma\) on \([0,1]\) satisfying \(d(\gamma(s),\gamma(t))=|s-t|d(u,v)\), with the indicated endpoints. A space is geodesic if every pair admits such a path. We call an isometric copy of an entire \(\R^d\) a \emph{flat}. Realizing four corners at the right distances and realizing a whole plane of prices are different requirements.}
+
+\Thm{Geodesic geometry}{Every spectral space extends, preserving prices, to a complete geodesic spectral space. Along simultaneous geodesics \(x_i(t)\), \(H(T;x(t))\) is convex for each \(T\ne0\). The extension is \(\mathrm{CAT}(0)\), meaning that distances on the sides of a geodesic triangle are at most their Euclidean comparison distances. In particular a midpoint \(m\) of \(x,y\) satisfies
+\[
+ d(z,m)^2\le \tfrac12 d(z,x)^2+\tfrac12 d(z,y)^2-\tfrac14 d(x,y)^2.
+\]
+We use \src{E}{Prop.~3.3, Cor.~3.4, Thm.~4.3} without proof.}
+
+\Ex{Four sites that fail}{Consider four cyclically ordered sites with consecutive distances \(1\) and opposite distances \(2\). With \(x,y\) opposite, either remaining vertex \(z\) satisfies \(d(z,m)^2\le1-1=0\). They would coincide. These distances are the sum of the two coordinate cut metrics on \(\{0,1\}^2\). Adding legitimate cut distances can thus take us outside spectral geometry.}
+
+\Thm{Euclidean realization}{Over any field \(k\), every real Hilbert space admits a compatible system of prices realizing its metric. One can choose it invariant under isometries and positively homogeneous in the placement, \(H(T;tx)=tH(T;x)\) for \(t\ge0\), \(T\ne0\). This is an existence theorem, \src{E}{Thms.~1.1, 1.2}.}
+
+\Pair{The hardest step is the existence of flats in unbounded dimensions. The proof in \src{E}{Parts II and III} assumes a largest dimension, rules out even sufficiently accurate larger cubes, and uses this obstruction to compress certain tensor networks. A network made to evaluate the compressed computation then forces a contradiction. Nonpositive curvature alone would allow a tree, so it cannot by itself supply a plane.}
+
+\Thm{Flat diagonal law}{In \emph{every} spectral system on a Euclidean flat, for each finite nonempty \(S\) and integer \(q\ge1\),
+\[
+ H(D_S(q))=w(S)\log q.
+\]
+The same holds inside any isometrically embedded convex Euclidean region. See \src{E}{Thm.~5.3} and \src{T}{Thm.~4.2}. We prove the whole-plane case below.}
+
+\Ex{The price of alternatives}{Suppose \(D_S(2^{20})\) on a unit equilateral triangle is a sum of eight outputs of wire networks. Each network may use its own auxiliary points in the plane. If \(L\) is the largest total wire cost among them, then \(30\le L+\tfrac32\log 8\), so \(L\ge25.5\). With unit edges and integer numbers of bits, some network needs at least \(26\) bits of wire capacity. The estimate does not construct such a network.}
+
+\Sec{Why half the perimeter?}
+
+\Pair{We give a planar argument using edge vectors. It uses joint convexity and one further algebraic input. A label is \emph{readable} at the sites of \(A\) if their local spaces split into \(q\) blocks each and all nonzero coefficients have matching block numbers there. Appending a copy at \(z\) means adjoining \(e_j\) at \(z\) to the part with common number \(j\).}
+
+\Lem{Copying a readable label}{If \(T'\) is obtained from \(T\ne0\) by this operation, \(A\ne\varnothing\), then
+\[
+ H(T')-H(T)\le\bigl(\delta(A\cup\{z\})-\delta(A)\bigr)\log q .
+\]
+Apply \src{E}{Prop.~5.2} after exposing each block number as a separate index by a local embedding with a left inverse. If $z\in A$, copying and deleting locally give equality. Consequently, if \(A\cap B\ne\varnothing\),
+\[
+ \delta(A\cup B)+\delta(A\cap B)\le\delta(A)+\delta(B).
+\]}
+
+\Pair{Indeed, start with the diagonal on \(A\), designating \(A\cap B\) as readers. Add the sites of \(B\setminus A\) one at a time, enlarging the designated set at each step. The bounds on the increments telescope to \(\delta(B)-\delta(A\cap B)\).}
+
+\Lem{Three readers}{For any three distinct sites \(a,b,c\) of a spectral space,
+\[
+ 2\delta(\{a,b,c\})\le d(a,b)+d(b,c)+d(c,a).
+\]}
+
+\Proof{Take arbitrarily large \(N\) and \(B\subseteq\{1,\ldots,N\}\) with \(|B|=N^{1-o(1)}\) such that \(u+v=2w\) in \(B\) implies \(u=v=w\). Exercise \hyperlink{ex:4.3}{4.3} constructs such a sequence. Give the three edges independent labels \(i,j,k\) in \(\{1,\ldots,3N\}\). At the three vertices project onto the pairs satisfying, respectively,
+\[
+ j-i\in B,\qquad k-j\in B,\qquad k-i\in\{2w:w\in B\}.
+\]
+Survivors have \(j-i=k-j\). Any one local pair determines the whole triple, so local relabeling yields a diagonal. It has size at least \(N|B|\) by taking \(i\le N\) and any common difference in \(B\). Compare prices and use \(\log(N|B|)/\log(3N)\to2\).}
+
+\diagram{
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3.15,0);
+\coordinate (C) at (1.575,1.85);
+\draw[sea,thick] (A)--node[below,ink] {\(j\)}(B)--node[above right,ink] {\(k\)} (C)--node[above left,ink] {\(i\)} cycle;
+\foreach \P in {A,B,C}{\fill[sea] (\P) circle (2pt);}
+\node[below left] at (A) {\(\scriptstyle j-i\in B\)};
+\node[below right] at (B) {\(\scriptstyle k-j\in B\)};
+\node[above] at (C) {\(\scriptstyle k-i\in 2\cdot B\)};
+\draw[->,clay,thick] (4.05,.84)--(5.15,.84);
+\node[align=center] at (7.60,.84) {\(\displaystyle (i,j,k)=(i,i+u,i+2u)\)\\[4pt]\(\displaystyle u\in B\)};
+\end{tikzpicture}}{Each vertex sees only two integers. Here \(2\cdot B=\{2u:u\in B\}\).}
+
+\Pair{\textbf{Reduction to homogeneity.} On a whole plane, translating all factors along a line gives a convex function of displacement, bounded above by the cost of moving all factors to the first. Thus prices are translation invariant. For fixed \(T\ne0\), convexity and \(H(T;0)=0\) make \(H(T;tx)/t\) nondecreasing for \(t>0\). Transport bounds it above. Its limits at zero and infinity each define homogeneous systems. Indeed wire distances persist, and on every finite set of positive diameter the rescaled \(\delta\) stays between the diameter and a tree length. Normalization and passage to the limit preserve all spectral axioms. It suffices to get the same answer in both systems.}
+
+\Pair{\textbf{Convex hulls.} Append one more factor to a diagonal. At each old site one can copy it locally, and anywhere one can delete it with the all-ones covector. Convexity in its position now makes the increment zero throughout the hull. Write \(\delta(K)\) for the value on the vertices of a convex polygon \(K\), allowing segments and points. Write \(K+L=\{x+y:x\in K,y\in L\}\). In a homogeneous system,
+\[
+ \delta(K+L)\le\delta(K)+\delta(L).
+\]
+Indeed, index the diagonal's factors by vertex pairs \((x,y)\). Interpolate from \(x\) to \(y\) at time \(1/2\), then dilate by two.}
+
+\Lem{Adding a segment or a triangle}{In a homogeneous system on the plane, for every convex polygon \(K\) and every segment or triangle \(L\), \(\delta(K+L)=\delta(K)+w(L)\).}
+
+\Proof{By translation take \(L=[0,v]\) in the segment case. Stack copies of the vertex set of \(K\) at offsets \(0,v,\ldots,mv\). Each new pair of consecutive layers overlaps the previous stack in at least one layer. The copying lemma and translation invariance give
+\[
+ m\norm{v}\le\delta(K+[0,mv])
+ \le\delta(K)+m\bigl(\delta(K+L)-\delta(K)\bigr).
+\]
+Divide by \(m\) and pass to the limit. Subadditivity gives the opposite bound.
+
+For a triangle \(L\), \(L+(-L)\) is the sum of the three segments from zero to its oriented edge vectors. Their subset sums are zero and the six vertex differences. Adding these segments therefore costs \(2w(L)\). Adding \(L\) and then \(-L\) costs at most \(w(L)\) at each step by the three-reader lemma and subadditivity. Both steps must attain their bounds.}
+
+\Proof{\emph{Conclusion of the flat diagonal law in the plane.} Traverse a convex polygon counterclockwise. Its edge vectors sum to zero, so zero lies in the convex hull of their unit directions. Some two or three directions already have this property. To see this, in any convex representation with more than three positive weights, perturb the weights along an affine dependence until one vanishes. These selected directions form a closed segment traversed both ways or a triangle with positive edge lengths. Multiply these lengths by the largest common factor that fits the available edges, subtract, and repeat. The remaining vectors still sum to zero.
+
+This decomposes the polygon, up to translation, as a Minkowski sum of segments and triangles. Indeed, the face maximizing a linear form on a sum is the sum of the maximizing faces. Thus parallel edge lengths add in each outward normal direction, and the ordered edges determine the polygon up to translation. Apply the lemma successively, starting with a point. As \(w\) adds under Minkowski sums by the maximum formula, we obtain \(\delta(K)=w(K)\). The two limiting systems agree, and the scaling rule gives all \(q\).}
+
+\Cor{The exact triangle rate}{Let \(L_n\) be the minimum total number of wire bits on the three unit edges needed to produce \(D_{\{a,b,c\}}(2^n)\) by a single restriction. Then \(L_n/n\to3/2\).}
+
+\Proof{Euclidean realization and the flat diagonal law give \(L_n\ge3n/2\). In the three-reader proof, supply \(\lceil\log(3N)\rceil\) bits on each edge and project to \(3N\) labels. The construction yields at least \(\lfloor\log(N|B|)\rfloor\) shared bits. Their cost per bit tends to \(3/2\) along this sequence. Tensoring two constructions gives \(L_{m+n}\le L_m+L_n\), so Fekete's lemma gives the limit for all \(n\).}
+
+\Pair{For a product \(Y\) of shared labels this proves \(H(Y)=w(Y)\) on the plane. For a general tensor the theorem makes no uniqueness assertion. A later comparison will take a supremum over systems. Even a tiny perturbation can increase matrix rank, so the exact argument alone gives no stability estimate.}
+
+\Ex{Revisiting the equal ranks}{On the unit equilateral triangle compare $U_d,Y_d$ of Chapter~2. For every ordinary planar system the sum rule gives
+\[
+ H(U_d)\le\log(d-1)+\tfrac32\log3,\qquad H(Y_d)=\tfrac32\log d.
+\]
+At $d=64$ the upper bound is less than $6+2.38=8.38$, while the right side is $9$. Hence $Y_{64}\nleq U_{64}$ although no cut detects this. Contracting the first leg against $e_0^*$ recovers a wire, so $H(U_d)\ge\log(d-1)$. The gap grows as $\tfrac12\log d+O(1)$.}
+
+\Sec{Exercises}
+
+\Prob{Prove that \(\lim_n R(T^{\otimes n})^{1/n}=\max_f f(T)\). If \(Q(T)\ge2\), also prove \(\lim_n Q(T^{\otimes n})^{1/n}=\min_f f(T)\). Use strict comparison after fixing a block length.}
+
+\Prob{For an equilateral triangle \(I\) of side one, let \(S\) be one edge's endpoints. Compute \(f_I(D_S(8))\) and \(f_S(D_S(8))\) in a Euclidean system. Determine the cost of appending a copy of the same label at the third vertex.}
+
+\Prob{Construct the sets used in the three-reader lemma. Take \(r\) digits from \(0,\ldots,r-1\) in base \(2r\), and select digit vectors having a common squared Euclidean norm. Why can there be no nonconstant three-term arithmetic progression?}
+
+\Prob{Suppose \(T\) has a readable label on \(A\), with nonzero pieces \(T_j\). For any probability vector \(p\) on these pieces show
+\[
+ H(T)\ge\sum_j p_jH(T_j)-\delta(A)\sum_{p_j>0}p_j\log p_j.
+\]
+First take rational \(p\) and retain words with prescribed frequencies in \(T^{\otimes n}\). See \src{T}{Cor.~4.1}.}

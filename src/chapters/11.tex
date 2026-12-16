@@ -1,0 +1,155 @@
+\Chap{Two families with exact formulas}
+
+\Pair{Given the entries of a tensor, can we find its price without constructing a spectral point? Two answers use the same geometric operation. Project all sites in a common random direction. For an abelian code, count states across each threshold. For a determinant, choose a basis of largest weight. The two probability laws and the quantities being computed are different.}
+
+\Sec{An abelian code at a cut}
+
+\Def{Code tensor}{Let \(A_i\) be finite abelian groups indexed by a finite nonempty set \(I\). A code is a subgroup \(C\le\prod_{i\in I}A_i\). Over any field \(k\) form
+\[
+ T_C=\sum_{c\in C}\bigotimes_{i\in I} e_{c_i},\qquad e_a\in k^{A_i}\quad(a\in A_i).
+\]
+Group operations select entries of the array. The entries themselves are zeros and ones in \(k\). For \(S\subseteq I\) write \(S^c=I\setminus S\) and let \(\pi_S\) retain the coordinates in \(S\).}
+
+\Prop{Counting states}{The flattening rank across \(S\mid S^c\) is
+\[
+ r_{T_C}(S)=\frac{|\pi_S C|\,|\pi_{S^c}C|}{|C|}.
+\]
+This includes the trivial cuts. The formula also holds for a translate of \(C\).}
+
+\Proof{Write a codeword as \((u,v)\). Set \(B=\{v:(0,v)\in C\}\). If row \(u\) contains a one in column \(v_0\), its support is exactly \(v_0+B\), by subtraction and addition in \(C\). These cosets are equal or disjoint. One row from each distinct coset gives independent rows, since each has a column unseen by the others. All other nonzero rows repeat one of these. The cosets cover \(\pi_{S^c}C\), and counting the words row by row gives \(|C|=|\pi_S C|\,|B|\). Thus the rank is \(|\pi_{S^c}C|/|B|\). Translation only permutes local bases.}
+
+\Thm{Gaussian cuts for codes}{Place coordinate \(i\) at \(x_i\in\R^d\). Every ordinary spectral system on the whole flat gives the same price for \(T_C\) and its translates. With \(g\sim N(0,I_d)\) and \(S_t=\{i:g\cdot x_i>t\}\), the formula of \src{T}{Thm.~A.1} is
+\[
+ H(T_C;x)=J(T_C)=
+ \frac{\sqrt{2\pi}}{2}\,\E_g\int_{\R}\log r_{T_C}(S_t)\,dt.
+\]
+Here \(J\) is the cut integral of Chapter 3.}
+
+\Pair{For the diagonal subgroup of a cyclic group of order \(q\) repeated at every site, every proper nonempty cut has rank \(q\). Thus the answer is \(w(\{x_i\})\log q\), with \(w=\Delta\) the normalized mean width. The novelty is that a code may impose several overlapping equations on the same symbols.}
+
+\Sketch{We derive the cut formula from the projection-order theorem \src{T}{Prop.~A.5}. Write \(h(S)=\log|\pi_S C|\). Read the symbols in decreasing order of \(u_i=g\cdot x_i\), breaking ties arbitrarily. If \(P_i\) is the set of predecessors of \(i\), put \(a_i=h(P_i\cup\{i\})-h(P_i)\). Given a feasible prefix, the possible next symbols form a coset of a fixed subgroup, so there are \(2^{a_i}\) choices. The cited theorem, proved by copying the code to translates of a large polytope, gives
+\[
+ H(T_C;x)=\sqrt{2\pi}\,\E_g\sum_i a_i u_i .
+\]
+To see the cut appear, put \(l=\min_i u_i,\ b=\max_i u_i\). Since \(\sum_{u_i>t}a_i=h(S_t)\), integrating yields
+\[
+ \sum_i a_i u_i=l h(I)+\int_l^b h(S_t)\,dt .
+\]
+Add the same identity for \(-g\). The two constant terms give \(-(b-l)h(I)\), and the new cuts are complementary except at finitely many thresholds. The combined integrand is \(h(S_t)+h(S_t^c)-h(I)=\log r_{T_C}(S_t)\). Gaussian symmetry now supplies the factor \(1/2\).}
+
+\Sec{Four symbols on a rectangle}
+
+\Ex{Any two symbols suffice}{Take a rectangle with sides \(a,b>0\). In cyclic order place the four symbols of
+\[
+ C=\{(u,v,u+v,u-v):u,v\in\F_3\}.
+\]
+The coefficient field \(k\) is still arbitrary. Any two of the four linear forms are independent over \(\F_3\), so a single coordinate takes three values and any pair determines the word. As \(|C|=9\), the cut ranks for one, two and three coordinates are \(3,9,3\).}
+
+\diagram{
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[sea,thick] (0,0) rectangle (3.3,1.8);
+\draw[clay,densely dashed] (0,0)--(3.3,1.8) (0,1.8)--(3.3,0);
+\foreach \x/\y in {0/0,0/1.8,3.3/0,3.3/1.8}{\fill[sea] (\x,\y) circle (2pt);}
+\node[below] at (0,0) {\(u\)};
+\node[below] at (3.3,0) {\(v\)};
+\node[above] at (0,1.8) {\(u-v\)};
+\node[above] at (3.3,1.8) {\(u+v\)};
+\begin{scope}[shift={(5,0)}]
+\draw[->,ink] (-.15,0)--(6.3,0) node[right] {\(t\)};
+\draw[fill=mist,draw=none] (0,0)--(0,.8)--(1.45,.8)--(1.45,1.6)--(4.35,1.6)--(4.35,.8)--(5.8,.8)--(5.8,0);
+\draw[sea,very thick] (0,0)--(0,.8)--(1.45,.8)--(1.45,1.6)--(4.35,1.6)--(4.35,.8)--(5.8,.8)--(5.8,0);
+\draw[ink] (0,0)--(5.8,0);
+\foreach \x/\i in {0/1,1.45/2,4.35/3,5.8/4}{\node[below] at (\x,0) {\(y_{\i}\)};}
+\node at (.72,.4) {\(1\)};
+\node at (2.9,.78) {\(2\)};
+\node at (5.07,.4) {\(1\)};
+\end{scope}
+\end{tikzpicture}}{The right-hand graph shows \(\log r_{T_C}(S_t)/\log 3\) for one generic projection.}
+
+\Pair{Write the sorted projections as \(y_1\le y_2\le y_3\le y_4\). The area in the diagram is \(y_4+y_3-y_2-y_1\). After translation the unsorted list is \(0,A,B,A+B\), where \(A=ag_1,\ B=bg_2\). Reflecting either coordinate merely translates the list, so the area is
+\[
+ 2\max(|A|,|B|)=|A+B|+|A-B|.
+\]
+Both terms are absolute values of centered normal variables of standard deviation \(\sqrt{a^2+b^2}\). Using \(\E|g_1|=\sqrt{2/\pi}\) gives
+\[
+ H(T_C;x)=2\sqrt{a^2+b^2}\log 3.
+\]}
+
+\Pair{The answer equals the price of two independent ternary wires on the diagonals. A cut grouping opposite corners together sees a difference. It gives rank \(9\) for the code and \(1\) for the wires. No line strictly separates the two pairs of opposite corners. Thus the Gaussian integral never samples this cut.}
+
+\Sec{Scored exterior powers}
+
+\Pair{Suppose we must choose a basis \(n\) times from the same list of columns. A record tells us how often each column was used, while concealing the order of the choices. A determinant records all compatible choices with signs. We ask how large the resulting price can be if each use of a column also earns a prescribed score.}
+
+\Def{Degree sector}{Let \(v_1,\ldots,v_s\) span \(V=k^r\), with \(s\ge1\). Label the \(n\) copies of \(V\) by colors \(j\in[n]\). A basis of \(\bigwedge^a k^n\) consists of the ordered wedges \(e_{j_1}\wedge\cdots\wedge e_{j_a}\), \(j_1<\cdots<j_a\). Thus one basis index is an \(a\)-element subset of \([n]\). For \(0\le k_i\le n\) define \(T_n(\mathbf k)\) in \(\bigotimes_i\bigwedge^{k_i}k^n\) by
+\[
+ (T_n(\mathbf k))_{S_1,\ldots,S_s}
+   =\det[\,v_i\otimes e_j:\ j\in S_i,\ 1\le i\le s\,].
+\]
+Here \(|S_i|=k_i\), the columns are ordered lexicographically by \((i,j)\), and the determinant uses the standard tensor product basis of \(V\otimes k^n\). Set the entry to zero unless \(\sum_i k_i=rn\).}
+
+\Pair{Group the columns by color. The determinant splits, up to sign, into \(n\) determinants precisely when each color supplies \(r\) columns. Any other allocation is singular. Hence a coefficient is nonzero exactly when each color selects a basis. For this calculation only we use natural logarithms, as in \src{T}{Appendix B}. At positions \(x_i\in\R^d\) with scores \(t_i\in\R\), put
+\[
+ M_n=\max_{T_n(\mathbf k)\ne0}
+ \left((\ln 2)H(T_n(\mathbf k);x)+\sum_i t_i k_i\right),
+ \qquad \Delta_x=w(\{x_i\}).
+\]}
+
+\Thm{A random maximum-weight basis}{Let \(Z\in\R^d\) have the rotation-invariant law whose projection onto every unit vector \(u\) satisfies
+\[
+ \Pr(u\cdot Z>z)=(1+e^z)^{-1},\qquad z\in\R.
+\]
+Take \(Z=0\) if \(d=0\). Over any field, on every whole Euclidean spectral flat, \src{T}{Thm.~B.1, Lemma~B.2} gives
+\[
+ F=\lim_{n\to\infty}\frac{M_n}{n}
+   =\E\max_{B\text{ a basis}}\sum_{i\in B}(t_i+x_i\cdot Z),
+ \qquad 0\le nF-M_n\le s\Delta_x\ln(n+1).
+\]
+A basis here is a set of column indices. All weights use the same \(Z\).}
+
+\Pair{The projection law is logistic. One realization in \src{T}{\S B.4} is \(Z=(2\sum_{j\ge1}E_j/j^2)^{1/2}g\), with \(g\) standard Gaussian and the \(E_j\) independent exponential variables of mean one, independent of \(g\). A single random scale multiplies every coordinate.}
+
+\Prop{The finite-length estimate}{Existence of the limit and the error bound in the theorem follow from the sum bound of Chapter 4, without identifying the limit with an expectation.}
+
+\Proof{Prescribe the degrees in two disjoint consecutive blocks of \(n,m\) colors. Local projections impose these degrees within the total sector. After grouping columns by block we obtain the product of the two sectors up to a fixed sign. Indeed each crossing count depends only on the block degrees. Thus \(M_{n+m}\ge M_n+M_m\). The dimensions \(\binom n{k_i}\le2^n\) and the transport bound give \(M_n=O(n)\) for fixed data, so Fekete's lemma gives \(F=\sup_n M_n/n\).
+
+Conversely, split a maximizing sector on \(jn\) colors into \(j\) blocks of \(n\) colors. There are at most \((n+1)^{sj}\) tables of block degrees. The corresponding tensors sum to the sector, and each nonzero term is a product as above. Its total score is fixed by the sector. The sum bound in natural units gives \(M_{jn}\le jM_n+sj\Delta_x\ln(n+1)\). Divide by \(j\) and let \(j\to\infty\).}
+
+\Sec{Two columns and the logistic law}
+
+\Prop{Two nonzero columns of rank one}{For \(s=2,\ r=1,\ v_1,v_2\ne0\) and \(a=\norm{x_1-x_2}>0\), the theorem holds with the sharper bound
+\[
+ F=a\ln(e^{t_1/a}+e^{t_2/a}),\qquad
+ 0\le nF-M_n\le a\ln(n+1).
+\]}
+
+\Proof{Column one takes a subset \(S\) of \(k\) colors. Column two must take its complement. Thus the sector is a permutation matrix with nonzero weights, of rank \(\binom nk\) in every characteristic. By matrix reduction a nonzero two-site tensor \(T\) has price \(a\log(\rk T)\). Exponentiating the maximum gives
+\[
+ e^{M_n/a}=\max_{0\le k\le n}
+ \binom nk e^{kt_1/a} e^{(n-k)t_2/a}.
+\]
+The sum of these terms is \((e^{t_1/a}+e^{t_2/a})^n\), between the maximum and \(n+1\) times the maximum. Taking logarithms proves the limit and bound.
+
+For the expectation subtract the common random term \(x_2\cdot Z\), of mean zero. Set \(U=(x_1-x_2)\cdot Z/a\) and \(z=(t_2-t_1)/a\). Integrating the tail of the positive part gives
+\[
+ \E\max(t_1+aU,t_2)
+ = t_2+a\int_z^\infty\frac{du}{1+e^u}
+ = t_2+a\ln(1+e^{-z})=F.
+\]
+This identifies the law behind the binomial calculation.}
+
+\Pair{If the sites coincide, all nonzero sectors cost zero, and \(F=\max(t_1,t_2)\) in rank one with both columns nonzero. If there is a unique column basis \(B\), every color must use it. There is only one nonzero sector, a simple tensor, so \(M_n=n\sum_{i\in B}t_i\). Centering \(Z\) gives the same expectation. This covers all remaining two-column cases.}
+
+\Ex{A finite deficit}{Take two equal nonzero columns, unit distance and scores zero. At \(n=4\) the five ranks are \(1,4,6,4,1\). Thus \(M_4=\ln 6\), whereas \(4F=\ln 16\). The discrepancy is the logarithm of the ratio of the sum to its largest term.}
+
+\Pair{The two calculations give a useful test of what the geometry remembers. The rectangle has cuts invisible to a linear projection, yet its entire spectral price is recovered from the visible cuts. For exterior powers the quantity recovered is a limit after maximizing over sectors. In both calculations it matters that every site is tested by the same projection.}
+
+\Sec{Exercises}
+
+\Prob{Let \(A\) be a finite abelian group of order \(q\) and \(m\ge2\). Compute the price of the tensor defined by \(c_1+\cdots+c_m=b\) in \(A\) at arbitrary sites \(x_1,\ldots,x_m\), even when the coefficient field has characteristic dividing \(q\).}
+
+\Prob{Show that neither of the two rectangle tensors of Section 11.2 is a restriction of the other. Use the ranks at single vertices as well as the cut grouping opposite corners.}
+
+\Prob{With two nonzero columns of rank one, take \(a=1,\ t_1=\ln 3,\ t_2=0\). Determine the maximizing \(k\) at \(n=7\), and find the limiting proportion \(k/n\) for arbitrary \(n\to\infty\).}
+
+\Prob{For fixed real weights, scan the columns from largest weight to smallest and keep a column exactly when it increases the span. Prove that the result maximizes basis weight, even with negative weights. Apply this to \(e_1,e_2,e_1+e_2,e_1\) with weights \(4,-1,2,5\).}

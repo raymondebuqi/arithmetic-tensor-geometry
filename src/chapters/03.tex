@@ -1,0 +1,63 @@
+\Chap{Width and the cost of a label}
+\Pair{On a line the distance between two points equals the length of the set of thresholds separating them. A change of viewpoint turns this elementary observation into a rule for pricing many labels at once. First project onto a line, then integrate over the threshold, and finally average over projections.}
+
+\Sec{One projection}
+\Pair{Place the sites at points of $\R^k$, grouping coincident factors. For a vector $g$, put $A_t=\{x:g\cdot x>t\}$. If $x_1,\ldots,x_m$ are ordered by increasing projection $s_j=g\cdot x_j$, then for a nonzero tensor $T$,
+\[
+ \int_{\R}\log r_T(A_t)\,dt
+   =\sum_{j=1}^{m-1}(s_{j+1}-s_j)\log r_T(\{x_1,\ldots,x_j\}).
+\]
+The integrand is constant between consecutive projections. Ties cost zero, and complementary cuts have the same rank.}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[->,ink](-.55,0)--(9,0)node[right]{$g$};
+\fill[mist] (0,-.19)rectangle(7.4,-.04);
+\draw[sea,very thick](0,1)--(2.2,2.15)--(5.5,1.65)--(7.4,.64)--cycle;
+\foreach \x/\y/\z in {0/1/a,2.2/2.15/b,5.5/1.65/c,7.4/.64/d}{
+\draw[densely dotted,lightink] (\x,0)--(\x,\y);
+\fill[ink] (\x,\y) circle(2pt) node[above=2pt]{$\z$};\fill[sea] (\x,0) circle(1.6pt);}
+\draw[clay,thick,dashed](3.77,-.3)node[below]{$t$}--(3.77,2.55);
+\draw[<->,sea] (0,-.85)--node[below]{$\max g\cdot x-\min g\cdot x$}(7.4,-.85);
+\end{tikzpicture}}{For a common label the cut contributes precisely on the shaded interval.}
+\Ex{A nonuniform line}{Take sites $0,1,4$ with a binary wire from $0$ to $1$ and a label of size four shared by all three. For $g=1$ the first interval sees three bits and the second sees two. The integral is $1\cdot3+3\cdot2=9$. Counting by labels gives the same number, $1\cdot1+4\cdot2$.}
+
+\Sec{Gaussian width}
+\Def{Normalized mean width}{Let $g$ have $k$ independent real standard normal coordinates. For a nonempty finite set $S\subset\R^k$ write $h_S(g)=\max_{x\in S}g\cdot x$ and define
+\[
+ w(S)=\Delta(S)=\sqrt{2\pi}\,\E h_S(g)
+   =\frac{\sqrt{2\pi}}2\,\E\bigl[h_S(g)+h_S(-g)\bigr].
+\]
+The last identity uses symmetry. The sum inside the expectation is the projected range.}
+\Prop{Normalization and invariance}{Width is unchanged by translations, orthogonal maps or passage to the convex hull. It is monotone under inclusion, scales by $t$ under dilation by $t\ge0$, and adds under Minkowski sums. A segment has its usual length.}
+\Proof{Translation adds a mean-zero linear form to $h_S$. The density of $g$ depends only on $\norm g$. Linear forms attain the same maximum on a set and its convex hull. For $A+B=\{a+b:a\in A,b\in B\}$ the two choices are independent, so $h_{A+B}=h_A+h_B$. Inclusion and dilation follow from the maximum. For endpoints $a,b$, the range is distributed as $\norm{a-b}|Z|$ with $Z$ standard normal, and
+\[
+ \E|Z|=\frac{2}{\sqrt{2\pi}}\int_0^\infty u e^{-u^2/2}\,du=\sqrt{2/\pi}.
+\]
+This cancels the normalizing constant.}
+\Thm{Half the perimeter}{In the plane, $w(S)$ is half the perimeter of the convex hull. A segment is traversed twice and a point has perimeter zero.}
+\Proof{Write $v_1,\ldots,v_m$ for the successive oriented edge vectors of a convex polygon. Along its two boundary arcs from a minimum of $g\cdot x$ to a maximum, the projection is nondecreasing. Indeed an intermediate level line meets the boundary twice for a generic direction. Hence
+\[
+ 2\bigl(h_S(g)+h_S(-g)\bigr)=\sum_i|g\cdot v_i|.
+\]
+The identity extends to every direction by continuity. Take expectations and use the segment calculation.}
+\Ex{Where is a copy free?}{Adding $z$ to $\{x,y\}$ increases the width by $(\norm{x-z}+\norm{z-y}-\norm{x-y})/2$. It is zero precisely on the segment. For $x=(0,0)$, $y=(2,0)$, $z=(1,t)$ the increase is $\sqrt{1+t^2}-1=t^2/(\sqrt{1+t^2}+1)$. A small perpendicular displacement has only a quadratic cost.}
+
+\Sec{The integral of cut ranks}
+\Def{Two measurements}{For a nonzero placed tensor and a product of labels respectively set
+\[
+ J(T)=\frac{\sqrt{2\pi}}2\,\E_g\int_{\R}\log r_T(A_t)\,dt,\qquad
+ w(Y)=\sum_\nu w(S_\nu)\log d_\nu.
+\]
+For wires the second expression is weighted wire length. The integral is finite since the rank is bounded by the array size and the projected range has finite expectation.}
+\Thm{Exact comparison for products}{The functional $J$ is monotone for nonzero restrictions and additive on grouped tensor products. For a product of labels $J(Y)=w(Y)$. Thus $Y\le W$ for two such products forces $w(Y)\le w(W)$.}
+\Proof{Apply the rank rules inside the integral. A label $\nu$ contributes $\log d_\nu$ exactly when $t$ is between its extreme projections, apart from endpoints of measure zero. Integrate this indicator, average, and sum the finitely many contributions.}
+
+\Sec{A sum changes the problem}
+\Prop{Failure of a maximum bound}{On three fixed collinear sites one cannot bound $J(X+Y)$ by $\max(J(X),J(Y))+C$ with $C$ independent of format, even when the two tensors occupy disjoint local blocks.}
+\Proof{Take sites $0,1,3$ and wires of dimension $d$ on the two consecutive intervals. Embed them in disjoint local blocks, calling the results $X,Y$. On a line the Gaussian factor cancels by the segment calculation. Thus $J(X)=\log d$ and $J(Y)=2\log d$. In each interval the direct sum has rank $d+1$. Consequently $J(X+Y)=3\log(d+1)$, and the excess over $2\log d$ diverges.}
+\Pair{Here the larger summand changes when the cut moves past the middle site. An integral of pointwise maxima can exceed the maximum of the integrals. In a field trace many conjugates will be added. We need a measurement that first assigns one number to each conjugate and only then takes a maximum. This motivates the direct sum axiom of the next chapter. See also \src{T}{§2}.}
+
+\Sec{Exercises}
+\Prob{Find the cost of a four-valued label at all corners of a $3$ by $4$ rectangle. Add its center as a fifth site. Then add a binary wire along a diagonal. What changes?}
+\Prob{For a finite planar $S$, put $u_\theta=(\cos\theta,\sin\theta)$. Prove $w(S)=\frac12\int_0^{2\pi} h_S(u_\theta)\,d\theta$ using polar coordinates.}
+\Prob{Show that $w(S)$ lies between the diameter and the length of any tree spanning $S$, even if the tree has extra vertices.}
+\Prob{For the pair $U_d,Y_d$ in Chapter 2 on the unit equilateral triangle, compute both $J$ values. Explain why cut integration cannot distinguish them.}

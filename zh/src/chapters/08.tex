@@ -1,0 +1,268 @@
+\Chap{Absolute values and traces}{绝对值与迹}
+
+\Pair{An integer divisible by $2^{20}$ can be very close to zero in one distance and very far away in another. The first distance uses the prime $2$ and the second uses the real line. We shall learn to compare these distances even when the entries of a tensor are algebraic numbers.}
+{一个能被 $2^{20}$ 整除的整数，在一种距离下可以离零很近，在另一种距离下却离零很远。前者用到素数 $2$，后者用到实数轴。本章学习怎样比较这些距离，即使张量的坐标是代数数也能这样做。}
+
+\Sec{Distance by divisibility}{用整除性度量距离}
+
+\Def{The $p$-adic absolute value}{$p$ 进绝对值}
+{Fix a prime $p$. For $x\in\Q^\times=\Q\setminus\{0\}$, write $x=p^k a/b$ with $k\in\Z$ and $a,b$ integers prime to $p$. Set $\operatorname{ord}_p x=k$ and $|x|_p=p^{-k}$. Put $|0|_p=0$. Thus integers $x,y$ agree modulo $p^m$ exactly when $|x-y|_p\le p^{-m}$, for $m\ge0$.}
+{固定素数 $p$。对 $x\in\Q^\times=\Q\setminus\{0\}$，写成 $x=p^k a/b$，其中 $k\in\Z$，整数 $a,b$ 都与 $p$ 互素。令 $\operatorname{ord}_p x=k$，$|x|_p=p^{-k}$，并令 $|0|_p=0$。因此当 $m\ge0$ 时，整数 $x,y$ 模 $p^m$ 同余恰好等价于 $|x-y|_p\le p^{-m}$。}
+
+\Prop{The strong triangle inequality}{强三角不等式}
+{For rational numbers $x,y$,
+\[
+ |xy|_p=|x|_p |y|_p,\qquad |x+y|_p\le\max(|x|_p,|y|_p).
+\]
+The inequality is an equality if the two absolute values differ.}
+{对有理数 $x,y$ 有
+\[
+ |xy|_p=|x|_p |y|_p,\qquad |x+y|_p\le\max(|x|_p,|y|_p).
+\]
+若两者的绝对值不同，则不等式取等号。}
+\Proof{The exponents add under multiplication. For addition, factor out the smaller power of $p$ and use a common denominator prime to $p$. The numerator is integral and is prime to $p$ when exactly one summand is a unit modulo $p$. Cases involving zero are immediate.}
+{相乘时指数相加。相加时先提出指数较小的那个 $p$ 的幂，再通分到与 $p$ 互素的公分母。所得分子是整数，若恰好一个加数的分子模 $p$ 非零，则和的分子也与 $p$ 互素。含零的情形显然成立。}
+
+\Def{Completion}{完备化}
+{The field $\Q_p$ is the completion of $\Q$ for the distance $|x-y|_p$. Concretely its elements are Cauchy sequences modulo sequences tending to zero. The closed unit ball $\Z_p=\{x\in\Q_p:|x|_p\le1\}$ is a ring by the strong triangle inequality. The nonzero absolute values remain powers of $p$. Indeed if $x_n\to x\ne0$, then eventually $|x_n-x|_p<|x|_p$, so $|x_n|_p=|x|_p$. We write $\Q_\infty=\R$ and $|x|_\infty$ for the usual absolute value.}
+{域 $\Q_p$ 是 $\Q$ 关于距离 $|x-y|_p$ 的完备化。具体地说，用柯西列表示其中的元素，两个序列之差趋于零时代表同一个元素。由强三角不等式，闭单位球 $\Z_p=\{x\in\Q_p:|x|_p\le1\}$ 是环。非零绝对值仍是 $p$ 的整数次幂。事实上，若 $x_n\to x\ne0$，则最终有 $|x_n-x|_p<|x|_p$，故 $|x_n|_p=|x|_p$。另记 $\Q_\infty=\R$，以 $|x|_\infty$ 表示通常的绝对值。}
+
+\Ex{An infinite sum of integers}{整数的无穷和}
+{The partial sums of $1+2+4+\cdots$ are $2^n-1$. They converge to $-1$ in $\Q_2$, since $|2^n|_2=2^{-n}$. More generally, in a complete field with the strong triangle inequality a series converges whenever its terms tend to zero. Every finite tail is bounded in norm by its largest term.}
+{$1+2+4+\cdots$ 的部分和为 $2^n-1$。因 $|2^n|_2=2^{-n}$，它们在 $\Q_2$ 中收敛到 $-1$。更一般地，在满足强三角不等式的完备域中，只要通项趋于零，级数就收敛，因为每段有限尾和的绝对值都不超过其中最大的项的绝对值。}
+
+\Pair{Factorization of a nonzero rational gives its first global constraint,
+\[
+ \log|x|_\infty+\sum_p\log|x|_p=0.
+\]
+Only finitely many terms are nonzero. For $x=12/5$ the three finite contributions are $-2$, $-\log 3$ and $\log 5$. The denominator has the opposite sign from the numerator.}
+{非零有理数的素因数分解给出第一条整体限制
+\[
+ \log|x|_\infty+\sum_p\log|x|_p=0.
+\]
+只有有限多项非零。取 $x=12/5$，有限处的三项分别为 $-2$、$-\log 3$ 和 $\log 5$。分母贡献的符号与分子相反。}
+
+\Sec{Multiplication as a matrix}{把乘法看成矩阵}
+
+\Def{Number field, trace and norm}{数域、迹与范数}
+{A number field $K$ is a field containing $\Q$ of finite vector-space dimension $r=[K:\Q]$ over $\Q$. Multiplication by $x\in K$ defines a rational linear operator $M_x:y\mapsto xy$. Its field trace and field norm are
+\[
+ \Tr_{K/\Q}(x)=\Tr(M_x),\qquad N_{K/\Q}(x)=\det(M_x).
+\]
+Both are independent of the basis. The field norm is multiplicative and can be negative.}
+{数域 $K$ 是一个包含 $\Q$ 的域，作为 $\Q$ 上的向量空间具有有限维数 $r=[K:\Q]$。乘以 $x\in K$ 给出有理线性算子 $M_x:y\mapsto xy$。域迹和域范数定义为
+\[
+ \Tr_{K/\Q}(x)=\Tr(M_x),\qquad N_{K/\Q}(x)=\det(M_x).
+\]
+两者都与基的选择无关。域范数具有乘法性，可以取负值。}
+
+\Ex{A quadratic field}{二次数域}
+{In $K=\Q(\sqrt2)$ every element is uniquely $x=a+b\sqrt2$ with $a,b\in\Q$. In the basis $1,\sqrt2$ we get
+\[
+ M_x=\begin{pmatrix}a&2b\\ b&a\end{pmatrix},\qquad
+ \Tr_{K/\Q}(x)=2a,\qquad N_{K/\Q}(x)=a^2-2b^2 .
+\]
+The eigenvalues are $a+b\sqrt2$ and $a-b\sqrt2$. They result from the two choices of a square root of $2$ in $\C$.}
+{在 $K=\Q(\sqrt2)$ 中，每个元素唯一地写成 $x=a+b\sqrt2$，其中 $a,b\in\Q$。在基 $1,\sqrt2$ 下得到
+\[
+ M_x=\begin{pmatrix}a&2b\\ b&a\end{pmatrix},\qquad
+ \Tr_{K/\Q}(x)=2a,\qquad N_{K/\Q}(x)=a^2-2b^2 .
+\]
+特征值为 $a+b\sqrt2$ 和 $a-b\sqrt2$，分别对应在 $\C$ 中选取 $2$ 的两个平方根。}
+
+\Pair{An embedding $\sigma:K\hookrightarrow\C$ preserves sums, products and $1$, hence fixes $\Q$. We use the primitive element theorem, which says $K=\Q(\theta)$ for one element $\theta$. Its minimal polynomial $f$, the monic polynomial over $\Q$ of least degree vanishing at $\theta$, has degree $r$. Indeed division by $f$ gives the basis $1,\theta,\ldots,\theta^{r-1}$. See \src{M}{Chs.~1--2}.}
+{嵌入 $\sigma:K\hookrightarrow\C$ 保持加法、乘法和 $1$，所以固定 $\Q$。这里引用本原元定理，存在单个元素 $\theta$ 使 $K=\Q(\theta)$。它的最小多项式 $f$ 是以 $\theta$ 为根、次数最低的首一有理系数多项式，其次数为 $r$。事实上，对 $f$ 作带余除法即得到基 $1,\theta,\ldots,\theta^{r-1}$。见 \src{M}{第 1、2 章}。}
+
+\Prop{Diagonalization by embeddings}{用嵌入对角化}
+{There are $r$ embeddings. Counting each once, one has
+\[
+ \Tr_{K/\Q}(x)=\sum_\sigma \sigma(x),\qquad
+ N_{K/\Q}(x)=\prod_\sigma \sigma(x).
+\]}
+{嵌入共有 $r$ 个。每个嵌入计一次，则
+\[
+ \Tr_{K/\Q}(x)=\sum_\sigma \sigma(x),\qquad
+ N_{K/\Q}(x)=\prod_\sigma \sigma(x).
+\]}
+\Proof{The irreducible polynomial $f$ is relatively prime to its derivative, so its $r$ complex roots are distinct. Each choice of root for $\sigma(\theta)$ gives exactly one embedding by evaluation of polynomials modulo $f$. In the power basis the row $(1,\sigma(\theta),\ldots,\sigma(\theta)^{r-1})$ is a left eigenvector of $M_x$ with eigenvalue $\sigma(x)$, by $\sigma(xy)=\sigma(x)\sigma(y)$. These rows form an invertible Vandermonde matrix. Take trace and determinant.}
+{不可约多项式 $f$ 与其导数互素，故有 $r$ 个不同的复根。任取一根作为 $\sigma(\theta)$，将多项式模 $f$ 后代入该根，恰好给出一个嵌入。在幂基下，由 $\sigma(xy)=\sigma(x)\sigma(y)$，行向量 $(1,\sigma(\theta),\ldots,\sigma(\theta)^{r-1})$ 是 $M_x$ 的左特征向量，特征值为 $\sigma(x)$。这些行组成可逆的范德蒙德矩阵。取迹和行列式即可。}
+
+\Sec{Integers in a number field}{数域中的整数}
+
+\Def{Algebraic integers and discriminant}{代数整数与判别式}
+{An algebraic integer is a root of a monic polynomial in $\Z[z]$. We use the standard theorem that the algebraic integers in $K$ form a ring $\mathcal O_K$ with a $\Z$-basis $\omega_1,\ldots,\omega_r$. Thus each element of $\mathcal O_K$ has unique integer coordinates in this basis. Define
+\[
+ \operatorname{disc} K=\det\big(\Tr_{K/\Q}(\omega_i\omega_j)\big)_{i,j=1}^r .
+\]
+See \src{M}{Ch.~2}.}
+{代数整数是 $\Z[z]$ 中某个首一多项式的根。这里使用一个标准定理，$K$ 中的代数整数构成环 $\mathcal O_K$，且有一组 $\Z$ 基 $\omega_1,\ldots,\omega_r$。因此 $\mathcal O_K$ 的每个元素在这组基下都有唯一的整数坐标。定义
+\[
+ \operatorname{disc} K=\det\big(\Tr_{K/\Q}(\omega_i\omega_j)\big)_{i,j=1}^r .
+\]
+见 \src{M}{第 2 章}。}
+
+\Prop{Integrality of the trace}{迹的整性}
+{If $x\in\mathcal O_K$, its trace and norm are rational integers. The discriminant is a nonzero integer independent of the integral basis.}
+{若 $x\in\mathcal O_K$，则它的迹和范数都属于 $\Z$。判别式是非零整数，与整基的选择无关。}
+\Proof{The matrix of $M_x$ in an integral basis has integer entries. For the discriminant, let $B_{\sigma j}=\sigma(\omega_j)$. The trace matrix is $B^{\mathsf T}B$, with ordinary transpose. The power-basis calculation shows that $B$ is invertible after any change of basis. Two integral bases differ by an integer matrix with integer inverse, hence determinant $\pm1$. Squaring that determinant leaves the discriminant unchanged.}
+{在整基下，$M_x$ 的矩阵元素都是整数。对于判别式，令 $B_{\sigma j}=\sigma(\omega_j)$，则迹矩阵等于 $B^{\mathsf T}B$，这里用普通转置。前面的幂基计算说明换到任何基后 $B$ 仍可逆。两个整基之间的换基矩阵及其逆都是整数矩阵，因此行列式为 $\pm1$。判别式乘上这个行列式的平方后不变。}
+
+\Ex{Finding the ring in degree two}{求二次域的整数环}
+{Let $x=a+b\sqrt2$ be integral. Then $m=2a$ and $N=a^2-2b^2$ are integers, so $8b^2=m^2-4N$ is integral. In lowest terms the square of the denominator of $b$ divides $8$. Hence $n=2b$ is integral. From $m^2-2n^2=4N$ modulo $4$, both $m$ and $n$ must be even. Conversely, $\sqrt2$ is integral, so $\mathcal O_K=\Z[\sqrt2]$. The trace matrix of $1,\sqrt2$ is $\diag(2,4)$ and $\operatorname{disc}K=8$.}
+{设 $x=a+b\sqrt2$ 为代数整数。则 $m=2a$ 和 $N=a^2-2b^2$ 均为整数，故 $8b^2=m^2-4N$ 为整数。把 $b$ 写成最简分数，其分母的平方整除 $8$，故 $n=2b$ 为整数。将 $m^2-2n^2=4N$ 模 $4$ 考察，可知 $m,n$ 都是偶数。反过来，$\sqrt2$ 是代数整数，故 $\mathcal O_K=\Z[\sqrt2]$。基 $1,\sqrt2$ 的迹矩阵为 $\diag(2,4)$，于是 $\operatorname{disc}K=8$。}
+
+\Cor{A scalar obstruction}{标量逼近的限制}
+{If $0\ne x\in m\mathcal O_K$ for an integer $m\ge1$ and $|\sigma(x)|\le R$ at all embeddings except $\iota$, where $R>0$, then
+\[
+ |\iota(x)|\ge m^r R^{1-r}.
+\]}
+{若 $0\ne x\in m\mathcal O_K$，其中 $m\ge1$ 为整数，且除 $\iota$ 之外的所有嵌入都满足 $|\sigma(x)|\le R$，其中 $R>0$，则
+\[
+ |\iota(x)|\ge m^r R^{1-r}.
+\]}
+\Proof{The norm $N_{K/\Q}(x/m)$ is a nonzero integer. Its absolute value is at least one, so $m^r\le\prod_\sigma|\sigma(x)|\le|\iota(x)|R^{r-1}$.}
+{非零整数 $N_{K/\Q}(x/m)$ 的绝对值至少为一。因此 $m^r\le\prod_\sigma|\sigma(x)|\le|\iota(x)|R^{r-1}$。}
+
+\Pair{For example, take $x=7-5\sqrt2$. Its norm is $-1$, and $|x|=(7+5\sqrt2)^{-1}$. An exceptionally small factor is balanced exactly by its conjugate. In Chapter~9 we will use a multiple of $x$ to rescale a matrix.}
+{例如取 $x=7-5\sqrt2$，它的范数为 $-1$，且 $|x|=(7+5\sqrt2)^{-1}$。一个很小的因子恰好由它的共轭量平衡。第 9 章将用 $x$ 的倍数来缩放矩阵。}
+
+\Sec{Places and the product formula}{位与乘积公式}
+
+\Def{A place and its weight}{位及其权重}
+{A place $v$ of $K$ is an equivalence class of nontrivial absolute values inducing the same topology. We choose the representative extending $|\cdot|_{v_0}$ on $\Q$, writing $v\mid v_0$, with $v_0=p$ or $\infty$. Write $K_v$ for the completion. Its local degree and normalized weight are
+\[
+ d_v=[K_v:\Q_{v_0}],\qquad n_v=d_v/r.
+\]
+At a finite place $v\mid p$, the unit ball is $\mathcal O_{K_v}=\{y:|y|_v\le1\}$. At an infinite or archimedean place $K_v$ is either $\R$ or $\C$. Two conjugate nonreal embeddings give one complex place, of degree two.}
+{数域 $K$ 的一个位（也称地方）$v$ 是诱导相同拓扑的一类等价的非平凡绝对值。选取在 $\Q$ 上限制为 $|\cdot|_{v_0}$ 的代表，写作 $v\mid v_0$，其中 $v_0=p$ 或 $\infty$。记相应的完备化为 $K_v$。其局部次数和归一化权重为
+\[
+ d_v=[K_v:\Q_{v_0}],\qquad n_v=d_v/r.
+\]
+在有限处 $v\mid p$，单位球为 $\mathcal O_{K_v}=\{y:|y|_v\le1\}$。在无穷处即阿基米德处，$K_v$ 为 $\R$ 或 $\C$。两个互为共轭的非实嵌入给出同一个复处，局部次数为二。}
+
+\Pair{Here are the standard facts about completions that we use without proof. Factor the minimal polynomial $f$ over $\Q_{v_0}$ as $\prod_v f_v$ into monic irreducibles. Each factor gives one place over $v_0$, with $K_v$ isomorphic to $\Q_{v_0}[z]/(f_v)$. On this field the extended absolute value satisfies
+\[
+ |N_{K_v/\Q_{v_0}}(x)|_{v_0}=|x|_v^{d_v}.
+\]
+In particular $d_v=\deg f_v$ and $\sum_{v\mid v_0}n_v=1$. This sum is taken over one rational place at a time. See \src{M}{Chs.~7--8}.}
+{下面引用关于完备化的几个标准事实，不在此证明。把最小多项式 $f$ 在 $\Q_{v_0}$ 上分解为首一不可约因子之积 $\prod_v f_v$。每个因子对应于 $v_0$ 上方的一个地方，且 $K_v$ 同构于 $\Q_{v_0}[z]/(f_v)$。在该域上，延拓的绝对值满足
+\[
+ |N_{K_v/\Q_{v_0}}(x)|_{v_0}=|x|_v^{d_v}.
+\]
+特别地，$d_v=\deg f_v$，且 $\sum_{v\mid v_0}n_v=1$。这个和每次只在一个固定的有理位上方取。见 \src{M}{第 7、8 章}。}
+
+\Thm{Product formula}{乘积公式}
+{For $x\in K^\times$, only finitely many summands are nonzero, and
+\[
+ \sum_v n_v\log |x|_v=0 .
+\]}
+{对 $x\in K^\times$，下式仅有有限多个非零项，且
+\[
+ \sum_v n_v\log |x|_v=0 .
+\]}
+\Proof{A monic equation with integer coefficients forces $|x|_v\le1$ at a finite place. Otherwise its leading term would strictly dominate all the others. Clearing denominators in coordinates in an integral basis, we can choose an integer $D\ge1$ for which both $Dx$ and $Dx^{-1}$ are integral. Thus $|x|_v=1$ away from places above primes dividing $D$ and the infinite places.
+
+Over $\Q_{v_0}$, reduction modulo the pairwise coprime $f_v$ identifies polynomials modulo $f$ with tuples of residues modulo the $f_v$, by the Chinese remainder theorem. Multiplication by $x$ acts separately on these blocks. Its determinant is the same rational number as before, so
+\[
+ \log|N_{K/\Q}(x)|_{v_0}=\sum_{v\mid v_0} d_v\log|x|_v .
+\]
+Sum over $v_0$, apply the rational product formula to the norm and divide by $r$.}
+{若 $x$ 满足首一整系数方程，则在有限处必有 $|x|_v\le1$，否则最高次项的绝对值会严格大于其他每一项。在整基下给 $x$ 和 $x^{-1}$ 的坐标通分，便能找到正整数 $D$ 使 $Dx$ 和 $Dx^{-1}$ 都成为代数整数。因此，除该整数的素因子上方的地方和无穷处之外，均有 $|x|_v=1$。
+
+在 $\Q_{v_0}$ 上，由中国剩余定理，分别对两两互素的 $f_v$ 取余，可把模 $f$ 的多项式等同于一组模 $f_v$ 的剩余类。乘以 $x$ 在各块上分别作用，其行列式仍是原来的有理数，故
+\[
+ \log|N_{K/\Q}(x)|_{v_0}=\sum_{v\mid v_0} d_v\log|x|_v .
+\]
+对 $v_0$ 求和，对范数应用有理数的乘积公式，再除以 $r$ 即可。}
+
+\Pair{In \src{M}{Thm.~7.15} the normalized local factor equals our $|x|_v^{d_v}$. The two formulas agree after taking logarithms and dividing by $r$. In particular we use ordinary modulus at a complex place and count it twice through $d_v$.}
+{在 \src{M}{定理~7.15} 中，归一化的局部因子等于这里的 $|x|_v^{d_v}$。取对数再除以 $r$ 就得到同一公式。特别地，在复处我们用通常的模，再通过 $d_v$ 将其计入两次。}
+
+\Ex{The prime two in $\Q(\sqrt2)$}{素数 $2$ 在 $\Q(\sqrt2)$ 中的情形}
+{No element of $\Q_2^\times$ squares to $2$ since every square has even valuation. Thus $z^2-2$ is irreducible over $\Q_2$ and there is one place above $2$, of weight $1$. For $x=\sqrt2$, the local absolute value there is $2^{-1/2}$. At the two real places it is $2^{1/2}$, and each weight is $1/2$. The weighted logarithms are $-1/2,1/4,1/4$.}
+{$\Q_2^\times$ 中的平方元赋值都是偶数，所以没有元素的平方等于 $2$。因此 $z^2-2$ 在 $\Q_2$ 上不可约，$2$ 上方只有一个地方，权重为 $1$。取 $x=\sqrt2$，它在该处的绝对值为 $2^{-1/2}$，在两个实处的绝对值均为 $2^{1/2}$，且各自权重为 $1/2$。相应的加权对数为 $-1/2,1/4,1/4$。}
+
+\Sec{A height and a trace for arrays}{数组的高度与迹}
+
+\Def{Tensor height}{张量高度}
+{Fix the coordinate bases and let $T=(t_j)$ be a nonzero tensor over $K$, with a multi-index $j$. Put
+\[
+ F_v(T)=
+ \begin{cases}
+ \max_j |t_j|_v,&v\nmid\infty,\\
+ \big(\sum_j|t_j|_v^2\big)^{1/2},&v\mid\infty,
+ \end{cases}
+ \qquad h(T)=\sum_v n_v\log F_v(T).
+\]
+The same formula applies to any nonzero list of coordinates.}
+{固定坐标基，设 $T=(t_j)$ 是 $K$ 上的非零张量，$j$ 为多重指标。令
+\[
+ F_v(T)=
+ \begin{cases}
+ \max_j |t_j|_v,&v\nmid\infty,\\
+ \big(\sum_j|t_j|_v^2\big)^{1/2},&v\mid\infty,
+ \end{cases}
+ \qquad h(T)=\sum_v n_v\log F_v(T).
+\]
+同一公式适用于任意非零坐标组。}
+
+\Prop{Three rules for height}{高度的三条性质}
+{The height is finite and nonnegative. For $c\in K^\times$ and $T,U\ne0$,
+\[
+ h(cT)=h(T),\qquad h(T\otimes U)=h(T)+h(U).
+\]}
+{高度有限且非负。对 $c\in K^\times$ 和 $T,U\ne0$，有
+\[
+ h(cT)=h(T),\qquad h(T\otimes U)=h(T)+h(U).
+\]}
+\Proof{Every nonzero entry has absolute value one at almost every finite place, so the sum is finite. Choose any nonzero $t_j$ and use $F_v(T)\ge |t_j|_v$ with the product formula. For scaling use that formula again for $c$. The last identity follows from $F_v(T\otimes U)=F_v(T)F_v(U)$, by taking maxima or multiplying sums of squares.}
+{每个非零坐标在除有限多个以外的有限处绝对值均为一，故和式有限。任选非零的 $t_j$，对 $F_v(T)\ge |t_j|_v$ 使用乘积公式即得非负性。对于数乘，再对 $c$ 使用一次乘积公式。最后一个等式来自 $F_v(T\otimes U)=F_v(T)F_v(U)$，在有限处取最大值，在无穷处把平方和相乘即可。}
+
+\Pair{The height forgets common scaling. A trace calculation also needs to know how large individual entries and denominators can get. Chapter~9 uses a separate quantity called size for this purpose. For instance $(1,2)$ and $(1/7,2/7)$ have the same height, although only the latter requires a denominator.}
+{高度忽略了整体缩放。计算迹时还需要知道各坐标和分母能有多大。为此第 9 章另用一个称为“大小”的量。例如 $(1,2)$ 与 $(1/7,2/7)$ 高度相同，只有后者需要分母。}
+
+\Lem{From local divisibility to a trace}{从局部整除到迹}
+{Let $m$ be a positive integer. Suppose each entry of a tensor $U$ over $K$ lies in $m\mathcal O_{K_v}$ at every finite place. Then
+\[
+ \Tr_{K/\Q}(U):=\big(\Tr_{K/\Q}(U_j)\big)_j
+   =\sum_{\sigma:K\hookrightarrow\C}\sigma(U)
+   \quad\text{has entries in }m\Z .
+\]
+This trace acts on coefficients and leaves all tensor legs in place.}
+{设 $m$ 是正整数。若 $K$ 上的张量 $U$ 在每个有限处的每个坐标都属于 $m\mathcal O_{K_v}$，则
+\[
+ \Tr_{K/\Q}(U):=\big(\Tr_{K/\Q}(U_j)\big)_j
+   =\sum_{\sigma:K\hookrightarrow\C}\sigma(U)
+   \quad\text{的各项均属于 }m\Z .
+\]
+这个迹作用在系数上，所有张量腿都保留。}
+\Proof{Put $x=U_j/m$. Fix $p$. By the same block decomposition as for the norm, $\Tr_{K/\Q}(x)$ is the sum of the local traces at $v\mid p$. Each local trace is a sum of conjugates in a splitting field over $\Q_p$. We use uniqueness of extension of the $p$-adic absolute value to finite extensions, so each such conjugate has absolute value $|x|_v\le1$. Their sum therefore belongs to $\Z_p$. A rational number lying in $\Z_p$ for every $p$ has no denominator other than one. Multiply by $m$ and apply the embedding formula.}
+{令 $x=U_j/m$，固定 $p$。由证明范数公式时所用的分块分解，$\Tr_{K/\Q}(x)$ 是 $v\mid p$ 处的局部迹之和。每个局部迹又是 $\Q_p$ 的某个分裂域内各共轭量之和。这里用到 $p$ 进绝对值向有限扩张延拓的唯一性，因而每个共轭量的绝对值均为 $|x|_v\le1$。所以总和属于 $\Z_p$。对所有 $p$ 都属于 $\Z_p$ 的有理数，约分后分母只能是一。再乘以 $m$，并使用嵌入公式即可。}
+
+\Ex{Rank changes under the trace}{取迹会改变秩}
+{Return to $K=\Q(\sqrt2)$. With $u=(1,\sqrt2)^{\mathsf T}$ and $A=u\otimes u$ we have $h(u)=\tfrac12\log3$, since the finite norms all equal one and both real norms are $\sqrt3$. Thus $h(A)=\log3$. Now
+\[
+ A=\begin{pmatrix}1&\sqrt2\\ \sqrt2&2\end{pmatrix},
+ \qquad \Tr_{K/\Q}(A)=\begin{pmatrix}2&0\\0&4\end{pmatrix}.
+\]
+The two conjugate rank-one matrices add to a rank-two matrix. Multiplication by $2^q$ before taking the trace forces divisibility by $2^q$ while leaving the height unchanged. The next chapter chooses a multiplier whose values at different embeddings can differ greatly.}
+{回到 $K=\Q(\sqrt2)$。取 $u=(1,\sqrt2)^{\mathsf T}$，$A=u\otimes u$。由于各有限处的范数均为一，两个实处的范数均为 $\sqrt3$，故 $h(u)=\tfrac12\log3$，从而 $h(A)=\log3$。现在
+\[
+ A=\begin{pmatrix}1&\sqrt2\\ \sqrt2&2\end{pmatrix},
+ \qquad \Tr_{K/\Q}(A)=\begin{pmatrix}2&0\\0&4\end{pmatrix}.
+\]
+两个互为共轭的秩一矩阵相加，得到秩二矩阵。在取迹前乘以 $2^q$，既保证迹被 $2^q$ 整除，又保持原张量的高度不变。下一章会选取一个在不同嵌入下取值可以相差很大的乘子。}
+
+\Sec{Exercises}{练习}
+
+\Prob{Starting with $a_1=3$, find $a_2$ between $0$ and $48$ such that $a_2\equiv3\pmod7$ and $a_2^2\equiv2\pmod{49}$. Show inductively that a unique digit $c\in\{0,\ldots,6\}$ makes $a_{k+1}=a_k+7^kc$ a square root of $2$ modulo $7^{k+1}$. Deduce the number of places of $\Q(\sqrt2)$ over $7$.}
+{从 $a_1=3$ 出发，在 $0$ 到 $48$ 之间找出满足 $a_2\equiv3\pmod7$ 且 $a_2^2\equiv2\pmod{49}$ 的 $a_2$。用归纳法证明，每一步都存在唯一数字 $c\in\{0,\ldots,6\}$，使 $a_{k+1}=a_k+7^kc$ 成为 $2$ 模 $7^{k+1}$ 的平方根。由此确定 $\Q(\sqrt2)$ 中 $7$ 上方的地方数。}
+
+\Prob{Show that $|\sqrt2-a/b|\ge 1/(4b^2)$ for $a\in\Z$, $b\in\Z_{>0}$. First treat $|a/b-\sqrt2|<1$.}
+{证明对 $a\in\Z$，$b\in\Z_{>0}$ 有 $|\sqrt2-a/b|\ge 1/(4b^2)$。先处理 $|a/b-\sqrt2|<1$ 的情形。}
+
+\Prob{Compute $h((6,8))$ directly over $\Q$. Which finite place changes the answer from $\log 10$? Generalize to a nonzero integer vector with common divisor $d$ equal to the gcd of its coordinates.}
+{在 $\Q$ 上直接计算 $h((6,8))$。哪个有限处使答案偏离 $\log 10$？将结果推广到坐标最大公因数为 $d$ 的非零整数向量。}
+
+\Prob{Write a tensor over $\Q(\sqrt2)$ as $A+\sqrt2 B$ with rational $A,B$. Find a scalar $\xi$ such that $\Tr_{K/\Q}(\xi(A+\sqrt2 B))=B$ for all $A,B$. Can one choose $\xi$ integral?}
+{将 $\Q(\sqrt2)$ 上的张量写成 $A+\sqrt2 B$，其中 $A,B$ 为有理张量。找出标量 $\xi$，使 $\Tr_{K/\Q}(\xi(A+\sqrt2 B))=B$ 对所有 $A,B$ 成立。能否选取代数整数 $\xi$？}

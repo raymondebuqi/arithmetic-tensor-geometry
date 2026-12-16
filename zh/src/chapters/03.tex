@@ -1,0 +1,113 @@
+\Chap{Width and the cost of a label}{平均宽度与指标代价}
+\Pair{On a line the distance between two points equals the length of the set of thresholds separating them. A change of viewpoint turns this elementary observation into a rule for pricing many labels at once. First project onto a line, then integrate over the threshold, and finally average over projections.}
+{在直线上，两点的距离就是把它们分开的所有阈值组成的区间的长度。换一个视角，这个简单事实就能给许多指标同时定价。先投影到直线，再对阈值积分，最后对投影取平均。}
+
+\Sec{One projection}{一次投影}
+\Pair{Place the sites at points of $\R^k$, grouping coincident factors. For a vector $g$, put $A_t=\{x:g\cdot x>t\}$. If $x_1,\ldots,x_m$ are ordered by increasing projection $s_j=g\cdot x_j$, then for a nonzero tensor $T$,
+\[
+ \int_{\R}\log r_T(A_t)\,dt
+   =\sum_{j=1}^{m-1}(s_{j+1}-s_j)\log r_T(\{x_1,\ldots,x_j\}).
+\]
+The integrand is constant between consecutive projections. Ties cost zero, and complementary cuts have the same rank.}
+{把点放在 $\R^k$ 中，重合的因子合并。给定向量 $g$，令 $A_t=\{x:g\cdot x>t\}$。将点 $x_1,\ldots,x_m$ 按投影 $s_j=g\cdot x_j$ 递增排列，则非零张量 $T$ 满足
+\[
+ \int_{\R}\log r_T(A_t)\,dt
+   =\sum_{j=1}^{m-1}(s_{j+1}-s_j)\log r_T(\{x_1,\ldots,x_j\}).
+\]
+相邻投影之间被积函数为常数。投影相同的项贡献为零，互补的割有相同的秩。}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\draw[->,ink](-.55,0)--(9,0)node[right]{$g$};
+\fill[mist] (0,-.19)rectangle(7.4,-.04);
+\draw[sea,very thick](0,1)--(2.2,2.15)--(5.5,1.65)--(7.4,.64)--cycle;
+\foreach \x/\y/\z in {0/1/a,2.2/2.15/b,5.5/1.65/c,7.4/.64/d}{
+\draw[densely dotted,lightink] (\x,0)--(\x,\y);
+\fill[ink] (\x,\y) circle(2pt) node[above=2pt]{$\z$};\fill[sea] (\x,0) circle(1.6pt);}
+\draw[clay,thick,dashed](3.77,-.3)node[below]{$t$}--(3.77,2.55);
+\draw[<->,sea] (0,-.85)--node[below]{$\max g\cdot x-\min g\cdot x$}(7.4,-.85);
+\end{tikzpicture}}{For a common label the cut contributes precisely on the shaded interval.}{若四点共用一个指标，割恰在阴影区间内有贡献。}
+\Ex{A nonuniform line}{不等距的直线点}
+{Take sites $0,1,4$ with a binary wire from $0$ to $1$ and a label of size four shared by all three. For $g=1$ the first interval sees three bits and the second sees two. The integral is $1\cdot3+3\cdot2=9$. Counting by labels gives the same number, $1\cdot1+4\cdot2$.}
+{取点 $0,1,4$，在 $0,1$ 间放一条二元线，另让三点共享一个大小为四的指标。取 $g=1$，第一个区间看到三比特，第二个看到两比特。积分为 $1\cdot3+3\cdot2=9$。按指标分别计数也得 $1\cdot1+4\cdot2$。}
+
+\Sec{Gaussian width}{高斯平均宽度}
+\Def{Normalized mean width}{归一化平均宽度}
+{Let $g$ have $k$ independent real standard normal coordinates. For a nonempty finite set $S\subset\R^k$ write $h_S(g)=\max_{x\in S}g\cdot x$ and define
+\[
+ w(S)=\Delta(S)=\sqrt{2\pi}\,\E h_S(g)
+   =\frac{\sqrt{2\pi}}2\,\E\bigl[h_S(g)+h_S(-g)\bigr].
+\]
+The last identity uses symmetry. The sum inside the expectation is the projected range.}
+{令 $g$ 的 $k$ 个坐标为独立的实标准正态变量。对非空有限集 $S\subset\R^k$ 记 $h_S(g)=\max_{x\in S}g\cdot x$，定义
+\[
+ w(S)=\Delta(S)=\sqrt{2\pi}\,\E h_S(g)
+   =\frac{\sqrt{2\pi}}2\,\E\bigl[h_S(g)+h_S(-g)\bigr].
+\]
+最后的等式来自对称性。期望内的和就是投影极差。}
+\Prop{Normalization and invariance}{归一化与不变性}
+{Width is unchanged by translations, orthogonal maps or passage to the convex hull. It is monotone under inclusion, scales by $t$ under dilation by $t\ge0$, and adds under Minkowski sums. A segment has its usual length.}
+{平移、正交变换或取凸包都不改变宽度。宽度关于集合包含关系单调，在按 $t\ge0$ 伸缩时也乘以 $t$，对 Minkowski 和可加。线段的宽度就是它的长度。}
+\Proof{Translation adds a mean-zero linear form to $h_S$. The density of $g$ depends only on $\norm g$. Linear forms attain the same maximum on a set and its convex hull. For $A+B=\{a+b:a\in A,b\in B\}$ the two choices are independent, so $h_{A+B}=h_A+h_B$. Inclusion and dilation follow from the maximum. For endpoints $a,b$, the range is distributed as $\norm{a-b}|Z|$ with $Z$ standard normal, and
+\[
+ \E|Z|=\frac{2}{\sqrt{2\pi}}\int_0^\infty u e^{-u^2/2}\,du=\sqrt{2/\pi}.
+\]
+This cancels the normalizing constant.}
+{平移给 $h_S$ 加上一个均值为零的线性函数。$g$ 的密度只依赖 $\norm g$。线性函数在集合及其凸包上的最大值相同。对于 $A+B=\{a+b:a\in A,b\in B\}$，两边可以独立选点，故 $h_{A+B}=h_A+h_B$。单调性与伸缩性由最大值直接得到。对于端点 $a,b$，投影极差与 $\norm{a-b}|Z|$ 同分布，$Z$ 为标准正态变量，且
+\[
+ \E|Z|=\frac{2}{\sqrt{2\pi}}\int_0^\infty u e^{-u^2/2}\,du=\sqrt{2/\pi}.
+\]
+它恰好与归一化常数抵消。}
+\Thm{Half the perimeter}{半周长}
+{In the plane, $w(S)$ is half the perimeter of the convex hull. A segment is traversed twice and a point has perimeter zero.}
+{在平面上，$w(S)$ 等于凸包周长的一半。线段按往返两次计，单点的周长为零。}
+\Proof{Write $v_1,\ldots,v_m$ for the successive oriented edge vectors of a convex polygon. Along its two boundary arcs from a minimum of $g\cdot x$ to a maximum, the projection is nondecreasing. Indeed an intermediate level line meets the boundary twice for a generic direction. Hence
+\[
+ 2\bigl(h_S(g)+h_S(-g)\bigr)=\sum_i|g\cdot v_i|.
+\]
+The identity extends to every direction by continuity. Take expectations and use the segment calculation.}
+{取凸多边形沿边界依次排列的有向边向量 $v_1,\ldots,v_m$。沿着从 $g\cdot x$ 的最小点到最大点的两段边界，投影都单调不减。因为对一般方向，中间的每条等值线与边界恰交于两点。因此
+\[
+ 2\bigl(h_S(g)+h_S(-g)\bigr)=\sum_i|g\cdot v_i|.
+\]
+由连续性此式对所有方向成立。两边取期望，再用线段的计算即可。}
+\Ex{Where is a copy free?}{复制到哪里没有额外代价}
+{Adding $z$ to $\{x,y\}$ increases the width by $(\norm{x-z}+\norm{z-y}-\norm{x-y})/2$. It is zero precisely on the segment. For $x=(0,0)$, $y=(2,0)$, $z=(1,t)$ the increase is $\sqrt{1+t^2}-1=t^2/(\sqrt{1+t^2}+1)$. A small perpendicular displacement has only a quadratic cost.}
+{在 $\{x,y\}$ 中加入 $z$，宽度增量为 $(\norm{x-z}+\norm{z-y}-\norm{x-y})/2$。它恰在线段上为零。若 $x=(0,0)$，$y=(2,0)$，$z=(1,t)$，则增量为 $\sqrt{1+t^2}-1=t^2/(\sqrt{1+t^2}+1)$。微小的垂直偏移只产生二阶代价。}
+
+\Sec{The integral of cut ranks}{割秩的积分}
+\Def{Two measurements}{两种量度}
+{For a nonzero placed tensor and a product of labels respectively set
+\[
+ J(T)=\frac{\sqrt{2\pi}}2\,\E_g\int_{\R}\log r_T(A_t)\,dt,\qquad
+ w(Y)=\sum_\nu w(S_\nu)\log d_\nu.
+\]
+For wires the second expression is weighted wire length. The integral is finite since the rank is bounded by the array size and the projected range has finite expectation.}
+{分别对非零带位置张量和共享指标的乘积定义
+\[
+ J(T)=\frac{\sqrt{2\pi}}2\,\E_g\int_{\R}\log r_T(A_t)\,dt,\qquad
+ w(Y)=\sum_\nu w(S_\nu)\log d_\nu.
+\]
+对线的乘积，第二式就是加权线长。由于秩受数组大小控制，投影极差的期望有限，积分也是有限的。}
+\Thm{Exact comparison for products}{乘积的精确比较}
+{The functional $J$ is monotone for nonzero restrictions and additive on grouped tensor products. For a product of labels $J(Y)=w(Y)$. Thus $Y\le W$ for two such products forces $w(Y)\le w(W)$.}
+{对非零限制，泛函 $J$ 单调，且对逐点合并的张量积可加。对共享指标的乘积有 $J(Y)=w(Y)$。因此两个这样的乘积若满足 $Y\le W$，则必有 $w(Y)\le w(W)$。}
+\Proof{Apply the rank rules inside the integral. A label $\nu$ contributes $\log d_\nu$ exactly when $t$ is between its extreme projections, apart from endpoints of measure zero. Integrate this indicator, average, and sum the finitely many contributions.}
+{在积分号内应用割秩运算律。除去测度为零的端点，指标 $\nu$ 恰在 $t$ 介于其投影的两个极值之间时贡献 $\log d_\nu$。对这个示性函数积分、取平均，再把有限项相加。}
+
+\Sec{A sum changes the problem}{和改变了问题}
+\Prop{Failure of a maximum bound}{最大值界失效}
+{On three fixed collinear sites one cannot bound $J(X+Y)$ by $\max(J(X),J(Y))+C$ with $C$ independent of format, even when the two tensors occupy disjoint local blocks.}
+{在三个固定的共线点上，即使两个张量占据互不相交的局部块，也不能用 $\max(J(X),J(Y))+C$ 控制 $J(X+Y)$，其中 $C$ 与格式无关。}
+\Proof{Take sites $0,1,3$ and wires of dimension $d$ on the two consecutive intervals. Embed them in disjoint local blocks, calling the results $X,Y$. On a line the Gaussian factor cancels by the segment calculation. Thus $J(X)=\log d$ and $J(Y)=2\log d$. In each interval the direct sum has rank $d+1$. Consequently $J(X+Y)=3\log(d+1)$, and the excess over $2\log d$ diverges.}
+{取点 $0,1,3$，在两个相邻区间上各放一条维数为 $d$ 的线。把它们嵌入互不相交的局部块，记为 $X,Y$。在线上，高斯因子由线段计算抵消。故 $J(X)=\log d$，$J(Y)=2\log d$。每个区间中直和的秩都是 $d+1$。于是 $J(X+Y)=3\log(d+1)$，它比 $2\log d$ 多出的部分趋向无穷。}
+\Pair{Here the larger summand changes when the cut moves past the middle site. An integral of pointwise maxima can exceed the maximum of the integrals. In a field trace many conjugates will be added. We need a measurement that first assigns one number to each conjugate and only then takes a maximum. This motivates the direct sum axiom of the next chapter. See also \src{T}{§2}.}
+{割经过中点时，较大的一项换了。逐点取最大值再积分，结果可以大于各积分的最大值。在域迹中要把许多共轭量相加。我们需要先给每个共轭量赋一个数，随后才取最大值。这就是下一章直和公理的动机。另见 \src{T}{§2}。}
+
+\Sec{Exercises}{练习}
+\Prob{Find the cost of a four-valued label at all corners of a $3$ by $4$ rectangle. Add its center as a fifth site. Then add a binary wire along a diagonal. What changes?}
+{求在 $3$ 乘 $4$ 矩形的四个顶点共享四值指标的代价。再让中心也共享此指标，然后添一条沿对角线的二元线。代价怎样变化？}
+\Prob{For a finite planar $S$, put $u_\theta=(\cos\theta,\sin\theta)$. Prove $w(S)=\frac12\int_0^{2\pi} h_S(u_\theta)\,d\theta$ using polar coordinates.}
+{对平面有限集 $S$，令 $u_\theta=(\cos\theta,\sin\theta)$。用极坐标证明 $w(S)=\frac12\int_0^{2\pi} h_S(u_\theta)\,d\theta$。}
+\Prob{Show that $w(S)$ lies between the diameter and the length of any tree spanning $S$, even if the tree has extra vertices.}
+{证明 $w(S)$ 介于直径与任一连通 $S$ 的树的总长度之间，允许树有额外顶点。}
+\Prob{For the pair $U_d,Y_d$ in Chapter 2 on the unit equilateral triangle, compute both $J$ values. Explain why cut integration cannot distinguish them.}
+{将第 2 章的 $U_d,Y_d$ 放在单位等边三角形上。计算两个 $J$ 值，并说明为什么割积分无法区分它们。}

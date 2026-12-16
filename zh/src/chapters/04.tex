@@ -1,0 +1,324 @@
+\Chap{The geometry of the spectrum}{谱的几何}
+
+\Pair{A pair of sites can be tested by matrix rank. On a triangle we would like a single test that sees all three sides, adds on direct sums, and respects every local map. We shall first let a test tell us what the distances are. Only then shall we ask which tests realize a prescribed plane.}
+{两个点之间可以用矩阵秩作检验。在三角形上，我们希望同一个检验能同时看见三条边，对直和可加，并且在任意局部映射下保持单调。我们先让检验本身给出距离，再问哪些检验能实现预先指定的欧氏平面。}
+
+\Sec{The asymptotic spectrum}{渐近谱}
+
+\Def{Spectral point}{谱点}
+{Fix a field \(k\) and a finite set \(I\) of at least two sites. A spectral point assigns a number \(f(T)\in\R_{\ge0}\) to each tensor on \(I\). It preserves \(0,1\), satisfies \(X\le Y\Rightarrow f(X)\le f(Y)\), and obeys
+\[
+ f(X\oplus Y)=f(X)+f(Y),\qquad f(X\otimes Y)=f(X)f(Y).
+\]
+All such tests form the asymptotic spectrum \(\mathcal X_I(k)\).}
+{固定域 \(k\) 和至少含两个点的有限集 \(I\)。谱点给 \(I\) 上的每个张量赋予一个数 \(f(T)\in\R_{\ge0}\)。它保持 \(0,1\)，满足 \(X\le Y\Rightarrow f(X)\le f(Y)\)，并且
+\[
+ f(X\oplus Y)=f(X)+f(Y),\qquad f(X\otimes Y)=f(X)f(Y).
+\]
+所有这样的检验组成渐近谱 \(\mathcal X_I(k)\)。}
+
+\Pair{Every nontrivial cut gives a spectral point by flattening rank. For any spectral point, \(f(D_I(r))=r\), since the full diagonal is a direct sum of \(r\) units. Thus \(Q(T)\le f(T)\le R(T)\). The spectrum is compact for pointwise convergence. Indeed, in coordinate spaces the axioms define a closed subset of the compact product \(\prod_T[0,R(T)]\), by the product compactness theorem.}
+{任一非平凡割的展平秩都是谱点。对每个谱点都有 \(f(D_I(r))=r\)，因为全体点上的对角张量是 \(r\) 个单位元的直和。于是 \(Q(T)\le f(T)\le R(T)\)。渐近谱在逐点收敛拓扑下是紧的。事实上，取坐标空间后，公理在乘积空间 \(\prod_T[0,R(T)]\) 中定义了一个闭集，而乘积紧性定理保证此空间是紧的。}
+
+\Thm{Strict comparison}{严格比较}
+{Let \(X,Y\ne0\). If \(f(X)<f(Y)\) for \emph{every} \(f\in\mathcal X_I(k)\), some integer \(C\ge1\) satisfies
+\[
+ X^{\otimes n}\le D_I(C)\otimes Y^{\otimes n}\qquad(n\ge1).
+\]
+This deep input from Strassen's theory is proved in \src{E}{Lemma~2.2}.}
+{设 \(X,Y\ne0\)。若对\emph{每个} \(f\in\mathcal X_I(k)\) 都有 \(f(X)<f(Y)\)，则存在整数 \(C\ge1\)，使得
+\[
+ X^{\otimes n}\le D_I(C)\otimes Y^{\otimes n}\qquad(n\ge1).
+\]
+这是 Strassen 理论中的深层结果，证明见 \src{E}{引理~2.2}。}
+
+\Cor{Weak comparison}{非严格比较}
+{For \(X,Y\ne0\), \(f(X)\le f(Y)\) throughout the spectrum if and only if the displayed restriction holds with \(C=C_n\) and \(\log C_n=o(n)\).}
+{对 \(X,Y\ne0\)，全谱上都成立 \(f(X)\le f(Y)\) 的充要条件是上式中的限制成立，其中允许 \(C=C_n\) 且 \(\log C_n=o(n)\)。}
+
+\Proof{Apply \(f\), take \(n\)-th roots, and use \(C_n^{1/n}\to1\) to obtain the spectral inequalities. Conversely, let \(C_n\) be the least admissible integer, finite by the rank bound. For fixed \(m\ge1\), compare \(X^{\otimes m}\) strictly with \(D_I(2)\otimes Y^{\otimes m}\). Writing \(n=jm+r\), \(0\le r<m\), we get
+\[
+ C_n\le C(m)\,2^j R(X)^r .
+\]
+Thus \(\limsup_n n^{-1}\log C_n\le 1/m\) for every \(m\).}
+{应用 \(f\)，取 \(n\) 次方根，再用 \(C_n^{1/n}\to1\) 就得到谱不等式。反之，取 \(C_n\) 为满足限制的最小正整数，秩的上界保证它有限。固定 \(m\ge1\)，把 \(X^{\otimes m}\) 与 \(D_I(2)\otimes Y^{\otimes m}\) 作严格比较。写成 \(n=jm+r\)，其中 \(0\le r<m\)，便得
+\[
+ C_n\le C(m)\,2^j R(X)^r .
+\]
+因此对每个 \(m\) 都有 \(\limsup_n n^{-1}\log C_n\le 1/m\)。}
+
+\Rem{Extending the field}{扩张底域}
+{For \(k\subseteq K\), each spectral point over \(K\) restricts to one over \(k\). The converse extension is possible too, by \src{E}{Lemma~2.3}. In particular the same test values can be kept \emph{simultaneously} on all rational tensors when passing to complex scalars. The statement concerns the exact restriction order.}
+{若 \(k\subseteq K\)，则 \(K\) 上每个谱点都能限制到 \(k\) 上。反向扩张也可行，见 \src{E}{引理~2.3}。特别地，从有理数域扩张到复数域时，可以\emph{同时}保留所有有理张量上原来的检验值。这里讨论的是精确限制关系。}
+
+\clearpage\Sec{Distances and changes of scale}{距离与尺度变换}
+
+\Def{Price and placement}{代价与放置}
+{For \(a>0\) put \(H(T)=a\log f(T)\) on nonzero tensors, with \(H(0)=-\infty\). We call \(H\) a spectral functional of scale \(a\). A placement \(x\) assigns the factors of \(T\) to sites. In \(H(T;x)\) we group factors at the same site and insert the scalar \(1\) at unused sites. For \(\varnothing\ne S\subseteq I\) put
+\[
+ \delta(S)=H(D_S(2)),\qquad d(u,v)=\delta(\{u,v\}).
+\]}
+{给定 \(a>0\)，令非零张量的代价为 \(H(T)=a\log f(T)\)，并约定 \(H(0)=-\infty\)。称 \(H\) 为尺度 \(a\) 的谱泛函。放置 \(x\) 指定 \(T\) 的各个因子所在的点。计算 \(H(T;x)\) 时，把位于同一点的因子合并，在未用的点补上标量 \(1\)。对 \(\varnothing\ne S\subseteq I\) 令
+\[
+ \delta(S)=H(D_S(2)),\qquad d(u,v)=\delta(\{u,v\}).
+\]}
+
+\Prop{Transport}{搬移}
+{We have \(\delta(I)=a\), \(H(D_S(q))=\delta(S)\log q\) for \(q\ge1\), and \(d\) is a pseudometric. If the factors of \(T\ne0\) have dimensions \(q_i\), then
+\[
+ \abs{H(T;x)-H(T;y)}\le\sum_i d(x_i,y_i)\log q_i.
+\]}
+{有 \(\delta(I)=a\)，对 \(q\ge1\) 有 \(H(D_S(q))=\delta(S)\log q\)，且 \(d\) 是伪度量。若 \(T\ne0\) 各因子的维数是 \(q_i\)，则
+\[
+ \abs{H(T;x)-H(T;y)}\le\sum_i d(x_i,y_i)\log q_i.
+\]}
+
+\Proof{For \(m=\lfloor n\log q\rfloor\), the diagonal of size \(q^n\) lies between those of sizes \(2^m\) and \(2^{m+1}\) in restriction order. Take prices, divide by \(n\) and pass to the limit. A singleton costs zero. Contracting two binary wires at their common end gives the triangle inequality. Finally a wire \(B_{x_i y_i}(q_i)\) transports factor \(i\) by contracting its old index with one end. Sum the costs and reverse the journey.}
+{令 \(m=\lfloor n\log q\rfloor\)。按限制关系，大小为 \(q^n\) 的对角张量介于大小为 \(2^m\) 和 \(2^{m+1}\) 的对角张量之间。取代价，除以 \(n\) 并令 \(n\) 趋于无穷即可。单点代价为零。在公共端点缩并两条二元线，便得到三角不等式。最后，把旧指标与线 \(B_{x_i y_i}(q_i)\) 的一端缩并，就把第 \(i\) 个因子搬到了新位置。将代价相加，再反向搬移即可。}
+
+\Pair{A diagonal supplies a wire between any two readers by summing out the other indices. Conversely, binary wires on a tree joining \(S\) supply \(D_S(2)\) by enforcing equality at each vertex. Hence
+\[
+ \operatorname{diam} S\le\delta(S)\le\sum_{uv\text{ in the tree}}d(u,v).
+\]
+For a cut rank with \(a=1\), all sites on one side have distance zero from each other. Identifying sites at distance zero leaves just two points at distance one. Transport guarantees that this quotient preserves every price.}
+{将其余指标求和，对角张量就能在任意两个读取点之间给出一条线。反过来，取连接 \(S\) 的一棵树，在每个顶点要求相邻二元线的标签相等，就得到 \(D_S(2)\)。因此
+\[
+ \operatorname{diam} S\le\delta(S)\le\sum_{uv\text{ 为树边}}d(u,v).
+\]
+取尺度 \(a=1\) 的割秩时，同侧各点间的距离都是零。把距离为零的点认同后，只剩两个相距为一的点。搬移不等式保证取商后所有代价都保持不变。}
+
+\Lem{Normalization on a subset}{子集上的归一化}
+{Evaluate tensors on \(\varnothing\ne S\subseteq I\) by padding with trivial factors. If \(\delta(S)>0\), then \(f_S(T)=2^{H(T)/\delta(S)}\) is a spectral point on \(S\). If \(\delta(S)=0\), every nonzero tensor on \(S\) costs zero.}
+{给 \(\varnothing\ne S\subseteq I\) 上的张量补上平凡因子后计算代价。若 \(\delta(S)>0\)，则 \(f_S(T)=2^{H(T)/\delta(S)}\) 是 \(S\) 上的谱点。若 \(\delta(S)=0\)，则 \(S\) 上每个非零张量的代价都是零。}
+
+\Proof{For zero scale, bound the tensor by a diagonal on \(S\). Otherwise write \(e=\delta(S)/a\). The only issue is additivity, since \(\oplus_S\) leaves the padded slots untouched. In \((U\oplus_S V)^{\otimes n}\) collect the words with \(j\) letters \(U\). Local permutations identify their block with
+\[
+ D_S\bigl(\tbinom nj\bigr)\otimes U^{\otimes j}\otimes V^{\otimes(n-j)}.
+\]
+Its \(f\)-value is \(b_j^e\), where \(b_j=\binom nj f_S(U)^j f_S(V)^{n-j}\). Projection selects a block. The sum of all blocks is a restriction of their direct sum on \(I\). With \(M=\max_j b_j\) this gives
+\[
+ M^e\le f(U\oplus_S V)^n\le(n+1)M^e.
+\]
+Also \(M\le(f_S(U)+f_S(V))^n\le(n+1)M\). Taking roots and passing to the limit proves additivity.}
+{尺度为零时，用 \(S\) 上的对角张量作上界即可。否则令 \(e=\delta(S)/a\)。只需证明可加性，其难点在于 \(\oplus_S\) 不改变补上的因子。在 \((U\oplus_S V)^{\otimes n}\) 中，把恰含 \(j\) 个 \(U\) 的词收集起来。经局部置换，这一块等价于
+\[
+ D_S\bigl(\tbinom nj\bigr)\otimes U^{\otimes j}\otimes V^{\otimes(n-j)}.
+\]
+它的 \(f\) 值为 \(b_j^e\)，其中 \(b_j=\binom nj f_S(U)^j f_S(V)^{n-j}\)。用投影可选出任一块，所有块的和又是它们在 \(I\) 上直和的限制。记 \(M=\max_j b_j\)，便有
+\[
+ M^e\le f(U\oplus_S V)^n\le(n+1)M^e.
+\]
+另有 \(M\le(f_S(U)+f_S(V))^n\le(n+1)M\)。两式取相应次数的方根并取极限，即得可加性。}
+
+\Def{Spectral space}{谱空间}
+{A spectral space is a metric space with prices for all finite placements over \(k\). On each finite set \(S\) of positive diameter the prices come from one spectral point at scale \(\delta(S)\). Binary wires cost their distances, nonzero tensors at a single site cost zero, and inserting trivial factors preserves prices. The last condition is called compatibility.}
+{谱空间是一个度量空间，配备了域 \(k\) 上所有有限放置的代价。对每个直径为正的有限集 \(S\)，其代价都来自同一个尺度为 \(\delta(S)\) 的谱泛函。二元线的代价等于端点间的距离，单点上的非零张量代价为零，插入平凡因子保持代价。最后这个条件称为相容性。}
+
+\Pair{A single finite spectral point now gives a spectral space on its metric quotient. Transport lets us move all factors in a zero-distance class to one representative. The normalization lemma supplies the spectral point on every set of representatives. For \(S\subseteq I\) of positive diameter the change of scale reads \(f_I(T\otimes1)=f_S(T)^{\delta(S)/\delta(I)}\).}
+{现在，一个有限点集上的谱点就在度量商上给出了谱空间。由搬移不等式，可把每个零距离等价类内的所有因子移到同一代表点。归一化引理为每个代表点集提供了谱点。对直径为正的 \(S\subseteq I\)，尺度变换公式为 \(f_I(T\otimes1)=f_S(T)^{\delta(S)/\delta(I)}\)。}
+
+\Cor{The sum bound}{和的估计}
+{Let \(T_1,\ldots,T_m\) have common output spaces on \(S\). Then
+\[
+ H\Big(\sum_{j=1}^m T_j\Big)\le\max_j H(T_j)+\delta(S)\log m.
+\]}
+{设 \(T_1,\ldots,T_m\) 在 \(S\) 上有相同的输出空间。则
+\[
+ H\Big(\sum_{j=1}^m T_j\Big)\le\max_j H(T_j)+\delta(S)\log m.
+\]}
+
+\Proof{For positive scale, fold the blocks of the direct sum into the outputs. This bounds the \(f_S\)-value by \(\sum_j f_S(T_j)\le m\max_j f_S(T_j)\). Take scaled logarithms. At zero scale check directly. Crucially, each construction can discard its own auxiliary sites before we form the sum.}
+{尺度为正时，将直和的各块映到共同输出空间。和的 \(f_S\) 值至多是 \(\sum_j f_S(T_j)\le m\max_j f_S(T_j)\)。取对数再乘尺度即可。尺度为零时直接验证。关键在于，各项都能先删去自身的辅助点，然后再求和。}
+
+\Sec{Which distances occur?}{哪些距离可以实现？}
+
+\Pair{A geodesic from \(u\) to \(v\) is a path \(\gamma\) on \([0,1]\) satisfying \(d(\gamma(s),\gamma(t))=|s-t|d(u,v)\), with the indicated endpoints. A space is geodesic if every pair admits such a path. We call an isometric copy of an entire \(\R^d\) a \emph{flat}. Realizing four corners at the right distances and realizing a whole plane of prices are different requirements.}
+{从 \(u\) 到 \(v\) 的测地线是定义在 \([0,1]\) 上、以这两点为端点且满足 \(d(\gamma(s),\gamma(t))=|s-t|d(u,v)\) 的路径 \(\gamma\)。若每对点都能用测地线连接，就称该空间为测地空间。整个 \(\R^d\) 的等距副本称为\emph{欧氏平坦子空间}。实现四个顶点间的指定距离与在整个平面上实现一族代价，是两个不同的要求。}
+
+\Thm{Geodesic geometry}{测地几何}
+{Every spectral space extends, preserving prices, to a complete geodesic spectral space. Along simultaneous geodesics \(x_i(t)\), \(H(T;x(t))\) is convex for each \(T\ne0\). The extension is \(\mathrm{CAT}(0)\), meaning that distances on the sides of a geodesic triangle are at most their Euclidean comparison distances. In particular a midpoint \(m\) of \(x,y\) satisfies
+\[
+ d(z,m)^2\le \tfrac12 d(z,x)^2+\tfrac12 d(z,y)^2-\tfrac14 d(x,y)^2.
+\]
+We use \src{E}{Prop.~3.3, Cor.~3.4, Thm.~4.3} without proof.}
+{每个谱空间都能扩张为完备的测地谱空间，并保持原有代价。让各点沿测地线 \(x_i(t)\) 同步运动，则对每个 \(T\ne0\)，\(H(T;x(t))\) 都是凸函数。扩张后的空间是 \(\mathrm{CAT}(0)\) 空间，即测地三角形边上各点之间的距离至多为同边长欧氏三角形上对应点间的距离。特别地，\(x,y\) 的中点 \(m\) 满足
+\[
+ d(z,m)^2\le \tfrac12 d(z,x)^2+\tfrac12 d(z,y)^2-\tfrac14 d(x,y)^2.
+\]
+这里引用 \src{E}{命题~3.3、推论~3.4、定理~4.3}，不作证明。}
+
+\Ex{Four sites that fail}{无法实现的四点距离}
+{Consider four cyclically ordered sites with consecutive distances \(1\) and opposite distances \(2\). With \(x,y\) opposite, either remaining vertex \(z\) satisfies \(d(z,m)^2\le1-1=0\). They would coincide. These distances are the sum of the two coordinate cut metrics on \(\{0,1\}^2\). Adding legitimate cut distances can thus take us outside spectral geometry.}
+{取循环排列的四个点，令相邻点间距离为 \(1\)，相对点间距离均为 \(2\)。取相对的顶点 \(x,y\)，则另外两个顶点中的任意一个 \(z\) 都满足 \(d(z,m)^2\le1-1=0\)。于是这两点必须重合。这组距离恰是 \(\{0,1\}^2\) 上两个坐标割伪度量之和。可见，即使每个割距离都能实现，相加后也可能超出谱几何的范围。}
+
+\Thm{Euclidean realization}{欧氏实现}
+{Over any field \(k\), every real Hilbert space admits a compatible system of prices realizing its metric. One can choose it invariant under isometries and positively homogeneous in the placement, \(H(T;tx)=tH(T;x)\) for \(t\ge0\), \(T\ne0\). This is an existence theorem, \src{E}{Thms.~1.1, 1.2}.}
+{在任意域 \(k\) 上，每个实 Hilbert 空间都具有能实现其度量的相容代价系统。可以选取一个在等距变换下不变且关于放置正齐次的系统，即对 \(t\ge0,\ T\ne0\) 有 \(H(T;tx)=tH(T;x)\)。这是一个存在性定理，见 \src{E}{定理~1.1、1.2}。}
+
+\Pair{The hardest step is the existence of flats in unbounded dimensions. The proof in \src{E}{Parts II and III} assumes a largest dimension, rules out even sufficiently accurate larger cubes, and uses this obstruction to compress certain tensor networks. A network made to evaluate the compressed computation then forces a contradiction. Nonpositive curvature alone would allow a tree, so it cannot by itself supply a plane.}
+{最难的一步是证明存在维数任意大的平坦子空间。\src{E}{第二、三部分} 的证明假设存在最大维数，进而排除对更高维立方体足够精确的近似，并借此压缩某些张量网络。随后，构造一个能计算压缩结果的网络，导出矛盾。仅有非正曲率仍允许树状空间，因而不足以推出平面的存在。}
+
+\Thm{Flat diagonal law}{平坦子空间上的对角公式}
+{In \emph{every} spectral system on a Euclidean flat, for each finite nonempty \(S\) and integer \(q\ge1\),
+\[
+ H(D_S(q))=w(S)\log q.
+\]
+The same holds inside any isometrically embedded convex Euclidean region. See \src{E}{Thm.~5.3} and \src{T}{Thm.~4.2}. We prove the whole-plane case below.}
+{在欧氏平坦子空间上的\emph{每个}谱系统中，对任意非空有限集 \(S\) 及整数 \(q\ge1\)，均有
+\[
+ H(D_S(q))=w(S)\log q.
+\]
+对等距嵌入的任意欧氏凸区域，结论也成立。见 \src{E}{定理~5.3} 与 \src{T}{定理~4.2}。下节证明整个平面的情形。}
+
+\Ex{The price of alternatives}{多种构造的代价}
+{Suppose \(D_S(2^{20})\) on a unit equilateral triangle is a sum of eight outputs of wire networks. Each network may use its own auxiliary points in the plane. If \(L\) is the largest total wire cost among them, then \(30\le L+\tfrac32\log 8\), so \(L\ge25.5\). With unit edges and integer numbers of bits, some network needs at least \(26\) bits of wire capacity. The estimate does not construct such a network.}
+{设单位等边三角形上的 \(D_S(2^{20})\) 是八个线网络的输出之和，每个网络可在平面上选用自己的辅助点。记这八个网络中最大的线总代价为 \(L\)，则 \(30\le L+\tfrac32\log 8\)，即 \(L\ge25.5\)。若只用单位长度的边且比特数均为整数，则某个网络至少需要 \(26\) 比特的线容量。这个估计并未给出相应网络的构造。}
+
+\Sec{Why half the perimeter?}{为什么是半周长？}
+
+\Pair{We give a planar argument using edge vectors. It uses joint convexity and one further algebraic input. A label is \emph{readable} at the sites of \(A\) if their local spaces split into \(q\) blocks each and all nonzero coefficients have matching block numbers there. Appending a copy at \(z\) means adjoining \(e_j\) at \(z\) to the part with common number \(j\).}
+{下面用边向量给出一个平面证明。除联合凸性外，还需要一条代数结论。若 \(A\) 中每个点的局部空间都分成 \(q\) 块，且所有非零系数在这些点的分块编号均一致，就称这一标签在 \(A\) 上\emph{可读}。在 \(z\) 增添一个副本，就是给公共编号为 \(j\) 的部分在 \(z\) 补上因子 \(e_j\)。}
+
+\Lem{Copying a readable label}{复制可读标签}
+{If \(T'\) is obtained from \(T\ne0\) by this operation, \(A\ne\varnothing\), then
+\[
+ H(T')-H(T)\le\bigl(\delta(A\cup\{z\})-\delta(A)\bigr)\log q .
+\]
+Apply \src{E}{Prop.~5.2} after exposing each block number as a separate index by a local embedding with a left inverse. If $z\in A$, copying and deleting locally give equality. Consequently, if \(A\cap B\ne\varnothing\),
+\[
+ \delta(A\cup B)+\delta(A\cap B)\le\delta(A)+\delta(B).
+\]}
+{若由上述操作从 \(T\ne0\) 得到 \(T'\)，且 \(A\ne\varnothing\)，则
+\[
+ H(T')-H(T)\le\bigl(\delta(A\cup\{z\})-\delta(A)\bigr)\log q .
+\]
+用带左逆的局部嵌入将块号写成单独的指标，再应用 \src{E}{命题~5.2}。若 $z\in A$，则局部复制和删除给出等号。由此可知，若 \(A\cap B\ne\varnothing\)，则
+\[
+ \delta(A\cup B)+\delta(A\cap B)\le\delta(A)+\delta(B).
+\]}
+
+\Pair{Indeed, start with the diagonal on \(A\), designating \(A\cap B\) as readers. Add the sites of \(B\setminus A\) one at a time, enlarging the designated set at each step. The bounds on the increments telescope to \(\delta(B)-\delta(A\cap B)\).}
+{事实上，从 \(A\) 上的对角张量出发，指定 \(A\cap B\) 为读取点集。逐个加入 \(B\setminus A\) 中的点，每一步都将新点纳入读取点集。各步增量上界相加，中间项相消，得到 \(\delta(B)-\delta(A\cap B)\)。}
+
+\Lem{Three readers}{三个读取点}
+{For any three distinct sites \(a,b,c\) of a spectral space,
+\[
+ 2\delta(\{a,b,c\})\le d(a,b)+d(b,c)+d(c,a).
+\]}
+{对谱空间中任意三个不同点 \(a,b,c\)，有
+\[
+ 2\delta(\{a,b,c\})\le d(a,b)+d(b,c)+d(c,a).
+\]}
+
+\Proof{Take arbitrarily large \(N\) and \(B\subseteq\{1,\ldots,N\}\) with \(|B|=N^{1-o(1)}\) such that \(u+v=2w\) in \(B\) implies \(u=v=w\). Exercise \hyperlink{ex:4.3}{4.3} constructs such a sequence. Give the three edges independent labels \(i,j,k\) in \(\{1,\ldots,3N\}\). At the three vertices project onto the pairs satisfying, respectively,
+\[
+ j-i\in B,\qquad k-j\in B,\qquad k-i\in\{2w:w\in B\}.
+\]
+Survivors have \(j-i=k-j\). Any one local pair determines the whole triple, so local relabeling yields a diagonal. It has size at least \(N|B|\) by taking \(i\le N\) and any common difference in \(B\). Compare prices and use \(\log(N|B|)/\log(3N)\to2\).}
+{取任意大的一列 \(N\) 及 \(B\subseteq\{1,\ldots,N\}\)，使得 \(|B|=N^{1-o(1)}\)，且在 \(B\) 中 \(u+v=2w\) 蕴含 \(u=v=w\)。练习 \hyperlink{ex:4.3}{4.3} 给出构造。令三条边分别带有独立标签 \(i,j,k\)，均取值于 \(\{1,\ldots,3N\}\)。在三个顶点处分别投影到满足下列条件的标签对上
+\[
+ j-i\in B,\qquad k-j\in B,\qquad k-i\in\{2w:w\in B\}.
+\]
+保留下来的项都满足 \(j-i=k-j\)。任意一对局部标签都能确定整个三元组，因此局部重新编号后得到对角张量。只取 \(i\le N\) 和 \(B\) 中任一公差就能得到至少 \(N|B|\) 项。比较代价，并用 \(\log(N|B|)/\log(3N)\to2\) 即可。}
+
+\diagram{
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\coordinate (A) at (0,0);
+\coordinate (B) at (3.15,0);
+\coordinate (C) at (1.575,1.85);
+\draw[sea,thick] (A)--node[below,ink] {\(j\)}(B)--node[above right,ink] {\(k\)} (C)--node[above left,ink] {\(i\)} cycle;
+\foreach \P in {A,B,C}{\fill[sea] (\P) circle (2pt);}
+\node[below left] at (A) {\(\scriptstyle j-i\in B\)};
+\node[below right] at (B) {\(\scriptstyle k-j\in B\)};
+\node[above] at (C) {\(\scriptstyle k-i\in 2\cdot B\)};
+\draw[->,clay,thick] (4.05,.84)--(5.15,.84);
+\node[align=center] at (7.60,.84) {\(\displaystyle (i,j,k)=(i,i+u,i+2u)\)\\[4pt]\(\displaystyle u\in B\)};
+\end{tikzpicture}}
+{Each vertex sees only two integers. Here \(2\cdot B=\{2u:u\in B\}\).}
+{每个顶点只能看到两个整数。这里 \(2\cdot B=\{2u:u\in B\}\)。}
+
+\Pair{\textbf{Reduction to homogeneity.} On a whole plane, translating all factors along a line gives a convex function of displacement, bounded above by the cost of moving all factors to the first. Thus prices are translation invariant. For fixed \(T\ne0\), convexity and \(H(T;0)=0\) make \(H(T;tx)/t\) nondecreasing for \(t>0\). Transport bounds it above. Its limits at zero and infinity each define homogeneous systems. Indeed wire distances persist, and on every finite set of positive diameter the rescaled \(\delta\) stays between the diameter and a tree length. Normalization and passage to the limit preserve all spectral axioms. It suffices to get the same answer in both systems.}
+{\textbf{化为齐次情形。} 在整个平面上，把所有因子沿一条直线同步平移，代价是位移的凸函数。把所有因子搬到第一个因子的位置所需的代价给出了与位移无关的上界，故代价具有平移不变性。固定 \(T\ne0\)，由凸性和 \(H(T;0)=0\) 知 \(H(T;tx)/t\) 在 \(t>0\) 上单调不减，搬移不等式给出上界。它在零和无穷处的极限各定义了一个齐次系统。事实上，线的代价仍等于距离，而在每个直径为正的有限集上，缩放后的 \(\delta\) 始终介于直径与树长之间。归一化再取极限就保留了全部谱点公理。只需在这两个系统中得到相同的答案。}
+
+\Pair{\textbf{Convex hulls.} Append one more factor to a diagonal. At each old site one can copy it locally, and anywhere one can delete it with the all-ones covector. Convexity in its position now makes the increment zero throughout the hull. Write \(\delta(K)\) for the value on the vertices of a convex polygon \(K\), allowing segments and points. Write \(K+L=\{x+y:x\in K,y\in L\}\). In a homogeneous system,
+\[
+ \delta(K+L)\le\delta(K)+\delta(L).
+\]
+Indeed, index the diagonal's factors by vertex pairs \((x,y)\). Interpolate from \(x\) to \(y\) at time \(1/2\), then dilate by two.}
+{\textbf{凸包。} 给对角张量增加一个因子。在任一原有点都能局部复制它，在任何位置都能用全一余向量删去它。对该因子位置的凸性表明，整个凸包内的代价增量均为零。用 \(\delta(K)\) 表示凸多边形 \(K\) 顶点集的代价，允许退化为线段或点。记 \(K+L=\{x+y:x\in K,y\in L\}\)。在齐次系统中，
+\[
+ \delta(K+L)\le\delta(K)+\delta(L).
+\]
+事实上，以顶点对 \((x,y)\) 给对角张量的因子编号。从 \(x\) 向 \(y\) 插值到 \(1/2\) 处，再放大两倍即可。}
+
+\Lem{Adding a segment or a triangle}{加上线段或三角形}
+{In a homogeneous system on the plane, for every convex polygon \(K\) and every segment or triangle \(L\), \(\delta(K+L)=\delta(K)+w(L)\).}
+{在平面的齐次系统中，对任意凸多边形 \(K\) 及任意线段或三角形 \(L\)，有 \(\delta(K+L)=\delta(K)+w(L)\)。}
+
+\Proof{By translation take \(L=[0,v]\) in the segment case. Stack copies of the vertex set of \(K\) at offsets \(0,v,\ldots,mv\). Each new pair of consecutive layers overlaps the previous stack in at least one layer. The copying lemma and translation invariance give
+\[
+ m\norm{v}\le\delta(K+[0,mv])
+ \le\delta(K)+m\bigl(\delta(K+L)-\delta(K)\bigr).
+\]
+Divide by \(m\) and pass to the limit. Subadditivity gives the opposite bound.
+
+For a triangle \(L\), \(L+(-L)\) is the sum of the three segments from zero to its oriented edge vectors. Their subset sums are zero and the six vertex differences. Adding these segments therefore costs \(2w(L)\). Adding \(L\) and then \(-L\) costs at most \(w(L)\) at each step by the three-reader lemma and subadditivity. Both steps must attain their bounds.}
+{在线段情形，平移后可设 \(L=[0,v]\)。将 \(K\) 的顶点集分别平移 \(0,v,\ldots,mv\)，逐层叠加。每次加入的相邻两层与原有各层至少有一层重合。由复制引理及平移不变性可得
+\[
+ m\norm{v}\le\delta(K+[0,mv])
+ \le\delta(K)+m\bigl(\delta(K+L)-\delta(K)\bigr).
+\]
+除以 \(m\) 后取极限。反向估计由次可加性得到。
+
+若 \(L\) 是三角形，则 \(L+(-L)\) 等于由原点连向三个有向边向量的线段之和，因为这三个向量所有子集的和恰为零及六个顶点差。加上这些线段共需代价 \(2w(L)\)。由三个读取点引理和次可加性，先加 \(L\) 再加 \(-L\)，每一步代价至多为 \(w(L)\)。所以两步都必须达到上界。}
+
+\Proof{\emph{Conclusion of the flat diagonal law in the plane.} Traverse a convex polygon counterclockwise. Its edge vectors sum to zero, so zero lies in the convex hull of their unit directions. Some two or three directions already have this property. To see this, in any convex representation with more than three positive weights, perturb the weights along an affine dependence until one vanishes. These selected directions form a closed segment traversed both ways or a triangle with positive edge lengths. Multiply these lengths by the largest common factor that fits the available edges, subtract, and repeat. The remaining vectors still sum to zero.
+
+This decomposes the polygon, up to translation, as a Minkowski sum of segments and triangles. Indeed, the face maximizing a linear form on a sum is the sum of the maximizing faces. Thus parallel edge lengths add in each outward normal direction, and the ordered edges determine the polygon up to translation. Apply the lemma successively, starting with a point. As \(w\) adds under Minkowski sums by the maximum formula, we obtain \(\delta(K)=w(K)\). The two limiting systems agree, and the scaling rule gives all \(q\).}
+{\emph{完成平面对角公式的证明。} 逆时针绕凸多边形一周，其边向量之和为零，故零属于各边单位方向向量的凸包。只取其中两个或三个方向就能做到这一点。事实上，若凸组合中有超过三个正权重，就沿一个仿射相关关系调整权重，直到某一项变成零。选出的方向可组成往返的一条线段或各边长度为正的三角形。将这些长度同比例缩放，在不超过原边长的前提下恰好用尽某一条边，扣除用量再重复。剩余向量之和仍为零。
+
+这样就把原多边形分解成若干线段与三角形的 Minkowski 和，至多相差一个平移。理由是，线性函数在和集上的最大值面等于各自最大值面的和。因此在每个外法向方向上，平行边的长度相加，而有序边向量唯一确定多边形的形状和位置，允许整体平移。从一个点出发逐次使用引理。由最大值公式，\(w\) 对 Minkowski 和可加，故 \(\delta(K)=w(K)\)。两个极限系统给出相同的结果，再由尺度公式即可处理所有 \(q\)。}
+
+\Cor{The exact triangle rate}{等边三角形的精确渐近代价}
+{Let \(L_n\) be the minimum total number of wire bits on the three unit edges needed to produce \(D_{\{a,b,c\}}(2^n)\) by a single restriction. Then \(L_n/n\to3/2\).}
+{只用等边三角形的三条单位边，设以一次限制产生 \(D_{\{a,b,c\}}(2^n)\) 所需的最小线比特总数为 \(L_n\)。则 \(L_n/n\to3/2\)。}
+
+\Proof{Euclidean realization and the flat diagonal law give \(L_n\ge3n/2\). In the three-reader proof, supply \(\lceil\log(3N)\rceil\) bits on each edge and project to \(3N\) labels. The construction yields at least \(\lfloor\log(N|B|)\rfloor\) shared bits. Their cost per bit tends to \(3/2\) along this sequence. Tensoring two constructions gives \(L_{m+n}\le L_m+L_n\), so Fekete's lemma gives the limit for all \(n\).}
+{由欧氏实现和对角公式有 \(L_n\ge3n/2\)。在三个读取点的证明中，每条边提供 \(\lceil\log(3N)\rceil\) 比特，再投影到 \(3N\) 个标签。该构造产生至少 \(\lfloor\log(N|B|)\rfloor\) 个共享比特。沿此序列，每比特代价趋于 \(3/2\)。将两个构造作张量积有 \(L_{m+n}\le L_m+L_n\)，由 Fekete 引理便得到整个序列的极限。}
+
+\Pair{For a product \(Y\) of shared labels this proves \(H(Y)=w(Y)\) on the plane. For a general tensor the theorem makes no uniqueness assertion. A later comparison will take a supremum over systems. Even a tiny perturbation can increase matrix rank, so the exact argument alone gives no stability estimate.}
+{对共享标签的乘积 \(Y\)，我们已在平面上证明 \(H(Y)=w(Y)\)。对一般张量，定理没有断言唯一性。后面的比较将对各个系统取上确界。即使很小的扰动也能增大矩阵秩，因此单靠精确情形的论证还得不到稳定性估计。}
+
+\Ex{Revisiting the equal ranks}{重看割秩相同的例子}
+{On the unit equilateral triangle compare $U_d,Y_d$ of Chapter~2. For every ordinary planar system the sum rule gives
+\[
+ H(U_d)\le\log(d-1)+\tfrac32\log3,\qquad H(Y_d)=\tfrac32\log d.
+\]
+At $d=64$ the upper bound is less than $6+2.38=8.38$, while the right side is $9$. Hence $Y_{64}\nleq U_{64}$ although no cut detects this. Contracting the first leg against $e_0^*$ recovers a wire, so $H(U_d)\ge\log(d-1)$. The gap grows as $\tfrac12\log d+O(1)$.}
+{在单位等边三角形上比较第 2 章的 $U_d,Y_d$。对每个普通平面谱系统，求和法则给出
+\[
+ H(U_d)\le\log(d-1)+\tfrac32\log3,\qquad H(Y_d)=\tfrac32\log d.
+\]
+当 $d=64$ 时，前一上界小于 $6+2.38=8.38$，后一数值为 $9$。因此 $Y_{64}\nleq U_{64}$，尽管没有一个割能检测到这一点。用 $e_0^*$ 缩并第一条腿得到一条线，故 $H(U_d)\ge\log(d-1)$。差距按 $\tfrac12\log d+O(1)$ 增长。}
+
+\clearpage\Sec{Exercises}{练习}
+
+\Prob{Prove that \(\lim_n R(T^{\otimes n})^{1/n}=\max_f f(T)\). If \(Q(T)\ge2\), also prove \(\lim_n Q(T^{\otimes n})^{1/n}=\min_f f(T)\). Use strict comparison after fixing a block length.}
+{证明 \(\lim_n R(T^{\otimes n})^{1/n}=\max_f f(T)\)。若 \(Q(T)\ge2\)，再证明 \(\lim_n Q(T^{\otimes n})^{1/n}=\min_f f(T)\)。可以先固定分块长度，再使用严格比较。}
+
+\Prob{For an equilateral triangle \(I\) of side one, let \(S\) be one edge's endpoints. Compute \(f_I(D_S(8))\) and \(f_S(D_S(8))\) in a Euclidean system. Determine the cost of appending a copy of the same label at the third vertex.}
+{设 \(I\) 是单位等边三角形的顶点集，\(S\) 是一条边的端点集。在欧氏系统中计算 \(f_I(D_S(8))\) 与 \(f_S(D_S(8))\)。求把同一标签复制到第三个顶点的额外代价。}
+
+\Prob{Construct the sets used in the three-reader lemma. Take \(r\) digits from \(0,\ldots,r-1\) in base \(2r\), and select digit vectors having a common squared Euclidean norm. Why can there be no nonconstant three-term arithmetic progression?}
+{构造三个读取点引理所用的集合。在 \(2r\) 进制中取 \(r\) 位数码，每位选自 \(0,\ldots,r-1\)，只选欧氏范数平方相同的数码向量。为什么这样选出的数中不含非常数三项等差数列？}
+
+\Prob{Suppose \(T\) has a readable label on \(A\), with nonzero pieces \(T_j\). For any probability vector \(p\) on these pieces show
+\[
+ H(T)\ge\sum_j p_jH(T_j)-\delta(A)\sum_{p_j>0}p_j\log p_j.
+\]
+First take rational \(p\) and retain words with prescribed frequencies in \(T^{\otimes n}\). See \src{T}{Cor.~4.1}.}
+{设 \(T\) 在 \(A\) 上有可读标签，非零分块为 \(T_j\)。对这些分块上的任意概率向量 \(p\)，证明
+\[
+ H(T)\ge\sum_j p_jH(T_j)-\delta(A)\sum_{p_j>0}p_j\log p_j.
+\]
+先取有理的 \(p\)，在 \(T^{\otimes n}\) 中只保留具有指定频率的词。参见 \src{T}{推论~4.1}。}

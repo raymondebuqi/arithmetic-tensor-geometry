@@ -1,0 +1,75 @@
+\Chap{Modular comparison}
+\Pair{An estimate for a single approximation and a definition of asymptotic convertibility serve different purposes. To substitute one approximate construction into another, we must predict how a local map amplifies an error. The size and the denominator of the map enter in different ways.}
+
+\Sec{The order of the quantifiers}
+\Def{Dyadic height}{A dyadic number has height at most $h\ge0$ if its reduced denominator and its absolute value are both at most $2^h$. The height of an array is bounded entrywise. Here height is a bound in one fixed coordinate system. Chapter 8 uses another height adapted to number fields.}
+\Def{Modular preorder}{For dyadic tensors $X,Y$ at the same set $I$ of at least two sites, write $X\preceq_{\rm M}Y$ if for every $\eta>0$ and every integer $c\ge1$, all sufficiently large $n$ admit
+\[
+ \begin{aligned}
+ X^{\otimes n}&=P_n+G_n+L_n,\\
+ P_n&\le D_I(m_n)\otimes Y^{\otimes n},\qquad m_n\le 2^{\eta n},\\
+ G_n&\in2^{cn}\Z\quad\text{entrywise},\qquad
+ \norm{L_n}_\infty\le 2^{-cn}.
+ \end{aligned}
+\]
+Here $\norm{\cdot}_\infty$ is the maximum of entry magnitudes. The maps giving $P_n$ must be dyadic of height at most $C n$ for some $C=C(X,Y,\eta,c)$. See \src{T}{Def.~5.1}.}
+\Pair{The tester chooses the overhead rate $\eta$ and the accuracy rate $c$ first. The constructor then chooses $C$ and a starting power. In particular $C$ may grow with $c$. It is unjustified to divide the denominator bits by $cn$ and declare the quotient small. Conversely, a single approximation as in Chapter 5 does not assert the existence of this entire family.}
+\Ex{A scalar multiplier}{Apply a scalar $a=2^{-u}m$ with $m\in\Z$ and $|a|\le2^v$ to an error $G+L$ where $G\in2^q\Z$ and $|L|\le2^{-s}$. Then $aG\in2^{q-u}\Z$ and $|aL|\le2^{v-s}$. Adding $N$ such terms with common bounds costs at most another $\log N$ bits of absolute accuracy and no further divisibility.}
+
+\Sec{Substitution}
+\Prop{Exact maps and transitivity}{An exact rational restriction between dyadic tensors implies modular comparison. The modular relation is transitive. Consequently it is well defined on rational tensors by taking nonzero scalar multiples that clear denominators.}
+\Proof{For an exact restriction take the tensor powers of its maps. Each output coordinate is a sum of at most $2^{an}$ terms, each involving a fixed number $k=|I|$ of map entries and one input entry, of magnitudes at most $2^{an}$ for some constant $a$. Round each map entry to $bn$ binary places. Replacing factors one at a time bounds the total error by
+\[
+ 2^{an} k\,2^{-bn}(2^{an}+1)^k .
+\]
+For sufficiently large fixed $b$ this is at most $2^{-cn}$. No divisible error is needed.
+
+Now take $X\preceq_{\rm M}Y\preceq_{\rm M}Z$. Choose the outer construction for $X$ from $Y$ with rates $\eta/2,c+1$. For this fixed construction all products of map entries have a common denominator dividing $2^{an}$, and the sum of their magnitudes for one output coordinate is at most $2^{an}$, increasing the integer $a$ if necessary. Use the inner construction for $Y$ from $Z$ with rates $\eta/2,c+1+a$. Its two errors after substitution retain rates at least $c+1$. The old and new errors together meet rate $c$. The copy counts multiply. Composing maps takes sums of exponentially many products of bounded length, with common dyadic denominators of at most linearly many bits. Their heights remain $O(n)$. Nonzero rational rescalings in either direction are exact rational restrictions.}
+
+\Lem{Even bases}{If the test succeeds with a fixed even radix $D$ in place of $2$ in both error bounds and the map height bounds, retaining $m_n\le2^{\eta n}$, then $X\preceq_{\rm M}Y$ for integral $X,Y$. Here denominators divide $D^{O(n)}$.}
+\Proof{Use rate $c+1$. The multiple of $D^{(c+1)n}$ is divisible by $2^{cn}$. Keep it unchanged. Round the maps as in the preceding proof to add at most $2^{-(c+1)n}$ to the small error.}
+
+\Sec{Why cut ranks survive}
+\Thm{Monotonicity of flattening rank}{If $X\preceq_{\rm M}Y$ then $r_X(A)\le r_Y(A)$ at every nontrivial cut. The target here is arbitrary. See \src{T}{Lemma~5.2}.}
+\Proof{Use integral representatives. Suppose $r=r_X(A)>s=r_Y(A)$. Choose an invertible $r$ by $r$ submatrix $U$ of the first flattening and $\eta>0$ with $2^\eta s<r$. Restrict the comparison to the rows and columns of $U^{\otimes n}$. The resulting integer matrix
+\[
+ M_n=U^{\otimes n}-G'_n=P'_n+L'_n
+\]
+is close to a matrix $P'_n$ of rank at most $k_n=\lfloor 2^{\eta n}s^n\rfloor$. Primes denote the selected submatrices.
+
+Take $c$ larger than both $\log r+1$ and the exponent of two in $\det U$. Entries of $(U^{-1})^{\otimes n}$ have denominators dividing $|\det U|^n$. Thus $(U^{-1})^{\otimes n}M_n$ equals the identity modulo two in the ring of fractions with odd denominators. Its determinant is nonzero. Hence $|\det M_n|\ge1$.
+
+On the kernel of $P'_n$ the norm of the operator $M_n$ is at most $\norm{L'_n}_F\le r^n2^{-cn}$. Therefore all but at most $k_n$ singular values of $M_n$ are at most $2^{-n}$. Indeed, any larger collection of right singular vectors with larger values would have span meeting that kernel nontrivially. All singular values are at most $2^{an}$ for some fixed $a$ by the map height bounds. Consequently
+\[
+ 0\le\log|\det M_n|\le an k_n-n(r^n-k_n),
+\]
+which is negative eventually since $k_n/r^n\to0$.}
+\Pair{In this proof $a$ is chosen after $c$. We never need $a<c$. The exponentially small proportion of exceptional singular values is what makes the determinant argument work.}
+
+\Sec{The modular spectrum}
+\Def{Modular spectral point}{A modular spectral point is a spectral point on rational tensors that is also monotone for $\preceq_{\rm M}$. The preceding theorem gives examples. The new inequalities cut out a closed subset of the ordinary spectrum.}
+\Thm{Modular comparison criterion}{On a fixed set of at least two sites, $X\preceq_{\rm M}Y$ holds if and only if $f(X)\le f(Y)$ for every modular spectral point $f$. See \src{T}{Lemmas~5.2--5.3}.}
+\Sketch{One implication is the definition. In the other direction the cited semiring argument checks compatibility with direct sum and product. The general asymptotic spectrum theorem \src{W}{Thm.~3.22} then gives
+\[
+ X^{\otimes j}\preceq_{\rm M}D_I(K_j)\otimes Y^{\otimes j},
+ \qquad \log K_j=o(j).
+\]
+Here is the important final step. For $Y\ne0$ scale it to an integral array whose entries have greatest common divisor one. A Bézout combination of coordinate projections on finitely many direct copies gives the unit by integral maps. Hence a fixed multiple of $Y$ supplies an integral $X$ exactly.
+
+Choose $j$ with $\log K_j<\eta j/3$ and write $n=jt+r$, $0\le r<j$. Test the displayed comparison at power $t$ with copy exponent $\eta j/3$. Including $K_j^t$ costs at most $2^{2\eta jt/3}$ copies. Supply the bounded remainder exactly. Raising the block accuracy rate above $cj$ by a fixed amount pays for the remainder and for both error losses. This converts the conclusion on blocks to the required test for all large $n$.}
+
+\Sec{Where the geometry enters}
+\Thm{Existence of modular flats}{For every $k\ge1$ there is a compatible system on the whole of $\R^k$ with binary wire values equal to Euclidean distances, induced on each finite set of positive diameter by a modular spectral point. One can also choose a compatible isometry-invariant homogeneous system on Hilbert spaces. These are deep inputs from \src{T}{Thm.~5.8, Cor.~5.9}.}
+\Pair{It is tempting to invoke Chapter 4 directly. That would give ordinary spectral points, with no guarantee that they preserve the stronger preorder. The dimension induction in the proof deserves a careful reading because the next chapter will use its conclusion.}
+\Sketch{First, segment insertion and completion extend a two-point test to a modular line. In a complete geodesic modular space the ordinary curvature theorem applies. A compactness argument shows that if a $(k+1)$-flat is absent, even the finite distance table of the unit $(k+1)$-cube stays uniformly away from realization. Indeed a limiting realization of the corners fills a solid cube by metric rigidity, and magnification at the center then gives the entire flat. These steps use \src{T}{Lemmas~5.5--5.6, Prop.~5.7}.
+
+Assume the $k$-flat exists. In that dimension alone the proof of Chapter 7 yields a lower bound for $E$ binary wires joining pairs $-e_i,e_i$. Their total length is $2E$. Under the stated error scales in §7.5, losing a fixed positive fraction of this length is impossible.
+
+The difficult construction in \src{T}{§§9--15} uses the missing cube to shorten internal wires of replicated contractions. It encodes the resulting sums by computations, replaces permutations by shorter routing operations and recovers the original equality tensor by subtraction. In the existing dimension this would produce an approximant of value at most $(2-\delta)E$ for fixed $\delta>0$, with denominator exponent $E^{1+o(1)}$ or less and both precisions at least $4E$. The contradiction gives the next flat. This outline omits the compression and routing proofs.}
+\Pair{The order of dependence is crucial. The estimate in dimension $k$ assumes a modular flat only in dimension $k$. It is then used to produce dimension $k+1$. For the first step from one to two dimensions the matrix estimate of Chapter 5 already suffices for the lower bound.}
+
+\Sec{Exercises}
+\Prob{The scalar $3$ has inverse $1/3$ in $\Q$. Construct dyadic maps that recover $1$ from $3^n$ to error $2^{-cn}$ at height $O_c(n)$.}
+\Prob{An output is a sum of at most $2^{5n}$ multiples of errors. Each multiplier has denominator dividing $2^{3n}$ and magnitude at most $2^{4n}$. What inner precision rate suffices to retain $cn$ bits of each kind?}
+\Prob{Classify modular comparison on two sites over $\Q$. Do tensor powers need to be computed to decide it?}
+\Prob{In the proof for cut ranks, why is it essential to work with the integer matrix $M_n$ instead of directly estimating a determinant of $P'_n$?}

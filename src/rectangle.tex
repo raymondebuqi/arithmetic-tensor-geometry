@@ -1,0 +1,29 @@
+\Sec{A rectangle test}
+\Pair{We close the chapter by using a placement we are free to choose. The calculation gives a lower bound even though every comparison of cut ranks succeeds. This four-site example is related to the rectangle method in \src{F}{arXiv:2612.21913}.}
+\Ex{Three pairings of four sites}{Order the vertices $a,b,c,d$ cyclically on a rectangle of horizontal side $s$ and vertical side $t$. Set $q=2^n$. Consider the target $Y_n=B_{ac}(q)\otimes B_{bd}(q)$ and the sum
+\[
+ Z_n=B_{ab}(q)\otimes B_{cd}(q)+B_{ad}(q)\otimes B_{bc}(q)
+\]
+over $\C$. The output spaces are all $\C^q$.}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,4.25,8.5}{
+\begin{scope}[shift={(\x,0)}]
+\draw[lightink,dashed](0,0)rectangle(2.55,1.65);
+\foreach \u/\v/\z/\pos in {0/0/a/below,2.55/0/b/below,2.55/1.65/c/above,0/1.65/d/above}{
+\fill[ink](\u,\v)circle(2.3pt) node[\pos]{$\z$};}
+\end{scope}}
+\draw[clay,very thick] (0,0)--(2.55,1.65) (0,1.65)--(2.55,0);
+\draw[sea,very thick] (4.25,0)--(6.8,0) (4.25,1.65)--(6.8,1.65) (8.5,0)--(8.5,1.65) (11.05,0)--(11.05,1.65);
+\node at (3.4,.825){$\overset{?}{\longleftarrow}$};\node at (7.65,.825){$+$};
+\node at (1.275,-.88){$2n\sqrt{s^2+t^2}$};
+\node at (5.525,-.88){$2ns$};
+\node at (9.775,-.88){$2nt$};
+\end{tikzpicture}}{Target and two candidate summands, with their separate costs.}
+\Pair{Across $ab\mid cd$ the vertical term is a permutation matrix. After reversing the order of the column indices, the sum is $I_{q^2}+uu^{\mathsf T}$, $u_{ij}=\delta_{ij}$. It has rank $q^2$ since $1+u^{\mathsf T}u=1+q\ne0$. The cut $ad\mid bc$ is identical by symmetry. Across $ac\mid bd$ the target has rank one. Each singleton cut of $Z_n$ has $q$ nonzero rows with disjoint supports. In fact, fixing three indices determines the remaining one whenever either pairing is consistent. Thus $r_{Z_n}(A)\ge r_{Y_n}(A)$ for every cut.}
+\Pair{On a unit square the target costs $2\sqrt2\,n$ whereas $\mathcal P(Z_n)\le2n+2$. Thus for $n\ge3$ the target is not a restriction of $Z_n$. This conclusion holds even though we let the sum be formed before the final local maps.}
+\Prop{Optimizing the aspect ratio}{More generally, allow $2^{o(n)}$ summands. Each is a restriction of either the horizontal pair with at most $\rho n$ bits per wire, or the vertical pair with at most $\sigma n$ bits per wire, where $\rho,\sigma>0$ are fixed. For a successful approximation to $Y_n$ under the hypotheses of the no-saving theorem, it is necessary that
+\[
+ \rho^{-2}+\sigma^{-2}\le1 .
+\]}
+\Proof{The coefficient arrays and maps are independent of the drawing. Apply the theorem for any fixed $s,t>0$ and divide by $2n$. It gives $\sqrt{s^2+t^2}\le\max(s\rho,t\sigma)$. Normalize the maximum to one. Then $s\le1/\rho$ and $t\le1/\sigma$. The largest possible left side occurs when both equalities hold. Squaring gives the result.}
+\Pair{This is a necessary condition. No construction at equality was used. In the grid-free norm problem, if the condition fails, the correlation theorem gives more. For the maximizing rectangle the gap is linear in $n$, so every nonzero such approximant has cosine at most $2^{-\Omega(n)}$ with the target. Even the best scalar multiple then has relative error tending to one.}

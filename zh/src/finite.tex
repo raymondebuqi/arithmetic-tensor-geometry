@@ -1,0 +1,73 @@
+\Sec{Transfer on several sheets}{多层上的传递}
+\Pair{The preceding circle argument assumes exact certificates at special sample points. The general theorem lets us choose the samples from a large measurable set, and the sampled values themselves can have errors. This section is optional. It makes the roles of algebraic parameters and precision explicit.}
+{上一节的圆周论证要求在特定采样点有精确证书。一般定理允许从一个足够大的可测集中选择采样点，而且采样值本身也可以有误差。这一节可以选读，重点是看清代数参数和精度各起什么作用。}
+\Lem{Interpolation with controlled coefficients}{控制系数的插值}
+{Fix a closed polydisc in $\C^l$, a product of $l$ closed discs of positive radii. Let $E$ have relative Lebesgue measure $\lambda>0$ in it. One can choose at most $(m+1)^l$ points of $E$ so that each coefficient of every polynomial of degree at most $m$ is a linear combination of its values at these points. The multipliers $c$ satisfy
+\[
+ \log^+|c|=O\big((m+1)\log((m+2)/\lambda)\big).
+\]
+The implied constant depends on the polydisc. See \src{T}{Lem.~16.6}.}
+{固定 $\C^l$ 内一个闭多圆盘，即 $l$ 个正半径闭圆盘的乘积。设其中的 $E$ 具有相对 Lebesgue 测度 $\lambda>0$。对次数至多为 $m$ 的多项式，可在 $E$ 里选定至多 $(m+1)^l$ 个公共取值点，将每个系数表示为这些取值的线性组合。乘子 $c$ 满足
+\[
+ \log^+|c|=O\big((m+1)\log((m+2)/\lambda)\big).
+\]
+隐含常数依赖于多圆盘。见 \src{T}{引理~16.6}。}
+\Proof{In one disc of radius $r$ choose $m+1$ points greedily, excluding a disc of radius $\delta=r\lambda/(2m+2)$ around each earlier point. The excluded area is at most $m\pi\delta^2<\lambda\pi r^2$. If $|z|\le M$ on the original disc, each Lagrange basis polynomial has coefficient sum in absolute value at most $((1+M)/\delta)^m$. Take logarithms.
+
+For $l>1$ the base points with last-coordinate fiber of relative measure at least $\lambda/2$ have relative measure at least $\lambda/2$. Otherwise integration of the fiber measures gives a total less than $\lambda$. Choose the base samples by induction. Interpolate on each chosen fiber first, then on the base. The counts multiply and the logarithmic bounds add. The case $l=0$ needs a single evaluation.}
+{在半径为 $r$ 的一个圆盘中逐个选取 $m+1$ 个点。每选一个点，就排除以它为中心、半径为 $\delta=r\lambda/(2m+2)$ 的圆盘。所排除的面积至多为 $m\pi\delta^2<\lambda\pi r^2$。若原圆盘上 $|z|\le M$，则每个 Lagrange 基多项式的系数绝对值之和至多为 $((1+M)/\delta)^m$。取对数即可。
+
+若 $l>1$，考虑最后一个坐标的纤维相对测度至少为 $\lambda/2$ 的底点。它们的相对测度至少为 $\lambda/2$，否则对各纤维测度积分会得到小于 $\lambda$ 的总测度。归纳选取底空间样本。先在各个选中的纤维内插值，再在底空间插值。点数相乘，对数界相加。$l=0$ 时只需一次取值。}
+
+\Def{Fixed parameter data}{固定的参数数据}
+{Fix a prime $p$, a number field $K_0$ with a chosen $p$-adic embedding, and a geometrically integral affine variety over $K_0$. This means that its coordinate ring remains a domain after extension to an algebraic closure. Fix a point $\theta$ in a fixed finite extension of $\Q_p$ over that embedding. Require it to be generic, meaning that evaluation on the coordinate ring is injective.}
+{固定素数 $p$、带有指定 $p$ 进嵌入的数域 $K_0$，以及 $K_0$ 上一个几何整的仿射簇。这里指的是扩张到代数闭包后坐标环仍为整环的仿射代数簇。固定与该嵌入相容的 $\Q_p$ 的一个有限扩张及其中一点 $\theta$。要求它是泛点，即坐标环上在此点取值的映射是单射。}
+\Pair{Use a chart on a dense open set of the form $F(a,b)=0$, $d(a)\ne0$, where $a$ is an independent tuple and $F$ is monic in $b$. Require its discriminant in $b$ to be invertible there. The original coordinates are polynomials in $a,b,1/d(a)$. This description follows by choosing a transcendence basis, using a primitive element for the remaining finite extension and clearing denominators. For each complex embedding of $K_0$ fix a closed polydisc of positive radii in the $a$ variables avoiding $d=0$, with normalized volume. Above each base point the distinct roots in $b$ are the sheets. A zero-dimensional base has mass one at a single point.}
+{在稠密开集上取形如 $F(a,b)=0$，$d(a)\ne0$ 的坐标图，其中 $a$ 是代数独立的变量组，$F$ 关于 $b$ 首一，且关于 $b$ 的判别式在那里可逆。原坐标都是 $a,b,1/d(a)$ 的多项式。取超越基，对剩下的有限扩张使用本原元，再清除分母即可得到这种描述。对 $K_0$ 的每个复嵌入，在 $a$ 变量中固定一个各半径为正且避开 $d=0$ 的闭多圆盘，赋予归一化体积。每个底点上方不同的 $b$ 根对应各层。零维底空间只有一点，其质量为一。}
+\Ex{Two sheets}{两层}
+{For $b^2=a\ne0$, reduce a polynomial to $U(a)+bV(a)$. The values at $b$ and $-b$ recover $U$ by averaging and $V$ by taking the difference divided by $2b$. A compact base avoiding zero keeps $1/(2b)$ bounded. A value on one sheet alone does not determine both unknowns at that base point.}
+{对 $b^2=a\ne0$，把多项式化为 $U(a)+bV(a)$。在 $b,-b$ 两处的值取平均就得到 $U$，取差再除以 $2b$ 就得到 $V$。底空间紧且避开零点，保证了 $1/(2b)$ 有界。单独一层的值不能在该底点确定两个未知量。}
+
+\Thm{Finite-prime transfer}{有限素数处的传递}
+{Keep the preceding parameter data. Use the common assumptions in §§9.2 and 9.4 on $X,S,w,D_X,P,g$ and on the degree and discriminant of $K$. Require $K\supseteq K_0$. Let
+\[
+ P\le H\le P\,\mathrm{poly},\qquad \log Q\le\mathrm{poly},
+ \qquad Q/P\ \text{superpolynomial}.
+\]
+There is no sequence of $K$-tensors $T$ in the format of $X$ satisfying all three conditions below. This is \src{T}{Thm.~16.7}.}
+{沿用第 9.2、9.4 节对 $X,S,w,D_X,P,g,K$ 及数域次数和判别式的假设，另要求 $K\supseteq K_0$，并采用前述固定数据。设
+\[
+ P\le H\le P\,\mathrm{poly},\qquad \log Q\le\mathrm{poly},
+ \qquad Q/P\ \text{超多项式增长} .
+\]
+不存在与 $X$ 同型且同时满足下面三个条件的 $K$ 上张量序列 $T$。这是 \src{T}{定理~16.7}。}
+\Pair{\emph{(i)} The joint size of $T$ is at most $H$. For one embedding $\iota$ the Frobenius distance from $\iota(T)$ to $X$ is at most $2^{-P^{1/5}}$.}
+{\emph{(i)} $T$ 的整体大小至多为 $H$。存在一个嵌入 $\iota$，使 $\iota(T)$ 到 $X$ 的 Frobenius 距离至多为 $2^{-P^{1/5}}$。}
+\Pair{\emph{(ii)} Choose places $\Sigma$ over the specified place of $K_0$ with $\sum_{v\in\Sigma}n_v\ge1/\mathrm{poly}$. At each $v$ realize the fixed $\theta$ as $\theta_v$ in $K_v$ by a compatible local embedding. Require $h_v(T)\le H$ and $\norm{T-F_v(\theta_v)}_v\le2^{-Q}$ for a polynomial tensor $F_v$ over $K$ in the original coordinates, with degree at most $P$ and joint coefficient size at most $Q\,\mathrm{poly}$.}
+{\emph{(ii)} 在 $K_0$ 指定的位上方选取一组位 $\Sigma$，使 $\sum_{v\in\Sigma}n_v\ge1/\mathrm{poly}$。在每个 $v$ 处，用相容的局部嵌入把固定的 $\theta$ 实现为 $K_v$ 中的 $\theta_v$。要求 $h_v(T)\le H$，且 $\norm{T-F_v(\theta_v)}_v\le2^{-Q}$，其中 $F_v$ 是 $K$ 上关于原坐标的多项式张量，次数至多为 $P$，所有系数的整体大小至多为 $Q\,\mathrm{poly}$。}
+\Pair{\emph{(iii)} For arbitrarily large fixed $C$ and all sufficiently large $J$ depending on $C$, take every $v\in\Sigma$ and every embedding $\sigma:K\hookrightarrow\C$. On a measurable subset of relative volume at least $1/2$ in the corresponding base polydisc, at every point and on every sheet, $\sigma(F_v)$ is within Frobenius distance $2^{-QJ^C}$ of a tensor certified at $w-g$. The subset may vary with $C$. The $F_v$, $g$ and all certificate bounds are independent of $C$.}
+{\emph{(iii)} 对任意大的固定 $C$ 和依赖于 $C$ 的所有充分大的 $J$，对每个 $v\in\Sigma$ 和每个嵌入 $\sigma:K\hookrightarrow\C$ 都有如下性质。在相应底空间多圆盘内存在相对体积至少为 $1/2$ 的可测子集，使得在该子集上每个点的每一层，$\sigma(F_v)$ 到某个证书界为 $w-g$ 的张量的 Frobenius 距离至多为 $2^{-QJ^C}$。子集可以随 $C$ 变化，但 $F_v$、$g$ 和证书的全部界都与 $C$ 无关。}
+\Sketch{Start with the multiplier of §9.5. For $t=\lceil J^B\rceil$, clear the chart denominator in $F_v^{\otimes t}$ and reduce the powers of $b$ using the monic equation. This yields
+\[
+ d(a)^D F_v^{\otimes t}=\sum_\mu c_\mu\,\mu(a,b),\qquad
+ D=O(Pt),\quad \deg_b\mu<\deg_b F .
+\]
+There are $(Pt)^{O(1)}$ monomials, of degree $O(Pt)$ in fixed dimension. Preserve the coefficient tensors $c_\mu$ over $K$. Lift only the local scalars $\xi\,(\mu/d^D)(\theta_v)$ by covering, as in §9.5. The corrected trace is divisible by $2^q$.
+
+At the complex embeddings interpolate first in $b$ on all sheets. The inverse Vandermonde matrices are uniformly bounded by compactness and separation of the roots. Next interpolate in $a$ by the lemma. Each coefficient tensor now uses $(Pt)^{O(1)}$ evaluations with multipliers of positive logarithm $O(Pt\log(Pt))$. Substitution of the certified approximations gives error bounded in the source by
+\[
+ 2^{-QJ^C+Q\,\mathrm{poly}\,(1+t)^{O(1)}} .
+\]
+For each fixed $B$ choose $C$ large enough. The error is negligible. The certificate bounds remain uniform in $B$ precisely because of the last independence requirement. Apply the obstruction lemma. The lift and coefficient estimates in full are in \src{T}{§16.4}.}
+{从第 9.5 节的乘子出发。取 $t=\lceil J^B\rceil$，清除 $F_v^{\otimes t}$ 的坐标图分母，用首一方程约化 $b$ 的幂，得到
+\[
+ d(a)^D F_v^{\otimes t}=\sum_\mu c_\mu\,\mu(a,b),\qquad
+ D=O(Pt),\quad \deg_b\mu<\deg_b F .
+\]
+固定维数下，单项式有 $(Pt)^{O(1)}$ 个，次数为 $O(Pt)$。保留 $K$ 上的系数张量 $c_\mu$。与第 9.5 节相同，只用覆盖引理提升局部标量 $\xi\,(\mu/d^D)(\theta_v)$。修正后的迹可被 $2^q$ 整除。
+
+在各复嵌入下，先在全部层上对 $b$ 插值。紧性与根的分离性保证 Vandermonde 矩阵的逆一致有界。再由引理对 $a$ 插值。每个系数张量可用 $(Pt)^{O(1)}$ 个取值表示，乘子模的正对数为 $O(Pt\log(Pt))$。代入带证书的逼近后，原文给出的误差上界为
+\[
+ 2^{-QJ^C+Q\,\mathrm{poly}\,(1+t)^{O(1)}} .
+\]
+对每个固定的 $B$ 取充分大的 $C$，误差即可忽略。证书界能对 $B$ 一致，关键正在于最后一条独立性要求。再用限制引理即可。提升和系数估计的细节见 \src{T}{§16.4}。}

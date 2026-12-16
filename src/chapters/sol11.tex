@@ -1,0 +1,7 @@
+\Sol{11.1}{There are \(q^{m-1}\) words. Every proper projection is surjective since a missing coordinate can absorb the remaining sum. Thus each nontrivial cut has rank \(q\). This affine coset costs \(w(\{x_i\})\log q\) by the Gaussian formula. No division in the coefficient field was used.}
+
+\Sol{11.2}{The opposite-corners cut rules out obtaining the code from the wires. Conversely, each single-site flattening has rank three for both tensors. Every local map realizing a restriction must therefore have rank at least three. As all local spaces have dimension three, the maps would be invertible and would preserve every cut rank, a contradiction.}
+
+\Sol{11.3}{The weight before taking logarithms is \(b_k=\binom nk 3^k\). The ratio \(b_{k+1}/b_k=3(n-k)/(k+1)\) is at least one exactly when \(k+1\le3(n+1)/4\). At \(n=7\), \(k=5,6\) tie. Every maximizing index differs from \(3(n+1)/4\) by at most one, so \(k/n\to3/4\).}
+
+\Sol{11.4}{After any prefix the kept columns span the prefix and are independent, so no basis can take more columns from it. The \(j\)-th selected column therefore occurs no later than the \(j\)-th member of any competing basis in the sorted list. Compare weights term by term. In the example keep column \(4\), reject \(1\) as parallel, and keep \(3\). The sum is \(5+2=7\).}

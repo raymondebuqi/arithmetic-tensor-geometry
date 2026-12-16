@@ -1,0 +1,119 @@
+\Chap{Notation and a reading guide}{符号索引与阅读指引}
+\Sec{A bilingual index}{双语索引}
+\Pair{The section numbers are links. The letter $S$ usually names a set of points, whereas $I$ can name a set of tensor factors before points are identified. The width always uses the actual placement.}
+{节号可以点击。通常用 $S$ 记点集，$I$ 也可指合并重合点之前的张量因子集合。计算宽度时始终使用实际放置的位置。}
+\newcommand{\idxrow}[4]{#1 & #2 & #3 & \backrefsec{#4}\\}
+\newcommand{\idxtop}{\toprule \textbf{Symbol} & \textbf{English} & \textbf{中文} & \textbf{§}\\\midrule}
+\begin{center}\small\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\linewidth}{@{}l X l r@{}}
+\idxtop
+\idxrow{$U\otimes V$}{tensor product}{张量积}{1.1}
+\idxrow{$X\le Y$}{restriction of $Y$ to $X$}{由 $Y$ 限制得到 $X$}{1.2}
+\idxrow{$X\simeq Y$}{mutual restriction}{互相限制}{1.2}
+\idxrow{$D_S(d)$}{diagonal, shared label}{对角张量，共享指标}{1.3}
+\idxrow{$B_{xy}(d)$}{wire of dimension $d$}{维数为 $d$ 的线}{1.3}
+\idxrow{$X\oplus Y$}{direct sum in local blocks}{逐点分块的直和}{1.3}
+\idxrow{$R,Q$}{rank and subrank}{秩与次秩}{1.4}
+\idxrow{$\widetilde R,\widetilde Q$}{asymptotic rank and subrank}{渐近秩与渐近次秩}{1.4}
+\idxrow{$r_T(A)$}{flattening rank at a cut}{割上的展平秩}{2.1}
+\idxrow{$h_S(g)$}{support function}{支撑函数}{3.2}
+\idxrow{$w(S),\Delta(S)$}{normalized mean width}{归一化平均宽度}{3.2}
+\idxrow{$J(T)$}{integrated logarithmic rank}{对数割秩的积分}{3.3}
+\idxrow{$w(Y)$}{cost of independent labels}{独立共享指标的代价}{3.3}
+\idxrow{$f,\mathcal X_I(k)$}{spectral point, spectrum}{谱点，渐近谱}{4.1}
+\idxrow{$H=a\log f$}{spectral functional at scale $a$}{尺度为 $a$ 的谱泛函}{4.2}
+\idxrow{$\delta(S)$}{value of a shared bit}{一个共享比特的谱值}{4.2}
+\idxrow{$\mathrm{CAT}(0)$}{nonpositive curvature condition}{非正曲率条件}{4.3}
+\idxrow{$\R^k$}{Euclidean flat when isometric}{欧氏平坦子空间}{4.3}
+\idxrow{$\norm T_F$}{Frobenius norm}{弗罗贝尼乌斯范数}{5.1}
+\idxrow{$G,L$}{divisible and small errors}{整除误差与小误差}{5.1}
+\idxrow{$\preceq_{\rm M}$}{modular preorder}{模预序}{6.1}
+\idxrow{$\mathcal P_k$}{whole-space supremum}{全空间上确界}{7.1}
+\idxrow{$\mathsf h$}{Shannon entropy in bits}{香农熵，比特制}{7.2}
+\idxrow{$\chi$}{excess cost of gathering}{汇集的超额代价}{7.2}
+\idxrow{$\Phi(B)$}{boundary flux}{边界通量}{7.3}
+\idxrow{$\gamma$}{absolute Frobenius cosine}{绝对余弦相似度}{7.6}
+\bottomrule
+\end{tabularx}\end{center}
+\clearpage
+\Sec{Arithmetic notation}{算术记号}
+\begin{center}\small\renewcommand{\arraystretch}{1.29}
+\begin{tabularx}{\linewidth}{@{}l X l r@{}}
+\idxtop
+\idxrow{$\operatorname{ord}_p$}{additive valuation}{加性赋值}{8.1}
+\idxrow{$\Q_p,\Z_p$}{$p$-adic field and integers}{$p$ 进数域与整数环}{8.1}
+\idxrow{$K,\sigma$}{number field, embedding}{数域，嵌入}{8.2}
+\idxrow{$\Tr_{K/\Q},N_{K/\Q}$}{field trace and norm}{域迹与域范数}{8.2}
+\idxrow{$\mathcal O_K$}{ring of integers}{整数环}{8.3}
+\idxrow{$\operatorname{disc}K$}{discriminant}{判别式}{8.3}
+\idxrow{$v,K_v$}{place and completion}{位（地方）与完备化}{8.4}
+\idxrow{$d_v,n_v$}{local degree and weight}{局部次数与权重}{8.4}
+\idxrow{$h(T)$}{logarithmic tensor height}{张量对数高度}{8.5}
+\idxrow{$\Phi(z)$}{polynomial certificate family}{多项式证书族}{9.2}
+\idxrow{$P,Q,g$}{two precisions and a gap}{两种精度与谱值差}{9.4}
+\idxrow{$\xi$}{trace multiplier}{迹乘子}{9.4}
+\idxrow{$B_b$}{direct sum aggregation rule}{直和的合并公式}{10.1}
+\idxrow{$P_{v,\lambda}$}{local tensor functional}{局部张量泛函}{10.1}
+\idxrow{$F_v,h_\infty$}{local norm, infinite-place size}{局部范数，无穷处大小}{10.2}
+\idxrow{$L_T(\lambda)$}{loss at a finite place}{有限处的损失}{10.4}
+\idxrow{$D_T$}{first-order loss}{一阶损失}{10.5}
+\idxrow{$T_C$}{abelian code tensor}{阿贝尔群码张量}{11.1}
+\idxrow{$T_n(\mathbf k)$}{determinant degree sector}{行列式的次数分块}{11.3}
+\bottomrule
+\end{tabularx}\end{center}
+\Pair{\textbf{Letters with two jobs.} Chapter 9 uses $J$ for a growing parameter and $H$ for a size bound. Elsewhere $J(T)$ and $H(T)$ are functions. Chapter 7 uses $D_Y$ for the number of entries, whereas $D_S(d)$ is a diagonal. In Chapter 10, $D_T$ in the small-scale limit denotes a derivative-type quantity. Read the subscripts with the argument.}
+{\textbf{记号复用。} 第 9 章以 $J$ 表示增长参数，以 $H$ 表示大小上界。其他地方的 $J(T)$ 和 $H(T)$ 是函数。第 7 章中，$D_Y$ 表示坐标总数，而 $D_S(d)$ 是对角张量。第 10 章小尺度极限中的 $D_T$ 则表示类似导数的量。请结合自变量辨认下标。}
+\Pair{\textbf{Logarithms.} A value in bits becomes a value in natural units after multiplication by $\ln2$. For example $w(S)\log q$ becomes $w(S)\ln q$. The width is a length and remains unchanged.}
+{\textbf{对数。} 以比特表示的值乘以 $\ln2$ 就得到自然对数单位的值。例如 $w(S)\log q$ 变为 $w(S)\ln q$。宽度是长度，保持不变。}
+
+\clearpage
+\Sec{Which result should I use?}{如何选择定理}
+\Pair{\textbf{I know every label.} For a product of shared indices, compute the convex hull of the sites sharing each label. Multiply each half-perimeter by its own log alphabet size and add. Repeated copies of the same symbol give one hull. Independent symbols give separate terms.}
+{\textbf{已知全部指标。} 若是共享指标的乘积，分别计算共享各指标的点的凸包。每个半周长乘以相应字母表大小的对数，再求和。同一符号重复出现时只计算一个凸包，独立符号要分项计算。}
+\Pair{\textbf{I only know ranks.} Use \backrefsec{2.1} for an exact restriction and \backrefsec{5.3} for two errors with a product target. Before integrating cut bounds, check whether you must also estimate a sum by its largest term. If so, read \backrefsec{3.4} and switch to \backrefsec{7.1}. For a subgroup code the equality in \backrefsec{11.1} restores a direct calculation.}
+{\textbf{只知道秩。} 精确限制用 \backrefsec{2.1}，目标为共享指标乘积且带两种误差时用 \backrefsec{5.3}。对割界积分前，检查是否还需要用最大项控制和。如果需要，先看 \backrefsec{3.4}，再转向 \backrefsec{7.1}。若为子群码，\backrefsec{11.1} 中的等式又允许直接计算。}
+\Pair{\textbf{I have an approximation.} Separate absolute accuracy from divisibility. Identify the grid of the approximant, the relative Frobenius error, the common output sites and the number of summands. Compute $\theta$ before dividing by it. If only the angle with the target is controlled, use \backrefsec{7.6}. If positions are optional, try optimizing them as in \backrefsec{7.7}.}
+{\textbf{已知一个逼近。} 先将绝对精度和整除性分开。找出逼近张量所在的格、相对 Frobenius 误差、公共输出点和加数个数。先计算 $\theta$，再判断能否除以它。若只知道与目标的夹角，用 \backrefsec{7.6}。若位置可选，可像 \backrefsec{7.7} 那样进行优化。}
+\Pair{\textbf{I have conjugates.} For a good approximation to a distinguished target at one embedding, look for a uniform polynomial certificate on the other approximants, and examine the size and weight hypotheses of \backrefsec{9.4}. For a single integral tensor across primes, begin with the loss in \backrefsec{10.4}. The second argument needs no preferred embedding.}
+{\textbf{已知共轭量。} 若某个嵌入下有对指定目标的良好逼近，就给其他逼近寻找一致的多项式证书，并逐项检查 \backrefsec{9.4} 的大小与权重假设。若要比较一个整数张量在各素数处的表现，从 \backrefsec{10.4} 的损失出发。后一论证无需指定特殊嵌入。}
+\Pair{\textbf{I need an elementary check.} Use the scalar product formula, then the Smith form of an integer matrix at unit separation. For a diagonal compare the local sum rule with its geometric value. If a calculation fails on one of these examples, first check the log base, the factor $1/2$ at infinity and the weights of complex embeddings.}
+{\textbf{想做初等核对。} 先用标量乘积公式，再检查两点相距一单位时整数矩阵的 Smith 标准形。对对角张量，比较局部直和法则与几何值。若在其中一个例子上算不对，先核查对数底、无穷处的因子 $1/2$ 以及复嵌入的权重。}
+
+\clearpage
+\Sec{Where the main results come from}{主要结论与原文对照}
+\Pair{Click a number on the left to find a result here. Click the source on the right to find its bibliographic entry. A source listed for a variant supplies the underlying method or the more general theorem.}
+{点击左侧编号可跳到本书相应结果。点击右侧出处可跳到书目。对于变体，右列文献给出所用方法或更一般的定理。}
+\newcommand{\resultrow}[5]{\hyperref[itm:#1]{\bfseries #1}& #2\enspace{\color{chinese}#3} & \src{#4}{#5}\\}
+\begin{center}\small\renewcommand{\arraystretch}{1.32}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{Here} & \textbf{Result\quad 结论} & \textbf{Source\quad 出处}\\\midrule
+\resultrow{2.5}{Crossing labels}{跨割指标}{T}{§2}
+\resultrow{3.7}{Integrated cut ranks}{割秩积分}{T}{§2}
+\resultrow{4.2}{Strict comparison}{严格比较}{E}{Lemma 2.2}
+\resultrow{4.9}{The sum bound}{和的估计}{T}{§3}
+\resultrow{4.10}{Curvature}{曲率}{E}{Thm. 4.3}
+\resultrow{4.12}{Euclidean realization}{欧氏实现}{E}{Thm. 1.1}
+\resultrow{4.13}{Flat diagonal law}{对角公式}{E}{Thm. 5.3}
+\resultrow{5.5}{Stable cut rank}{稳定割秩}{T}{Thm. 2.1}
+\resultrow{6.8}{Modular criterion}{模比较判别法}{T}{Lemma 5.3}
+\resultrow{6.9}{Modular flats}{模谱平坦子空间}{T}{Thm. 5.8}
+\resultrow{7.5}{Two errors}{双误差}{T}{Thm. 8.1}
+\resultrow{7.7}{Asymptotic cost}{渐近代价}{T}{Cor. 1.2, §8}
+\resultrow{7.10}{High precision}{高精度}{T}{Thm. 6.1}
+\resultrow{7.12}{Boundary flux}{边界通量}{T}{Lemma 7.1}
+\resultrow{7.16}{Opposite terminals}{相对端点}{T}{Cor. 8.5}
+\resultrow{7.17}{Correlation}{相关性}{T}{Thm. 8.3}
+\resultrow{7.18}{Common average}{公共平均}{T}{Cor. 8.4}
+\resultrow{8.13}{Product formula}{乘积公式}{M}{Thm. 7.15}
+\resultrow{9.4}{Certified sums}{带证书的和}{T}{Lemma 16.2}
+\resultrow{9.6}{Transfer at infinity}{无穷处传递}{T}{Thm. 16.4}
+\resultrow{9.8}{Circle variant}{单位圆变体}{T}{§16.4}
+\resultrow{9.12}{Finite-prime transfer}{有限处传递}{T}{Thm. 16.7}
+\resultrow{10.5}{Product inequality}{乘积不等式}{A}{Thm. A.1}
+\resultrow{10.11}{Simultaneous comparison}{同时比较}{S}{Thm. 1.3}
+\resultrow{10.13}{First-order loss}{一阶损失}{S}{Cor. 2.2}
+\resultrow{11.3}{Code tensors}{码张量}{T}{Thm. A.1}
+\resultrow{11.6}{Scored exterior powers}{带评分的外幂}{T}{Thm. B.1}
+\bottomrule
+\end{tabularx}\end{center}

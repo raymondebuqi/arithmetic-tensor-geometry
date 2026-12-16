@@ -1,0 +1,359 @@
+\Chap{Transfer by the field trace}{用域迹传递逼近限制}
+
+\Sec{A large conjugate}{一个很大的共轭量}
+
+\Pair{Suppose that one embedding of a matrix over a number field nearly gives the identity, while another nearly gives a matrix of small rank. Can both errors be very small? Before looking for an inequality, let us compute a trace. The multiplier in this computation will explain the scale of the question.}
+{设数域上的一个矩阵经某个嵌入后接近单位阵，经另一个嵌入后接近低秩矩阵。两个误差都能很小吗？先来算一个迹。计算中出现的乘子会告诉我们，应当用什么尺度来衡量误差。}
+
+\Ex{A small error becomes one}{小误差变成了 $1$}
+{In $K=\Q(\sqrt2)$ put $a=(7+5\sqrt2)/14$, $T=\diag(1,a)$ and $\xi=14(-7+5\sqrt2)$. Use subscripts $+$ and $-$ for the two embeddings. Then
+\[
+  a_+\simeq1.00508,\qquad a_-\simeq-0.00508,\qquad
+  \xi_+\simeq0.99495,\qquad \xi_-\simeq-196.99495 .
+\]
+Thus $T_+$ nearly equals $I_2$ and $T_-$ nearly equals $V=\diag(1,0)$. Yet $\xi a=1$ exactly, so
+\[
+  G=\Tr_{K/\Q}(\xi T)=\diag(-196,2),\qquad
+  \xi_-(T_{-}-V)=\diag(0,1).
+\]
+In $I_2=G-\xi_-V+L$ the last diagonal entry of $L$ is $-1$. The even trace and the rank-one term are useful only if we can afford the error \emph{after} multiplication.}
+{在 $K=\Q(\sqrt2)$ 中令 $a=(7+5\sqrt2)/14$，$T=\diag(1,a)$，$\xi=14(-7+5\sqrt2)$。用下标 $+$ 和 $-$ 表示两个嵌入。此时
+\[
+  a_+\simeq1.00508,\qquad a_-\simeq-0.00508,\qquad
+  \xi_+\simeq0.99495,\qquad \xi_-\simeq-196.99495 .
+\]
+所以 $T_+$ 接近 $I_2$，$T_-$ 接近 $V=\diag(1,0)$。然而恰有 $\xi a=1$，于是
+\[
+  G=\Tr_{K/\Q}(\xi T)=\diag(-196,2),\qquad
+  \xi_-(T_{-}-V)=\diag(0,1).
+\]
+在 $I_2=G-\xi_-V+L$ 中，$L$ 的最后一个对角元为 $-1$。要利用各项均为偶数的矩阵和秩一项，必须控制乘上乘子以后的误差。}
+
+\Pair{In higher order we use the planar supremum $\mathcal P$ of Chapter~7 in place of logarithmic matrix rank. Write $\Delta(S)=w(S)$ for the half-perimeter of the convex hull of the sites. Recall that nonzero scalar factors are free and
+\[
+ \mathcal P\Big(\sum_{j=1}^m V_j\Big)
+ \le \max_j\mathcal P(V_j)+\Delta(S)\log m,\qquad
+ \mathcal P\Big(\bigotimes_i V_i\Big)\le\sum_i\mathcal P(V_i).
+\]
+We shall need upper bounds that survive a change of parameters in the $V_i$.}
+{处理高阶张量时，用第 7 章的平面上确界 $\mathcal P$ 代替矩阵秩的对数。记点集凸包的半周长为 $\Delta(S)=w(S)$。回忆一下，非零标量因子不改变谱值，且
+\[
+ \mathcal P\Big(\sum_{j=1}^m V_j\Big)
+ \le \max_j\mathcal P(V_j)+\Delta(S)\log m,\qquad
+ \mathcal P\Big(\bigotimes_i V_i\Big)\le\sum_i\mathcal P(V_i).
+\]
+接下来需要的上界，在改变 $V_i$ 中的参数之后仍须成立。}
+
+\Sec{Uniform certificates}{一致的多项式证书}
+
+\Pair{Let $J\to\infty$. Write $\mathrm{poly}$ for $J^{O(1)}$, allowing different constants at different occurrences. A positive sequence is superpolynomial if it grows faster than $J^A$ for every fixed $A>0$. Its reciprocal is called negligible and written $J^{-\omega(1)}$. Put $\log^+ x=\log\max(1,x)$.}
+{令 $J\to\infty$。用 $\mathrm{poly}$ 表示 $J^{O(1)}$，各处的常数可以不同。若正数列的增长快于每个固定的 $J^A$（$A>0$），就称其具有超多项式增长。其倒数称为可忽略量，记作 $J^{-\omega(1)}$。约定 $\log^+ x=\log\max(1,x)$。}
+
+\Def{Polynomial certificate}{多项式证书}
+{A certificate of bound $u$ for $V$ consists of a tensor of integer polynomials $\Phi$ and a complex tuple $z$ such that $V=\Phi(z)$ and $\mathcal P(\Phi(y))\le u$ for \emph{all} complex tuples $y$. For each entry polynomial $f$, require
+\[
+ \deg f\le\mathrm{poly},\qquad
+ \log(1+\textstyle\sum_\nu |[y^\nu]f|)\le\mathrm{poly},
+ \qquad \log^+|z_i|\le 2^{\mathrm{poly}}\quad\text{for all }i.
+\]
+Here $[y^\nu]$ extracts a coefficient. Size bounds are uniform over the certificates in use. Only the assigned tuple $z$ has a size restriction. \src{T}{Def.~16.1}}
+{张量 $V$ 的一个界为 $u$ 的证书由整系数多项式张量 $\Phi$ 和复参数组 $z$ 组成，满足 $V=\Phi(z)$，且对\emph{所有}复参数组 $y$ 都有 $\mathcal P(\Phi(y))\le u$。对每个坐标多项式 $f$ 要求
+\[
+ \deg f\le\mathrm{poly},\qquad
+ \log(1+\textstyle\sum_\nu |[y^\nu]f|)\le\mathrm{poly},
+ \qquad \log^+|z_i|\le 2^{\mathrm{poly}}\quad(\text{所有 }i).
+\]
+这里 $[y^\nu]$ 表示取系数。各项大小限制须对所用的全部证书一致成立。参数的大小限制只约束给定的 $z$。}
+
+\Ex{Two ways to describe a matrix}{一个矩阵的两种写法}
+{At two sites a unit apart, $\Phi(A,B)=AB$ with inner dimension $s$ certifies a bound $\log s$ whenever the size conditions hold. Every entry is a sum of $s$ quadratic monomials. The family $\Psi(z)=\diag(1,z)$ at $z=0$ gives the same $V$ as in our example, but $\Psi(1)$ has rank two. This family cannot certify bound zero.}
+{在相距为一的两点上，若满足大小条件，内维数为 $s$ 的乘积 $\Phi(A,B)=AB$ 给出界为 $\log s$ 的证书。每个元素都是 $s$ 个二次单项式之和。另看 $\Psi(z)=\diag(1,z)$。虽然 $z=0$ 时得到开篇例子中的 $V$，但 $\Psi(1)$ 的秩为二，所以这个族不能给出界为零的证书。}
+
+\Pair{Throughout the chapter $X$ is a nonempty product of shared indices on a planar set $S$ equal to the union of their supports. Set $w=w(X)$ and let $D_X$ count its entries, including zeros. The common assumptions are
+\[
+ \begin{gathered}
+ 1\le\Delta(S)\le3,\qquad \log D_X\le\mathrm{poly},\\
+ P\ \text{superpolynomial},\quad \log P\le\mathrm{poly},
+ \qquad 0<g=o(1),\quad 1/g\le\mathrm{poly}.
+ \end{gathered}
+\]
+The precision $P$ and the spectral gap $g$ play different roles. Tensor powers amplify $g$. The faster growth of $P$ lets us retain accuracy even after taking those powers.}
+{本章中，$X$ 是非空的共享指标乘积，平面点集 $S$ 是各指标支撑集的并。记 $w=w(X)$，总坐标数为 $D_X$，零坐标也计入。统一假设
+\[
+ \begin{gathered}
+ 1\le\Delta(S)\le3,\qquad \log D_X\le\mathrm{poly},\\
+ P\ \text{超多项式增长},\quad \log P\le\mathrm{poly},
+ \qquad 0<g=o(1),\quad 1/g\le\mathrm{poly}.
+ \end{gathered}
+\]
+精度 $P$ 与谱值差距 $g$ 各有用处。张量幂放大 $g$，而 $P$ 增长得更快，保证取幂后仍有足够的精度。}
+
+\Sec{Changing the radix}{改变记数的底}
+
+\Pair{Even a very accurate complex sum cannot enter the two-error bound directly. We need a short dyadic denominator. The following version of \src{T}{Lem.~16.2} suffices. All tensor congruences in this chapter hold entry by entry.}
+{复数张量之和即使极为精确，也无法直接代入双误差界。我们还需要分母为指数较小的 $2$ 的幂。下面给出 \src{T}{引理~16.2} 的一个够用的版本。本章张量同余均按坐标理解。}
+
+\Lem{Obstruction for certified sums}{带证书的和所受的限制}
+{Put $q=\lfloor P^{1/10}\rfloor$ and $t=\lceil J^B\rceil$. For every fixed positive integer $B$, suppose that eventually
+\[
+ X^{\otimes t}=G+L+\sum_{j=1}^m c_j\bigotimes_{i=1}^t V_{ji},
+ \qquad G\in 2^q\Z\ \text{entrywise},\quad
+ \norm{L}_F=J^{-\omega(1)} .
+\]
+Each $V_{ji}$ has the format of $X$ and a certificate of bound $u_{ji}$ with $\sum_i u_{ji}\le t(w-g/2)$. Suppose further that
+\[
+ \log m\le \mathrm{poly}+O(\log t)+o(tg),\qquad
+ \log^+|c_j|\le (1+t)^{O(1)}2^{\mathrm{poly}} .
+\]
+If the polynomial bounds, including those of the certificates, are independent of $B$, these assumptions are inconsistent.}
+{令 $q=\lfloor P^{1/10}\rfloor$，$t=\lceil J^B\rceil$。假设对每个固定的正整数 $B$，当 $J$ 足够大时有
+\[
+ X^{\otimes t}=G+L+\sum_{j=1}^m c_j\bigotimes_{i=1}^t V_{ji},
+ \qquad G\text{ 各项均属 }2^q\Z,\quad
+ \norm{L}_F=J^{-\omega(1)} .
+\]
+每个 $V_{ji}$ 与 $X$ 同型，拥有界为 $u_{ji}$ 的证书，且 $\sum_i u_{ji}\le t(w-g/2)$。再假设
+\[
+ \log m\le \mathrm{poly}+O(\log t)+o(tg),\qquad
+ \log^+|c_j|\le (1+t)^{O(1)}2^{\mathrm{poly}} .
+\]
+若各多项式界连同证书中的界都与 $B$ 无关，则这些假设相互矛盾。}
+
+\Proof{Take real parts by pairing each product with its conjugate and halving their scalar coefficients. The same integer polynomials serve for both. Treat the new scalars as parameters. Each entry of the sum now has degree at most $d$ and coefficient $\ell^1$ norm at most $2^h$, with $d,h$ polynomial in $J,t$. Let $2^M$ bound all parameter moduli with $M\ge1$. Round real and imaginary parts in conjugate pairs to $s=\lceil 2^{J^A}\rceil$ binary places. Telescoping a monomial bounds the error per entry by
+\[
+ 2^{h+1-s} d\,2^{d(M+1)} .
+\]
+One sufficiently large $A$, independent of $B$, makes the error negligible even after multiplication by $D_X^{t/2}$.
+
+Now replace the base $2$ in every signed digit expansion by the same variable $z$. The resulting Laurent tensor $W(z)$ has exponents in $[-ds,ds]$ for large $J$. Its coefficients are Gaussian integers fixed under conjugation, hence integers. With $W_j=[z^j]W$,
+\[
+ \max_j\norm{W_j}_F\le D_X^{t/2}2^h(6s)^d .
+\]
+Indeed each digit expansion has coefficient norm at most $6s$. The logarithm of this bound is polynomial in $J,t$. Put $b=\lceil P^{1/20}\rceil$ and $Z_0=\sum_{j\ge-b}2^j W_j$. The removed tail has norm at most $2^{-b}\max_j\norm{W_j}_F$, which is negligible. We have $Z_0\in 2^{-b}\Z$ entrywise and $b/q=J^{-\omega(1)}$. Thus $L_0=X^{\otimes t}-G-Z_0$ is on this grid with negligible norm. Since $\norm X_F\ge1$, its relative error is negligible too. The Chapter~7 estimate gives $\mathcal P(Z_0)\ge tw-O(1)$ since the error fractions multiply at most $3t\log D_X$.
+
+Finally $Z_0$ is a linear combination of $2ds+1$ evaluations of $W$ away from zero. Interpolate $z^{ds}W(z)$ and apply the desired linear combination of coefficient maps. At every evaluation the certificate bounds still hold. Hence
+\[
+ \mathcal P(Z_0)\le t(w-g/2)+3\log\big(2m(2ds+1)\big).
+\]
+The last term is at most $\mathrm{poly}+O(\log t)+o(tg)$ with a fixed polynomial. Choose $B$ large enough that $tg$ dominates it, then let $J$ grow. The two bounds contradict each other.}
+{取实部时，把每一项与其共轭配对，将各自的标量系数减半。两项可以用同一组整系数多项式。把新标量也当成参数，所得和的每个坐标都是次数至多 $d$、系数 $\ell^1$ 范数至多 $2^h$ 的多项式，$d,h$ 都受 $J,t$ 的多项式控制。设全部参数的模至多为 $2^M$，其中 $M\ge1$。保持共轭配对，把实部和虚部舍入至二进制小数点后 $s=\lceil 2^{J^A}\rceil$ 位。将单项式中的因子逐个替换，得到每个坐标的误差上界
+\[
+ 2^{h+1-s}d\,2^{d(M+1)} .
+\]
+可取一个充分大且与 $B$ 无关的 $A$，使该界即使乘上 $D_X^{t/2}$ 仍可忽略。
+
+现在，把所有带符号的数字展开中的底 $2$ 换成同一个变量 $z$。当 $J$ 充分大时，所得洛朗多项式张量 $W(z)$ 的指数位于 $[-ds,ds]$。其系数是共轭不变的高斯整数，因而是整数。令 $W_j=[z^j]W$，则
+\[
+ \max_j\norm{W_j}_F\le D_X^{t/2}2^h(6s)^d ,
+\]
+因为每个数字展开的系数范数至多为 $6s$。上界的对数受 $J,t$ 的多项式控制。取 $b=\lceil P^{1/20}\rceil$，$Z_0=\sum_{j\ge-b}2^jW_j$。舍去的尾部范数至多为 $2^{-b}\max_j\norm{W_j}_F$，可以忽略。于是 $Z_0$ 的每项均属 $2^{-b}\Z$，且 $b/q=J^{-\omega(1)}$。故 $L_0=X^{\otimes t}-G-Z_0$ 也落在此格上，范数可以忽略。又因 $\norm X_F\ge1$，相对误差也可以忽略。第 7 章的估计中，误差比例乘上的因子至多为 $3t\log D_X$，故 $\mathcal P(Z_0)\ge tw-O(1)$。
+
+最后，在 $2ds+1$ 个非零点对 $z^{ds}W(z)$ 插值，再对它的系数作指定的线性组合，就能把 $Z_0$ 表成 $W$ 在这些点的取值的线性组合。每个取值仍满足证书给出的界。因此
+\[
+ \mathcal P(Z_0)\le t(w-g/2)+3\log\big(2m(2ds+1)\big).
+\]
+最后一项至多为 $\mathrm{poly}+O(\log t)+o(tg)$，其中多项式是固定的。先选足够大的 $B$ 使 $tg$ 压过它，再令 $J$ 增长。上下界遂相互矛盾。}
+
+\Sec{Archimedean transfer}{阿基米德处的传递}
+
+\Pair{Allow $K$ to vary. Write $r=[K:\Q]$, $n_v=[K_v:\Q_{v_0}]/r$ for $v$ above $v_0$, and assume $\log r,\ r^{-1}\log|\operatorname{disc}K|\le\mathrm{poly}$. Absolute values extend those on $\Q$. For a tuple $A$ of entries over $K$, set
+\[
+ h_v(A)=\max_{a\in A}\log^+|a|_v,\qquad
+ \operatorname{size}(A)=\max_{v\mid\infty} h_v(A)+\sum_{v\nmid\infty}n_vh_v(A).
+\]
+The first term uses the worst embedding. The second charges a shared denominator once. Over $\Q$ the second term for $(1/6,1/10)$ is $\log 30$.}
+{允许数域 $K$ 随 $J$ 变化。记 $r=[K:\Q]$，若 $v$ 位于 $v_0$ 上方，令 $n_v=[K_v:\Q_{v_0}]/r$，并假设 $\log r,\ r^{-1}\log|\operatorname{disc}K|\le\mathrm{poly}$。绝对值延拓自 $\Q$。对 $K$ 上的元素组 $A$，令
+\[
+ h_v(A)=\max_{a\in A}\log^+|a|_v,\qquad
+ \operatorname{size}(A)=\max_{v\mid\infty} h_v(A)+\sum_{v\nmid\infty}n_vh_v(A).
+\]
+第一项取所有嵌入中的最坏情形。第二项对公用的分母只计一次。在 $\Q$ 上，$(1/6,1/10)$ 的第二项为 $\log 30$。}
+
+\Lem{Covering, used without proof}{覆盖引理，证明从略}
+{Prescribe closed balls of radii $2^{a_v}$ in $K_v$. At finite places take radii in the value group and use $\mathcal O_{K_v}$ at all but finitely many of them. There is a common point in $K$ if
+\[
+  \sum_v n_v a_v\ \ge\ \log r+r^{-1}\log|\operatorname{disc}K|.
+\]
+This geometry-of-numbers input is \src{T}{Lem.~16.3}. The centers may be arbitrary.}
+{在每个 $K_v$ 中指定半径为 $2^{a_v}$ 的闭球。有限处的半径取自绝对值的值群，且除有限多个外，球均为 $\mathcal O_{K_v}$。若
+\[
+  \sum_v n_v a_v\ \ge\ \log r+r^{-1}\log|\operatorname{disc}K|,
+\]
+则在 $K$ 中存在同时落入所有球的点。这一几何数论结论见 \src{T}{引理~16.3}。球心可任意选取。}
+
+\Pair{For orientation, with $K=\Q$ the finite conditions $\xi\in m\Z_p$ for all $p$ give the lattice $m\Z$ for a positive integer $m$. The real radius $m$ suffices for any center. Over $K$ we can also enlarge one archimedean radius to compensate for shrinking another. This is where the weights enter.}
+{以 $K=\Q$ 为例，若 $m$ 是正整数，在每个素数 $p$ 处要求 $\xi\in m\Z_p$，得到格 $m\Z$。实半径取 $m$ 即可适应任意球心。在一般数域 $K$ 上，还可以放宽一个阿基米德处的半径，以补偿另一个处的收紧。这一步就用到了权重。}
+
+\Thm{Archimedean transfer}{阿基米德处的传递}
+{Under the common assumptions above, let $P\le H\le 2^{\mathrm{poly}}$. No sequence of tensors $T$ over $K$ of the format of $X$ and size at most $H$ can satisfy the following three conditions together. \src{T}{Thm.~16.4}
+
+\emph{(i)} Every embedding $\sigma:K\hookrightarrow\C$ gives $\sigma(T)$ a certificate of bound $w+1$.
+
+\emph{(ii)} One embedding $\iota$ satisfies $\norm{\iota(T)-X}_F\le2^{-P^{1/5}}$.
+
+\emph{(iii)} At a set of archimedean places excluding the place of $\iota$, of weight $\rho=\sum n_v>0$, the corresponding tensors are within Frobenius distance $2^{-Q}$ of tensors certified at $w-g$, with
+\[
+ Q\le2^{\mathrm{poly}},\qquad \rho Q\ge H/g^4 .
+\]}
+{在上述共同假设下，令 $P\le H\le 2^{\mathrm{poly}}$。不存在与 $X$ 同型、大小至多为 $H$ 的 $K$ 上张量序列 $T$，能同时满足以下三个条件。\src{T}{定理~16.4}
+
+\emph{(i)} 对每个到 $\C$ 的嵌入 $\sigma$，$\sigma(T)$ 都有界为 $w+1$ 的证书。
+
+\emph{(ii)} 某个嵌入 $\iota$ 满足 $\norm{\iota(T)-X}_F\le2^{-P^{1/5}}$。
+
+\emph{(iii)} 在一组阿基米德处有如下逼近条件。这组处不含 $\iota$ 所在的处，总权重为 $\rho=\sum n_v>0$。各处相应的张量到某个证书界为 $w-g$ 的张量的 Frobenius 距离至多为 $2^{-Q}$，且
+\[
+ Q\le2^{\mathrm{poly}},\qquad \rho Q\ge H/g^4 .
+\]}
+
+\Pair{To prove this, we must allow the multiplier to be very large at the selected places. If we simply replace all $t$ factors of $\sigma(T)^{\otimes t}$ by their approximants, the first omitted term contains only one error. Keeping some mixed terms will give an error exponent proportional to $t$.}
+{为了证明这个定理，必须允许乘子在选定的处非常大。若直接把 $\sigma(T)^{\otimes t}$ 的全部 $t$ 个因子换成近似值，第一个被舍弃的项只含一个误差因子。保留一部分混合项，就能使误差指数与 $t$ 成正比。}
+
+\Proof{Fix $B$, take $t,q$ as in the obstruction lemma and set $U=T^{\otimes t}$ and $k=\lfloor g^2t\rfloor$. At the special embedding, telescoping bounds the norm error in replacing $\iota(U)$ by $X^{\otimes t}$ by
+\[
+ t(\norm{X}_F+1)^{t-1}2^{-P^{1/5}}=J^{-\omega(1)} .
+\]
+At every embedding $\norm{\sigma(U)}_F\le2^{2tH}$ eventually, since the logarithm of the format size is polynomial in $J$.
+
+For a selected embedding write $\sigma(T)=V+E$ as in (iii). At the other embedding of a complex pair, conjugate the parameters. In the expansion of $(V+E)^{\otimes t}$ keep terms with at most $k$ occurrences of $E$ and call their sum $Z_\sigma$. Omitted terms have more than $g^2t$ errors. Bounding every other factor by $2^{2H}$ gives
+\[
+ \norm{\sigma(U)-Z_\sigma}_F\le 2^{3tH-g^2tQ}.
+\]
+Expand each retained $E$ back into $\sigma(T)-V$. Each resulting product has total certificate bound at most $t(w-g)+k(1+g)\le t(w-g/2)$. Their number is at most $2^k\sum_{j=0}^k\binom tj$, whose logarithm is $o(tg)$ by Exercise~9.2.
+
+Choose $\xi\in K$ by covering. At each finite place impose $|\xi|_v\le |2^q|_v2^{-h_v(U)}$. At selected places allow radius $2^{g^2tQ/3}$ about zero. Give all remaining infinite places radius $2^{-4tH}$ about zero except that the special center is $1/e$, where $e=1$ for a real place and $e=2$ for a complex one. Since $h_v(U)=t h_v(T)$, finite places cost at most $q+tH$ bits in total. The weighted sum of logarithmic radii is at least
+\[
+ -q-5tH+\rho g^2tQ/3\ \ge\ -q-5tH+tH/(3g^2).
+\]
+This exceeds the covering threshold. The finite conditions make $G=\Tr_{K/\Q}(\xi U)$ divisible by $2^q$. At infinity the special place contributes $X^{\otimes t}$ up to negligible error since its $e$ embeddings contribute equally to the real target. The unselected nonspecial contributions have norm at most $2^{-2tH}$ each. The error at each selected embedding is at most $2^{3tH-2g^2tQ/3}$. Both bounds stay negligible after multiplication by $r$. Rearranging gives
+\[
+ X^{\otimes t}=G-\sum_{\sigma\ \mathrm{selected}}\sigma(\xi)Z_\sigma+L,
+ \qquad \norm{L}_F=J^{-\omega(1)} .
+\]
+The logarithm of the term count is at most $\log r+o(tg)$ and $\log^+|\sigma(\xi)|\le g^2tQ/3$ in the sum. We have obtained exactly the forbidden decompositions for every fixed $B$.}
+{固定 $B$，沿用限制引理中的 $t,q$，并令 $U=T^{\otimes t}$，$k=\lfloor g^2t\rfloor$。在特殊嵌入处，逐个替换因子可知，用 $X^{\otimes t}$ 代替 $\iota(U)$ 的范数误差至多为
+\[
+ t(\norm{X}_F+1)^{t-1}2^{-P^{1/5}}=J^{-\omega(1)} .
+\]
+由于坐标总数的对数受 $J$ 的多项式控制，当 $J$ 充分大时，每个嵌入都满足 $\norm{\sigma(U)}_F\le2^{2tH}$。
+
+在选定的嵌入下，按 (iii) 写成 $\sigma(T)=V+E$。对同一复处的另一个嵌入，将参数取共轭即可。在 $(V+E)^{\otimes t}$ 的展开中只保留至多含 $k$ 个 $E$ 的项，记其和为 $Z_\sigma$。舍去的项都含有超过 $g^2t$ 个误差因子。其余因子的范数用 $2^{2H}$ 控制，得到
+\[
+ \norm{\sigma(U)-Z_\sigma}_F\le 2^{3tH-g^2tQ}.
+\]
+再把每个保留的 $E$ 展开为 $\sigma(T)-V$。所得每个乘积的证书界之和至多为 $t(w-g)+k(1+g)\le t(w-g/2)$。乘积个数至多为 $2^k\sum_{j=0}^k\binom tj$，由练习~9.2，其对数为 $o(tg)$。
+
+用覆盖引理选择 $\xi\in K$。在每个有限处要求 $|\xi|_v\le |2^q|_v2^{-h_v(U)}$。在选定的处，允许以零为中心、半径为 $2^{g^2tQ/3}$ 的球。其余无穷处的半径均为 $2^{-4tH}$，球心通常为零，唯有特殊处的球心为 $1/e$，实处取 $e=1$，复处取 $e=2$。由于 $h_v(U)=t h_v(T)$，有限处总共至多耗费 $q+tH$ 比特。对数半径的加权和至少为
+\[
+ -q-5tH+\rho g^2tQ/3\ \ge\ -q-5tH+tH/(3g^2),
+\]
+超过覆盖所需的阈值。有限处的条件保证 $G=\Tr_{K/\Q}(\xi U)$ 被 $2^q$ 整除。在无穷处，特殊处的 $e$ 个嵌入对实目标贡献相同，合起来给出 $X^{\otimes t}$ 加上可忽略误差。既未选定又非特殊的各嵌入贡献的范数均至多为 $2^{-2tH}$。每个选定嵌入的误差至多为 $2^{3tH-2g^2tQ/3}$。这两个界乘以 $r$ 后仍可忽略。移项得到
+\[
+ X^{\otimes t}=G-\sum_{\sigma\ \text{选定}}\sigma(\xi)Z_\sigma+L,
+ \qquad \norm{L}_F=J^{-\omega(1)} .
+\]
+项数的对数至多为 $\log r+o(tg)$，且和中 $\log^+|\sigma(\xi)|\le g^2tQ/3$。这样，对每个固定的 $B$ 都得到了限制引理排除的分解。}
+
+\Rem{The congruent target}{同余目标}
+{The same theorem permits replacing (ii) by the existence of an integer tensor $Y$ certified at $w+1$, with $P\le H_0\le H$ and
+\[
+ Y\equiv X\pmod{2^q},\quad \norm{Y}_F\le 2^{H_0},\quad
+ \norm{\iota(T)-Y}_F\le2^{-H_0/g^4}.
+\]
+Here one first truncates $(T+z(Y-T))^{\otimes t}$ to degrees at most $k$ and evaluates at $1$. Each discarded term has more than $g^2t$ small differences at $\iota$. The second truncation at selected places now leaves at most $2k$ exceptional factors. Finally absorb $X^{\otimes t}-Y^{\otimes t}$ into $G$. See \src{T}{Thm.~16.4} for the estimates.}
+{同一定理允许把 (ii) 换成如下条件。存在证书界为 $w+1$ 的整数张量 $Y$ 和 $P\le H_0\le H$，满足
+\[
+ Y\equiv X\pmod{2^q},\quad \norm{Y}_F\le 2^{H_0},\quad
+ \norm{\iota(T)-Y}_F\le2^{-H_0/g^4}.
+\]
+此时先把 $(T+z(Y-T))^{\otimes t}$ 截断到 $k$ 次，再代入 $1$。在 $\iota$ 下，每个舍去的项都含有超过 $g^2t$ 个很小的差。在选定的处再截断一次，至多留下 $2k$ 个例外因子。最后把 $X^{\otimes t}-Y^{\otimes t}$ 并入 $G$。具体估计见 \src{T}{定理~16.4}。}
+
+\Sec{A finite prime and interpolation}{素数处的传递与插值}
+
+\Pair{Move the places where $\xi$ may be large from infinity to places above a fixed prime $p$. Now the trace may have a denominator. We must remove a correction that has prescribed residues at finite places and a useful spectral bound at infinity. We prove a one-variable variant of \src{T}{Thm.~16.7}. The unit circle has zero area. Exact certificates there allow us to replace the positive-measure argument by Fourier inversion.}
+{把容许 $\xi$ 很大的处从无穷处移到某个固定素数 $p$ 上方。此时迹可能带有分母。我们需要减去一个修正项，它在有限处有指定的剩余类，在无穷处又有可用的谱值上界。下面直接证明 \src{T}{定理~16.7} 的一个单变量变体。单位圆面积为零，圆上的精确证书使我们可以用傅里叶反演代替正测度论证。}
+
+\Prop{One-parameter transfer}{单参数传递}
+{Keep the common assumptions on $X,K,P,g$. Fix a prime $p$ independent of $J$. Let $P\le H\le P\,\mathrm{poly}$, $\log Q\le\mathrm{poly}$ and $Q/P$ be superpolynomial. Suppose $T$ has the format of $X$, size at most $H$ and $\norm{\iota(T)-X}_F\le2^{-P^{1/5}}$. For a set $\Sigma$ of places above $p$ of weight at least $1/\mathrm{poly}$ suppose that for each $v\in\Sigma$ there exist $\theta_v\in K_v$ and a polynomial tensor $F_v(z)$ over $K$ with
+\[
+ \begin{gathered}
+ h_v(T)\le H,\quad \norm{T-F_v(\theta_v)}_v\le2^{-Q},\\
+ \deg F_v\le P,\qquad
+ \operatorname{size}(\text{all coefficients of }F_v)\le Q\,\mathrm{poly}.
+ \end{gathered}
+\]
+The local norm is the maximum entry norm. If every $\sigma(F_v)(z)$ for every $\sigma:K\hookrightarrow\C$ and $|z|=1$ has a uniform certificate of bound $w-g$, no such sequence exists.}
+{沿用对 $X,K,P,g$ 的共同假设。固定与 $J$ 无关的素数 $p$。设 $P\le H\le P\,\mathrm{poly}$，$\log Q\le\mathrm{poly}$，且 $Q/P$ 超多项式增长。设 $T$ 与 $X$ 同型，大小至多为 $H$，且 $\norm{\iota(T)-X}_F\le2^{-P^{1/5}}$。在素数 $p$ 上方取一组总权重至少为 $1/\mathrm{poly}$ 的处 $\Sigma$。对每个 $v\in\Sigma$，设存在 $\theta_v\in K_v$ 和 $K$ 上的多项式张量 $F_v(z)$，满足
+\[
+ \begin{gathered}
+ h_v(T)\le H,\quad \norm{T-F_v(\theta_v)}_v\le2^{-Q},\\
+ \deg F_v\le P,\qquad
+ \operatorname{size}(F_v\text{ 的全部系数})\le Q\,\mathrm{poly}.
+ \end{gathered}
+\]
+局部范数取各坐标绝对值的最大值。若对所有 $\sigma:K\hookrightarrow\C$ 和 $|z|=1$，每个 $\sigma(F_v)(z)$ 都有界为 $w-g$ 的一致证书，则这样的序列不存在。}
+
+\Proof{Again put $U=T^{\otimes t}$ and $m=2^q$. Use the preceding choice of $\xi$ with all infinite radii equal to $2^{-4tH}$ and with finite radii changed at $v\in\Sigma$ to $2^{Q/3}$ rounded down to the value group. This loses at most $\log p$ bits per such place. The gain dominates $5tH+q$ and the covering threshold for every fixed $B$. Thus $X^{\otimes t}=\Tr_{K/\Q}(\xi U)+L$ with negligible $L$. Away from $\Sigma$ at finite places the entries of $\xi U$ are already in $m\mathcal O_{K_v}$. At $v\in\Sigma$, ultrametric telescoping gives
+\[
+ \norm{\xi U-\xi F_v(\theta_v)^{\otimes t}}_v
+ \le 2^{Q/3-Q+(t-1)H}\le 2^{-q}\le |m|_v .
+\]
+
+Fix $v\in\Sigma$ and write $F_v(z)^{\otimes t}=\sum_{j=0}^{n-1}C_jz^j$ with $n=t\lfloor P\rfloor+1$. Lift only the scalars. For each $j$ choose $u_j\in K$ approximating $\xi\theta_v^j$ at $v$ and zero at every other finite place. At each finite place $a$ use radius $|m|_a2^{-h_a(C)}$, with $C$ the joint tuple of the $C_j$. Since finite absolute values are ultrametric,
+\[
+ \sum_{a\nmid\infty}n_a h_a(C)\le tQ\,\mathrm{poly}.
+\]
+Covering therefore allows all infinite radii about zero to have log at most $q+tQ\,\mathrm{poly}+\mathrm{poly}$. Multiplying the allowed errors by $C_j$ puts every entry in the local ideal generated by $m$. The tensor $M_v=\sum_j u_j C_j$ agrees with $\xi U$ modulo $m$ at $v$ and with zero at every other finite place. Hence
+\[
+ G=\Tr_{K/\Q}\Big(\xi U-\sum_{v\in\Sigma}M_v\Big)
+ \in m\Z\quad\text{entrywise}.
+\]
+
+To evaluate $\Tr_{K/\Q}(M_v)$, take $\zeta=e^{2\pi i/n}$. Orthogonality of roots of unity yields
+\[
+ \sigma(C_j)=\frac1n\sum_{\ell=0}^{n-1}\zeta^{-j\ell}
+             \big(\sigma(F_v)(\zeta^\ell)\big)^{\otimes t}.
+\]
+Each product now has certificate bounds summing to at most $t(w-g)$. The expansion of $X^{\otimes t}=G+\sum_v\Tr_{K/\Q}(M_v)+L$ uses at most $r^2n^2$ such products, and the scalar sizes satisfy the obstruction lemma by the bound on $u_j$. This is impossible.}
+{仍取 $U=T^{\otimes t}$，$m=2^q$。沿用前面选择 $\xi$ 的方法，所有无穷处的半径取 $2^{-4tH}$，而在 $v\in\Sigma$ 处将半径改成 $2^{Q/3}$ 并向下取到值群中。每个这样的处至多损失 $\log p$ 比特。对每个固定的 $B$，所得增益都压过 $5tH+q$ 和覆盖阈值。因此 $X^{\otimes t}=\Tr_{K/\Q}(\xi U)+L$，其中 $L$ 可忽略。在 $\Sigma$ 以外的有限处，$\xi U$ 的每项已属于 $m\mathcal O_{K_v}$。在 $v\in\Sigma$ 处逐个替换因子并用超度量不等式，得到
+\[
+ \norm{\xi U-\xi F_v(\theta_v)^{\otimes t}}_v
+ \le 2^{Q/3-Q+(t-1)H}\le 2^{-q}\le |m|_v .
+\]
+
+固定 $v\in\Sigma$，令 $n=t\lfloor P\rfloor+1$，写成 $F_v(z)^{\otimes t}=\sum_{j=0}^{n-1}C_jz^j$。我们只提升标量。对每个 $j$ 选 $u_j\in K$，使它在 $v$ 处逼近 $\xi\theta_v^j$，在其他有限处逼近零。在每个有限处 $a$ 取半径 $|m|_a2^{-h_a(C)}$，其中 $C$ 汇集所有 $C_j$ 的坐标。由有限处的超度量性，
+\[
+ \sum_{a\nmid\infty}n_a h_a(C)\le tQ\,\mathrm{poly}.
+\]
+所以用覆盖引理时，在所有无穷处可取球心为零、半径对数至多为 $q+tQ\,\mathrm{poly}+\mathrm{poly}$ 的球。把允许的误差乘以 $C_j$，每项都落在 $m$ 生成的局部理想里。因此张量 $M_v=\sum_j u_j C_j$ 在 $v$ 处与 $\xi U$ 模 $m$ 同余，在其他有限处与零模 $m$ 同余。因此
+\[
+ G=\Tr_{K/\Q}\Big(\xi U-\sum_{v\in\Sigma}M_v\Big)
+ \quad\text{各项均属 }m\Z .
+\]
+
+计算 $\Tr_{K/\Q}(M_v)$ 时，取 $\zeta=e^{2\pi i/n}$。利用单位根的正交性得到
+\[
+ \sigma(C_j)=\frac1n\sum_{\ell=0}^{n-1}\zeta^{-j\ell}
+             \big(\sigma(F_v)(\zeta^\ell)\big)^{\otimes t}.
+\]
+每个乘积的证书界之和至多为 $t(w-g)$。展开 $X^{\otimes t}=G+\sum_v\Tr_{K/\Q}(M_v)+L$ 至多需要 $r^2n^2$ 个这样的乘积，且由 $u_j$ 的界可知标量大小满足限制引理的要求。这就得到了矛盾。}
+
+\input{finite.tex}
+
+\Rem{What one cut can prove}{单个割可以证明什么}
+{Replace $\mathcal P$ everywhere, including in the certificates, by the logarithm of rank across one fixed cut and put $w$ equal to that value on $X$. The sum bound now costs just $\log m$. The rank estimate of Chapter~5 gives the needed lower bound $tw-o(1)$ after rounding. Thus both arguments work for a single cut without any existence theorem for flats. See \src{T}{Thm.~16.5, Cor.~16.8}.}
+{把所有的 $\mathcal P$ （包括证书中的）换成某个固定割下的秩的对数，令 $w$ 为它在 $X$ 上的值。此时求和的代价仅为 $\log m$。舍入后，第 5 章的秩估计给出所需的下界 $tw-o(1)$。因此对单个割的检验，两个论证都不依赖平坦子空间的存在性定理。见 \src{T}{定理~16.5、推论~16.8}。}
+
+\Sec{Exercises}{练习}
+
+\Prob{In the opening example let $V$ have rank one. Show that $\norm{\xi_-(T_{-}-V)}_F\ge1$ and find a minimizing $V$.}
+{在开篇例子中，让 $V$ 遍历所有秩一矩阵。证明 $\norm{\xi_-(T_{-}-V)}_F\ge1$，并找出一个使之取最小值的 $V$。}
+
+\Prob{Let $k=\lfloor g^2t\rfloor$. Use $(1+x)^t$ with $x=g^2$ to prove $\log(2^k\sum_{j=0}^k\binom tj)=o(tg)$, uniformly in positive integers $t$ as $g\downarrow0$.}
+{令 $k=\lfloor g^2t\rfloor$。在 $(1+x)^t$ 中取 $x=g^2$，证明当 $g\downarrow0$ 时，对所有正整数 $t$ 一致地有 $\log(2^k\sum_{j=0}^k\binom tj)=o(tg)$。}
+
+\Prob{Take $K=\Q(\sqrt2)$, $P=H=2^J$, $g=1/J$ and $X=I_{2^J}$ at two sites a unit apart. Verify that a tensor satisfying the size and special-embedding assumptions cannot, along an unbounded sequence, be within $2^{-2HJ^4}$ of a matrix of rank at most $2^{J-1}$ at the other embedding. Explain why the parameter sizes of a rank factorization can be controlled.}
+{取 $K=\Q(\sqrt2)$，$P=H=2^J$，$g=1/J$，并在相距为一的两点放置 $X=I_{2^J}$。验证满足大小和特殊嵌入假设的张量，不可能沿某个无界序列在另一个嵌入下与秩至多为 $2^{J-1}$ 的矩阵相距不超过 $2^{-2HJ^4}$。说明如何控制秩分解中参数的大小。}
+
+\Prob{For a column $x(z)=(1,z)^{\mathsf T}$ put $F(z)=x(z)x(z)^{\mathsf T}$. Compute $[z]F(z)$ and its rank. Recover this coefficient from three evaluations on the unit circle. Why does the finite-prime argument interpolate \emph{after} taking powers?}
+{对列向量 $x(z)=(1,z)^{\mathsf T}$，令 $F(z)=x(z)x(z)^{\mathsf T}$。计算 $[z]F(z)$ 及其秩，并用单位圆上的三个取值恢复这一系数。为何有限处的论证要先取幂再插值？}

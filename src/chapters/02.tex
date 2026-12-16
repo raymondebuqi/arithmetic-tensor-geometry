@@ -1,0 +1,52 @@
+\Chap{What a cut can see}
+\Pair{Take a tensor at several sites. Permit all sites on one side of a partition to cooperate freely, and do the same on the other side. Every old construction is still allowed. We have obtained a matrix problem and hence an obstruction to the original construction. How much information did this relaxation lose?}
+
+\Sec{Flattenings}
+\Def{Cut rank}{For $A\subseteq I$, group the entries of $T$ into a matrix $T_{A\mid A^c}$ with rows indexed by the tuple on $A$ and columns by the tuple on $A^c=I\setminus A$. Put $r_T(A)=\rk T_{A\mid A^c}$. A trivial cut of a nonzero tensor has rank one.}
+\Prop{Rules for a nontrivial cut}{For $\varnothing\ne A\ne I$ one has
+\[
+\begin{aligned}
+ X\le Y&\ \Longrightarrow\ r_X(A)\le r_Y(A),\\
+ r_{X\otimes Y}(A)&=r_X(A)r_Y(A),\\
+ r_{X\oplus Y}(A)&=r_X(A)+r_Y(A).
+\end{aligned}
+\]
+In particular $Q(T)\le r_T(A)\le R(T)$.}
+\Proof{Group the maps on the two sides and use the matrix criterion. Products flatten to Kronecker products up to row and column permutations. Reducing both matrices to identity blocks proves the product rule. Each side of a nontrivial cut can read the block of a direct sum, so the flattening is block diagonal with possible extra zero rows and columns. Finally $r_{D_I(d)}(A)=d$.}
+\Ex{A four-leg array}{Let $T_{ijkl}=\delta_{ik}\delta_{jl}$ with indices from $1$ to $d$. The cut $12\mid34$ sees the identity of order $d^2$. The cut $13\mid24$ sees the outer product $(\delta_{ik})(\delta_{jl})^{\mathsf T}$ of two vectors, of rank one. Order within a side is irrelevant. Membership in a side is decisive.}
+
+\Sec{Crossing labels}
+\Def{A product of shared labels}{Let $Y=\bigotimes_{\nu=1}^h D_{S_\nu}(d_\nu)$, with each $S_\nu$ nonempty. A label $\nu$ crosses $A\mid A^c$ if $S_\nu$ meets both sides. Denote the set of such labels by $C(A)$. The other labels are internal to one side.}
+\Thm{Counting crossing symbols}{For every cut,
+\[
+ r_Y(A)=\prod_{\nu\in C(A)}d_\nu,\qquad \log r_Y(A)=\sum_{\nu\in C(A)}\log d_\nu .
+\]
+After removal of zero rows and columns the matrix is, up to permutations, $J_{u,v}\otimes I_{r_Y(A)}$, where $J_{u,v}$ is all ones and $u,v$ count internal label assignments on the two sides.}
+\Proof{A row that gives two different values to one label is zero. Delete these rows and the analogous columns. A surviving row specifies a left internal word and a crossing word. A surviving column specifies a right internal word and a crossing word. Exactly one test remains, equality of the two crossing words. Each fixed pair of internal words therefore gives a full identity block.}
+\Ex{Repeated identity blocks}{For $B_{ab}(2)\otimes B_{bc}(3)\otimes B_{cd}(2)$ use the cut $ab\mid cd$. The internal bits give four disjoint blocks. Every block equals $I_3$. The rank is three, and the number of ones is twelve. These two numbers will play different roles in Chapter 5.}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\y/\m in {0/1.6/2,1.6/3.2/3,3.2/4.8/2}{\draw[sea,very thick](\x,0)--node[above]{$\m$}(\y,0);}
+\foreach \x/\l in {0/a,1.6/b,3.2/c,4.8/d}{\fill[ink](\x,0)circle(2pt) node[below=2pt]{$\l$};}
+\draw[clay,thick,dashed](2.4,-.95)--(2.4,.95);
+\draw[->,ink](5.3,0)--(6.35,0);
+\begin{scope}[shift={(7,-1.14)},x=.38cm,y=.38cm]
+\foreach \i in {0,...,5}{\foreach \j in {0,...,5}{\pgfmathtruncatemacro\c{mod(\i+\j+1,3)}\ifnum\c=0\fill[sea] (\i,\j) rectangle ++(1,1);\else\fill[mist!65](\i,\j)rectangle ++(1,1);\fi}}
+\draw[white,step=1] (0,0) grid (6,6);\draw[clay,thick] (0,3)--(6,3) (3,0)--(3,6);\draw[ink](0,0) rectangle (6,6);
+\end{scope}\end{tikzpicture}}{Only the label of size three crosses the cut. Dark squares are ones.}
+
+\Sec{Three vertices}
+\Prop{The triangle lower bound}{Place wires of capacities $u,v,w$ on the three edges $ab,bc,ca$. If one restriction produces $D_{\{a,b,c\}}(2^n)$, then $u+v+w\ge3n/2$. With one bit as target at least two nontrivial wires are necessary and two binary wires suffice.}
+\Proof{The cuts isolating $a,b,c$ give $u+w\ge n$, $u+v\ge n$, $v+w\ge n$. Add them. For $n=1$ a single wire leaves a vertex isolated. Use the path construction of Chapter 1 for sufficiency.}
+\Pair{A stronger problem permits a sum of many constructions, possibly with different wires. For each cut we can select a good summand. Can we select one summand that is expensive overall? In logical terms the difficulty is the order of the quantifiers.}
+\Ex{All three cuts agree}{Let $e_0,\ldots,e_{d-1}$ be the standard basis and abbreviate $e_i\otimes e_j\otimes e_k$ by $[ijk]$. Put
+\[
+ U_d=\sum_{j=1}^{d-1}\bigl([0jj]+[j0j]+[jj0]\bigr),\qquad Y_d=D_{\{a,b,c\}}(d).
+\]
+Across the first cut, row zero is supported on the pairs $(j,j)$ and row $j>0$ on $(0,j),(j,0)$. The $d$ rows have disjoint nonempty supports. By symmetry every nontrivial cut has rank $d$ for both tensors. But $U_d$ is the sum of just three wires of dimension $d-1$, each with a fixed vector at the remaining site. See \src{T}{§1.2}.}
+\Pair{Equal cut ranks alone prove neither mutual restriction nor its failure. Chapter 4 will supply a monotone quantity that distinguishes this pair for large $d$. Before introducing it, we need a way of measuring a finite configuration of points.}
+
+\Sec{Exercises}
+\Prob{For the order-three tensor $\sum_{i,j,k=1}^d e_{ij}\otimes e_{jk}\otimes e_{ki}$, compute every nontrivial cut rank. Which three wires are present?}
+\Prob{On the path $a,b,c,d$ with wire dimensions $2,3,2$, redo the example for $ac\mid bd$. What is the new rank?}
+\Prob{Show that a sum of $m$ tensors of cut ranks at most $r$ has cut rank at most $mr$. If the sum is $D_I(2^n)$, what must one summand achieve at this cut?}
+\Prob{At four sites joined by arbitrary pairwise wires, a restriction produces a common $n$-bit label. Prove the total capacity is at least $2n$. Does this argument imply the same lower bound on the total Euclidean length weighted by capacity?}

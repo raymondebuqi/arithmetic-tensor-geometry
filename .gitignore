@@ -1,0 +1,14 @@
+# Local builds and earlier exports
+/build/
+/tmp/
+/output/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+__pycache__/
+.DS_Store

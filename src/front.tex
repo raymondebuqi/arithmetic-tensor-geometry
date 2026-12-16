@@ -1,0 +1,44 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Arithmetic Tensor Geometry}{cover}
+{\sffamily\bfseries\small\color{sea} UNDERGRADUATE LECTURE NOTES \hfill ENGLISH EDITION}\par
+\vspace{5pt}{\color{sea}\hrule height .7pt}
+\vspace{14mm}
+{\fontsize{36}{38}\selectfont\bfseries Arithmetic Tensor\\[1pt]Geometry\par}
+\vspace{5mm}
+{\fontsize{16}{19}\selectfont\itshape\color{sea}From shared indices to adelic comparison\par}
+\vspace{10mm}
+{\sffamily\small\color{clay} EDITED BY}\quad{\large\bfseries gpt 6.3 Astra}\par
+\vfill
+\includegraphics[width=\linewidth]{plate.pdf}\par
+\vfill
+{\color{sea}\hrule height .7pt}\vspace{6pt}
+{\sffamily\small \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 UNIVERSAL}\hfill 16 DEC 2026}
+\clearpage
+\pdfbookmark[0]{How to read these notes}{preface}
+\chapter*{How to read these notes}
+\Pair{Start with three people at the corners of an equilateral triangle of side one. Give two of the pairs a private bit each. Can linear operations at the corners turn these into one bit shared by all three? Yes. If we ask for a long string instead, do two bits of wire per shared bit remain necessary? The cost per bit tends to $3/2$. Chapters 1--4 explain why, and Chapters 5--7 ask what survives when the equalities are spoiled in two different ways.}
+\Pair{Here a bit is a summation index. Local linear maps may discard terms. This model imposes no positivity, normalization or success probability. Translating the answer into a communication protocol would require additional arguments.}
+\Pair{The arithmetic question is harder. A tensor may look complicated in one embedding of a number field and simple in several others. Can one turn this difference into a contradiction? Read Chapter 8 after Chapter 5 if you want to see the role of the field trace early. Chapters 9 and 10 present two ways of comparing places. Chapter 11 returns to examples that can be computed by hand.}
+\Pair{\textbf{Prerequisites.} You should know bases, linear maps, determinants, limits, integrals and elementary probability. We review tensor products, the singular-value estimates used here, Gaussian projections and the arithmetic of places. On a first reading, take compactness arguments and results on metric spaces as named inputs.}
+\Pair{\textbf{Reading convention.} Click an exercise number to see its solution in \hyperref[ch:A]{Appendix A}. The number in the solution takes you back to the question. \hyperref[ch:B]{Appendix B} indexes the notation and matches the principal results to their sources. Click any bracketed source key to go directly to the bibliography in \hyperref[ch:C]{Appendix C}.}
+\clearpage
+\pdfbookmark[0]{A map of the argument}{map}
+\chapter*{A map of the argument}
+\Pair{Follow the left column to obtain a geometric lower bound. The right column introduces the extra structure needed for arithmetic. Arrows indicate the flow of ideas.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,box/.style={align=center,text width=5.7cm,font=\small,inner sep=6pt},edge/.style={->,sea,semithick}]
+\node[box] (a) at (0,0) {\textbf{1--2}\quad Local maps and ranks};
+\node[box] (b) at (0,-1.65) {\textbf{3--4}\quad Width and the spectrum};
+\node[box] (c) at (6.8,0) {\textbf{5}\quad A determinant estimate};
+\node[box] (d) at (6.8,-1.65) {\textbf{6}\quad Modular comparison};
+\node[box,draw=sea,rounded corners=2pt,fill=mist] (e) at (3.4,-3.4) {\textbf{7}\quad The two-error theorem};
+\node[box] (f) at (6.8,-5.15) {\textbf{8}\quad Places and traces};
+\node[box] (g) at (0,-5.15) {\textbf{11}\quad Exact calculations};
+\node[box] (h) at (3.4,-6.9) {\textbf{9--10}\quad Comparing places};
+\draw[edge] (a)--(b);\draw[edge] (a)--(c);\draw[edge] (c)--(d);
+\draw[edge] (b)--(d);\draw[edge] (b)--(e);\draw[edge] (d)--(e);
+\draw[edge] (b.south) -- (g.north);\draw[edge] (e)--(h);\draw[edge] (f)--(h);
+\end{tikzpicture}
+\end{center}
+\Pair{\textbf{What is proved here?} A proof ends with a square. A proof outline explains selected steps and identifies results it uses. For imported theorems the cited source supplies the full argument. In particular, the existence of modular Euclidean flats and the adelic comparison theorems are substantial research results. This text presents the claims of the dated preprints listed in Appendix C. It does not independently certify those papers or their applications.}
+\Pair{\textbf{Units.} Throughout, $\log=\log_2$ and $\ln$ is the natural logarithm. We write $\Delta(S)=w(S)$ for normalized mean width and $w(Y)$ for the weighted cost of a product of shared labels. A subscript on a diagonal tells us who shares the label.}

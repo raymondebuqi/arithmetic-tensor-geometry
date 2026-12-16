@@ -1,0 +1,182 @@
+\Chap{The two-error theorem}
+\Pair{We have two different tools. Cut ranks tolerate simultaneous errors. Spectral functionals control sums even if different terms are cheap for different reasons. We now want both advantages at once. The object to bound is the most expensive summand in a construction of a product of shared labels.}
+
+\Sec{The correct supremum}
+\Def{The whole-space supremum}{Fix $F=\R$ or $\C$. For a tensor $T$ placed in $\R^k$ put
+\[
+ \mathcal P_k(T)=\sup_{H} H(T).
+\]
+Here $H$ ranges over compatible ordinary spectral systems over $F$ on the entire Euclidean space $\R^k$ that assign distance to every binary wire. We impose no homogeneity on arbitrary tensors. Write $\mathcal P$ for the planar case over $\C$ and set $\mathcal P_k(0)=-\infty$.}
+\Pair{A modular flat gives ordinary spectral evaluations on rational tensors. To extend them to $F$, first take a finite list of compatibility conditions. Extend on the union of their sites by \src{E}{Lemma~2.3} and normalize on the subsets. The conditions are closed, so compactness of the product of the finite spectra gives a simultaneous ordinary extension. The supremum includes systems beyond this construction.}
+\Prop{Calculus of upper bounds}{Write $\Delta=\Delta(S)$ for the width of the output sites. Then
+\[
+ \begin{aligned}
+ \mathcal P_k(Y)&=w(Y) &&\text{for a product of labels},\\
+ \mathcal P_k(T^{\otimes n})&=n\mathcal P_k(T),\\
+ \mathcal P_k(U\otimes V)&\le\mathcal P_k(U)+\mathcal P_k(V),\\
+ \mathcal P_k\Big(\sum_{i=1}^m U_i\Big)&\le\max_i\mathcal P_k(U_i)+\Delta\log m .
+ \end{aligned}
+\]
+Local restrictions cannot increase $\mathcal P_k$.}
+\Proof{Apply Chapter 4 to one system at a time. Every system agrees on the shared labels. For a power the same quantity is repeated $n$ times. For distinct factors the maximizing systems might differ, giving only an inequality. For a sum first discard the unused auxiliary sites of each construction, then use the common output set in the direct sum rule. Take suprema last.}
+\Lem{Gathering at a point}{If the legs of $T$ have dimensions $d_i$ and positions $x_i$, then for any $o\in\R^k$,
+\[
+ \mathcal P_k(T)\le\sum_i\norm{x_i-o}\log d_i.
+\]}
+\Proof{At $o$ the entire tensor is a vector of cost zero when nonzero. Move its legs out to the required sites by wires and contract locally. The same construction works for every system.}
+
+\Sec{A quantitative lower bound}
+\Def{Error fractions and entropy}{Let $Y=\bigotimes_\nu D_{S_\nu}(d_\nu)$ on $S\subset\R^k$, with $S$ finite and nonempty. For a fixed even integer $D\ge2$ suppose
+\[
+ Y=Z+L+G,\qquad Z\in D^{-B}\Z,\quad G\in D^Q\Z
+ \quad\text{entrywise},
+\]
+where $B\ge0,Q\ge1$ are integers. Here $Q$ is a precision parameter. Set
+\[
+ \epsilon=\frac{\norm L_F}{\norm Y_F},\quad
+ \alpha=\log(1+3\epsilon),\quad\beta=\frac{B}{B+Q},\quad
+ \theta=1-\alpha-\beta .
+\]
+For a probability vector $p$, let $\mathsf h(p)=-\sum_i p_i\log p_i$ with $0\log0=0$.}
+\Thm{Two-error stability}{Suppose $\theta>0$. Put $w=w(Y)$, $K_A=\max(0,\mathcal P_k(A)-w)$ for $A=L,G$, with $K_0=0$. Then
+\[
+ \boxed{\ \theta(w-\mathcal P_k(Z))
+ \le \alpha K_L+\beta K_G+\Delta(S)\mathsf h(\theta,\alpha,\beta).\ }
+\]
+Both excesses are bounded by
+\[
+ \chi=\min_o\sum_\nu(\log d_\nu)\sum_{x\in S_\nu}\norm{x-o}-w .
+\]
+For $G=0$ the bound holds over $F$ without a grid condition, with $\beta=0$. This is \src{T}{Thm.~8.1}. Sections 7.3--7.4 explain the proof and its deeper inputs.}
+\Pair{The gathering lemma applied to $Y,L,G$ proves $\chi\ge0$ and the stated excess bounds. If $Z=0$, each unit entry of $Y$ would differ from the corresponding multiple of $D^Q$ by at least one, giving $\epsilon\ge1$. Thus $Z\ne0$ under the hypotheses.}
+\Cor{Two forms for later use}{An integral $Z$ congruent to $Y$ modulo two has $\mathcal P_k(Z)\ge w(Y)$. In general, for $D_Y=\prod_\nu d_\nu^{|S_\nu|}$, the total number of entries including zeros, we have
+\[
+ \theta(w-\mathcal P_k(Z))
+ \le(\alpha+\beta)\operatorname{diam}(S)\log D_Y+\Delta(S)\log3 .
+\]
+This last estimate is the form used for the trace.}
+\Proof{In the congruence case take $D=2$, $B=0$, $Q=1$ and $L=0$, so that the entropy vanishes. For the other assertion choose $o\in S$ and bound each distance by the diameter. Jensen's inequality for the concave logarithm gives $\mathsf h(p)=\sum_{p_i>0}p_i\log(1/p_i)\le\log3$ on three symbols.}
+\Thm{No asymptotic saving}{Fix the target $Y$ and the placement. Suppose $Y^{\otimes n}=Z_n+G_n+L_n$ on the grids above, $B_n/Q_n\to0$, and $\norm{L_n}_F/\norm Y_F^n\to0$. If $Z_n$ is a sum of $m_n=2^{o(n)}$ restrictions of wire products, the largest weighted length $a_n$ among those products satisfies
+\[
+ \liminf_{n\to\infty}\frac{a_n}{n}\ge w(Y).
+\]}
+\Proof{For the power the log entry count is $n\log D_Y$ and the target value is $nw(Y)$. Since $\alpha_n+\beta_n\to0$, division of the trace estimate by $n\theta_n$ gives $\mathcal P_k(Z_n)/n\ge w(Y)-o(1)$. On the other hand $\mathcal P_k(Z_n)\le a_n+\Delta(S)\log m_n$. Combine and divide by $n$.}
+\Ex{Return to the three vertices}{For the unit equilateral triangle this gives $a_n\ge 3n/2-o(n)$ for a common $n$-bit string. The construction in Chapter 4 attains the rate with no errors. At finite $n$ the statement concerns at least one summand. It places no such lower bound on every summand or on their average.}
+
+\Sec{High precision and a boundary test}
+\Pair{Why does the logarithm of a denominator exponent appear in proofs of the theorem? How does fixed precision become high precision? We state two inputs from the paper, keeping track of their quantifiers. In this and the next section assume a modular $k$-flat exists. Neither argument uses a modular $(k+1)$-flat.}
+\Def{Testing all terminal spectra}{For fixed distinct sites $S\subset\R^k$, $|S|\ge2$, and an ordinary spectral point $f$ on $S$, set
+\[
+ t_f=\max_{\substack{P\subseteq S\\ |P|\ge2}}
+ \frac{\log f(D_P(2))}{\Delta(P)} .
+\]
+Call $c$ a terminal bound for $A$ if $\log f(A)\le t_fc$ for every such $f$. The full set gives $t_f\ge1/\Delta(S)$. The pairs show that the map into the metric of $\log f$ stretches distances by a factor at most $t_f$.}
+\Thm{High precision input}{On fixed $S$ let $Y_m$ carry $O(m)$ shared bits in total and let $A_m$ have terminal bound $c_m\ge0$. If $\norm{Y_m-A_m}_\infty=2^{-\omega(m)}$, then $c_m\ge w(Y_m)-o(m)$. Alternatively assume $Y_m=A_m+P_m+N_m$, where for fixed even $D$ and $\lambda_m\to\infty$,
+\[
+ P_m\in D^{\lceil\lambda_m m\rceil}\Z,\quad
+ \norm{N_m}_\infty\le D^{-\lambda_m m},\quad D^{h_m}N_m\in\Z
+\]
+entrywise, with integers $h_m\ge0$. Then
+\[
+ c_m+\Delta(S)\log(2+h_m)\ge w(Y_m)-o(m).
+\]
+Here $2^{-\omega(m)}$ means at most $2^{-am}$ eventually for every fixed $a>0$. We invoke \src{T}{Thm.~6.1}.}
+\Pair{A useful part of the proof is the following construction. For $s>0$ and a large block length $h$, form the direct sum over all $P$ in the maximum defining $t_f$,
+\[
+ U_h=\bigoplus_P D_P\bigl(2^{\lceil sh/\Delta(P)\rceil}\bigr).
+\]
+Use all of $S$ for the blocks. Each ordinary $f$ can choose its own maximizing $P$, giving $\log f(U_h)\ge sht_f$. Yet on a flat each summand costs at most $sh+\Delta(S)$, so the sum costs $sh+O_S(1)$. This one supply tests all possible distortions. The difficult step in \src{T}{Lemma~6.2} converts a strict comparison along a subsequence of very accurate approximations into modular comparison of fixed tensors, with extra common bits for the denominator. Exercise 5.3 shows why that extra term can be large.}
+\Def{Boundary flux}{Use rotation-invariant measure $\sigma$ on the unit sphere normalized by $\int h_P(g)\,d\sigma(g)=\Delta(P)$. It comes from the Gaussian formula by integrating the radial variable. For a boundary array $B$ let $I_g$ be a set of input legs such that every input word determines exactly one point of $\supp B$, and all support points arise this way. Put
+\[
+ \Phi(B)=\int\sum_{j\in I_g}(\log d_j)\,g\cdot x_j\,d\sigma(g).
+\]
+The input set may change between the finitely many regions cut out by hyperplanes through zero.}
+\Lem{Boundary test}{Suppose the positions belong to a fixed finite set, the directional regions are fixed and the total number of leg bits is $O(N)$. Let $B\ne0$ have entries $0,\pm1$ and the preceding input property. If $B'$ approximates $B$ with the high precision conditions above at scale $N$, requiring $\log(2+h_N)=o(N)$ in the grid case, then
+\[
+ M\ge\Phi(B)-o(N)
+\]
+for every nonnegative upper bound $M$ on the value of $B'$ under all distance-nonincreasing maps of the positions into complete ordinary spectral spaces. We use this deep decoding lemma from \src{T}{Lemma~7.1}.}
+\Ex{Flux of a diagonal}{For $D_P(d)$ choose as input the site of largest projection. Its symbol determines every other symbol. The flux is exactly $\int h_P(g)\log d\,d\sigma(g)=w(P)\log d$. The boundary test also works when the determining equations mix different symbols.}
+
+\Sec{Why the two fractions occur}
+\Pair{Here is a detailed outline of the passage from one fixed approximation to the boundary lemma. We first assume every label has at least two sites and at least two symbols. The construction uses an abstract lattice. Its dimension is the number of sites, even for a drawing in the plane.}
+\Sketch{\textbf{Probes.} Suppose the claimed bound fails and let $d=w-\mathcal P_k(Z)>0$. A bound on a flat need not control every distance-nonincreasing image. By \src{T}{Lemma~8.2}, for any $\delta>0$ we may attach the same auxiliary wires $P$ to $Z,L,G$, so that at every such image
+\[
+ H(A)+H(P)\le w+w(P)+k_A+\delta,\qquad
+ (k_Z,k_L,k_G)=(-d,K_L,K_G).
+\]
+The idea is to put many binary wires on pairs in a finite mesh. A violation would make every heavily repeated distance nearly exact. Increasing the meshes and taking a limit would violate the original bound on a whole flat. Another probe family $P_0$ tests the binary selector on $S$. Attach two copies of it per tile since $\log3<2$. Write $w_*=w+w(P)+2w(P_0)$ for the enlarged target cost.}
+\Pair{\textbf{A box of equalities.} Index the $r$ sites of the enlarged target by basis vectors $e_x$ of $\Z^r$. Let $\pi(e_x)=x$, extended linearly. Place a copy of the enlarged target at each $o\in\{1,\ldots,R\}^r$, with its $x$-port at $\pi(o+e_x)/R$. At a reached lattice position $y$, add for each incident label a check that sums its symbols to zero modulo the alphabet size. Give the check one port for each site of the label. Connect the port for $x$ to tile $y-e_x$ if present. Missing neighbors leave external legs.}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\node at (0,.64) (u) {$u$};\node at (0,-.64)(v){$v$};
+\node[draw=sea,rounded corners=2pt,minimum height=8mm] at (2.35,0)(p){$z=-u-v$};
+\node[draw=clay,rounded corners=2pt,minimum height=8mm] at (5.7,0)(t){$z\mapsto(z,z)$};
+\draw[->,sea,thick](u)--(p);\draw[->,sea,thick](v)--(p);
+\draw[->,ink,thick](p)--node[above]{$z$}(t);
+\draw[->,sea,thick](t)--(8,.64) node[right]{$z$};\draw[->,sea,thick](t)--(8,-.64)node[right]{$z$};
+\end{tikzpicture}}{A three-symbol check followed by the equality constraint. Arithmetic is modulo $d_\nu$.}
+\Pair{\textbf{Sweep and flux.} Fix a generic direction $g$. For each label choose its site $x_*$ with largest $g\cdot x$. Each check solves for that port and each tile copies its incoming symbol. Process centers by decreasing projection. The other inputs come earlier because $g\cdot\pi(y-e_x)>g\cdot\pi(y-e_{x_*})$ for $x\ne x_*$. Thus every incoming word extends uniquely. Independent signed permutations of ports preserve this property and give coefficients $0,\pm1$.}
+\Pair{Take $t=R^3$ parallel copies and put $N=tR^{r-1}$, $n=tR^r=RN$. There are $O(N)$ external bits and $n$ tiles. Count all incoming ports of checks and subtract those supplied internally. The first count contributes a linear form in $g$ because the number of incoming ports at a check is constant. It integrates to zero. In the subtraction for one tile and one label, the only nonlinear term left is
+\[
+ R^{-1}\log d_\nu\ \max_{x\in S_\nu}g\cdot x.
+\]
+The flux is therefore $nw_*/R=Nw_*$. All positions lie in a bounded region. Rounding them to a sufficiently fine fixed mesh changes flux and transport cost by at most an arbitrarily small fixed multiple of $N$.}
+
+\Lem{The first cutoff}{If $\ell>\alpha$ then
+\[
+ \sum_{j>\ell n}\binom nj\epsilon^j(1+\epsilon)^{n-j}
+ \le 2^{-(\ell-\alpha)n}.
+\]}
+\Proof{Multiply each summand by $2^{j-\ell n}\ge1$ and add all missing terms. The binomial theorem gives $2^{-\ell n}(1+3\epsilon)^n$.}
+\Pair{\textbf{Discard large counts of $L$ first.} Expand $Y=L+(Y-L)$, keeping $Z+G$ together because it has norm at most $(1+\epsilon)\norm Y_F$. To justify the preceding sum for a contracted network, randomize the ports by independent uniform signed permutations. The two ends of an internal edge are independent. Reuse the choice at each port in every term of the expansion. For a local matrix $V$ with input dimension $d_{\rm in}$, the resulting matrix satisfies
+\[
+ \E\,\widetilde V^*\widetilde V=\frac{\norm V_F^2}{d_{\rm in}}I .
+\]
+Signs kill cross terms and permutations equalize diagonal terms. For the ideal constraints each input has one completion. The quotient is then one. For $L$ and $Y-L$ it is at most $\epsilon^2$ and $(1+\epsilon)^2$ respectively, since the same probes are attached.}
+\Pair{Condition successively along one sweep. Starting with $2^A$ input words, $A=O(N)$, a term with $j$ small errors has root mean square Frobenius norm at most $2^{A/2}\epsilon^j(1+\epsilon)^{n-j}$. The triangle inequality in mean square and the cutoff lemma give a choice of permutations with discarded norm at most $2^{A/2-(\ell-\alpha)n}=2^{-\omega(N)}$. The factor $n/N=R$ is the gain from the box.}
+\Pair{\textbf{Discard large counts of $G$ second.} Only now expand the remaining $Y-L=Z+G$. A term with $j$ copies of $G$ has exponent at least $jQ-(n-j)B$. For $j>un$, $u>\beta$, this exceeds $n(uQ-(1-u)B)>0$. The discarded sum is divisible to precision $\Omega(n)$ in radix $D$. The small remainder from the first step has clearing exponent at most $Bn$, so $\log(2+Bn)=o(N)$. Reversing the order would ask for a size bound on $G$, which is unavailable.}
+
+\Lem{The price of specifying positions}{For counts $a_i\ge0$ summing to $t$ and $p_i=a_i/t$,
+\[
+ \log\binom{t}{a_1,\ldots,a_s}\le t\mathsf h(p).
+\]}
+\Proof{In the expansion of $(\sum_i p_i)^t=1$ isolate the term with the specified counts. Its coefficient times $\prod_{a_i>0}p_i^{a_i}$ is at most one. Take logarithms.}
+\Pair{\textbf{Pay locally for order.} Fix counts at each center among its $t$ copies, with proportions $p=(p_Z,p_L,p_G)$. Sum over their order at that center before contraction. The selector needs at most $t\mathsf h(p)$ bits. Its probes keep the price per bit at most $\Delta(S)+\delta$ after accounting for their own lengths. Concavity of entropy bounds the average of local entropies by the entropy of the global proportions, again denoted $p$. Before rescaling positions, the resulting upper bound per tile is
+\[
+ w_*-p_Zd+p_LK_L+p_GK_G+\Delta(S)\mathsf h(p)+3\delta .
+\]
+There are at most $(t+1)^{3R^r}$ count records. Their logarithm is $o(N)$. Choosing an entire word globally on the boundary instead would cost too much.}
+\Pair{\textbf{Finish the contradiction.} The ratio $(p_LK_L+p_GK_G+\Delta(S)\mathsf h(p))/p_Z$ is nondecreasing separately in $p_L,p_G$ when $p_Z=1-p_L-p_G>0$ (Exercise 7.2). The alleged failure means its value at $(\alpha,\beta)$ is strictly below $d$. Choose $\ell>\alpha,u>\beta$ close enough that this persists and $\ell+u<1$. Then choose $\delta$ small. All retained counts have $p_L\le\ell,p_G\le u$, giving a uniform saving per tile.}
+\Pair{Embed the target spectral space into a complete geodesic spectral extension as in Chapter 4. It is $\mathrm{CAT}(0)$. Extend the boundary map to interior sites without increasing distances, using the Euclidean-to-complete-$\mathrm{CAT}(0)$ extension theorem as in \src{T}{§7}. One applies the uniform estimates to the image distances multiplied by $R$, rescaling the spectral values by the same factor. Thus no homogeneity of an individual system is needed. After division by $R$, mesh rounding and summing the records, the upper bound is below the flux by a positive multiple of $N$. This contradicts the boundary lemma. Singleton labels may first be pinned to a slice of no larger relative error by averaging squared norms. The grid-free case omits the second cutoff.}
+
+\Sec{An estimate that closes the induction}
+\Cor{Opposite ends of coordinate axes}{Take $E$ binary wires, each from $-e_i$ to $e_i$ in fixed dimension $k$. A dyadic $Z$ with denominator dividing $2^B$ approximates their product entrywise up to multiples of $2^{4E}$ and absolute errors $\le2^{-4E}$. If $\log(B+1)=o(E)$ then
+\[
+ \mathcal P_k(Z)\ge 2E-O_k\bigl(1+\log(1+B/E)\bigr).
+\]
+This is the estimate used in Chapter 6, from \src{T}{Cor.~8.5}.}
+\Proof{The origin is on every segment, so $\chi=0$. There are $2^{2E}$ entries and $2^E$ ones. Hence $\epsilon\le2^{-7E/2}$ and $\alpha=O(2^{-7E/2})$. Put $a=1-\beta=4E/(B+4E)$. Then $\log(1/a)=o(E)$ and $\theta=a-\alpha\sim a$. In $\mathsf h(\theta,\alpha,\beta)/\theta$ the first contribution is $\log(1/\theta)$, the second is $o(1)$, and the last is at most $(1-\beta)/(\theta\ln2)=O(1)$. The width of the fixed coordinate frame is bounded in terms of $k$ alone. Substitute in the theorem.}
+\Pair{This is why replacing the entropy by $\log3$ too soon would be a mistake. If $B=E\log E$, the crude bound after division by $\theta$ is of order $\log E$, while the displayed estimate loses only $O(1+\log\log E)$.}
+
+\Sec{Correlation and simultaneous tests}
+\Thm{Correlation inequality}{Let $X$ have the format of $Y$. If their absolute cosine satisfies $\gamma=|\langle X,Y\rangle|/(\norm X_F\norm Y_F)>0$, one has
+\[
+ \mathcal P_k(X)+\Delta(S)\log(\gamma^{-2})\ge w(Y).
+\]
+The coefficient is best possible for one common label. See \src{T}{Thm.~8.3}.}
+\Proof{For each label choose independent random diagonal signs on all but its last leg, placing their product on the last. A mismatched tuple has an unpaired sign and averages to zero. Then permute the symbols uniformly and identically on the legs of this label. Averaging makes all surviving coefficients equal. Doing this independently for every label is orthogonal projection onto the line of $Y$.
+
+Apply the operation to the enlarged alphabets of $Y^{\otimes b}$. Rescale $X^{\otimes b}$ so that the random output $V$ has mean $Y^{\otimes b}$. Its norm is always $\gamma^{-b}\norm Y_F^b$. For $m$ independent samples the mean squared deviation of their average is at most $\gamma^{-2b}\norm Y_F^{2b}/m$, since mixed centered terms have zero expectation. Take $m=\lceil b^2\gamma^{-2b}\rceil$. Some average $Z_b$ has relative error at most $1/b$, and
+\[
+ \mathcal P_k(Z_b)\le b\mathcal P_k(X)+\Delta(S)\log m.
+\]
+The grid-free theorem and the gathering bound give $\mathcal P_k(Z_b)\ge bw(Y)-o(b)$, since the excess is $O(b)$ and $\alpha\to0$. Divide by $b$ and pass to the limit. For sharpness keep $r$ of the $q$ entries of a full diagonal. Then $\gamma^2=r/q$ and the lost value is exactly $\Delta(S)\log(q/r)$.}
+\Cor{One average for every test}{For fixed $F,k$ there is a probability measure $\mu$ on ordinary whole-space systems such that the last inequality holds simultaneously for all tests with $\mathcal P_k(X)$ replaced by $\int H(X)\,d\mu(H)$. The average adds on products. This is \src{T}{Cor.~8.4}.}
+\Sketch{For finitely many tests first perform the averaging construction separately at power $b$. Each pays its own width in $\log m_i$, leaving cosine tending to one. Apply the correlation inequality to a product with arbitrary fixed nonnegative integer multiplicities. The width of the union now multiplies only a vanishing cosine loss. Divide by $b$ and pass to the limit. Thus every nonnegative weighted sum of the desired inequalities holds for some system, extending from integer to real weights by continuity. Separation of convex sets then puts a convex combination of the test vectors in the nonnegative orthant. Compactness of probability measures on the compact system space gives a common measure for all finite lists.}
+
+\input{rectangle.tex}
+\Sec{Exercises}
+\Prob{Compute $\chi$ for a binary common label at a unit equilateral triangle. Prove the minimizing point is its center by averaging the three rotations of any candidate.}
+\Prob{Set $z=1-x-y>0$. Differentiate $\mathsf h(z,x,y)/z$ in $x$, keeping $y$ fixed. Deduce the monotonicity used in §7.4, including the boundary by continuity.}
+\Prob{Suppose $Z_n$ in §7.2 needs $\log m_n\le\rho n+o(n)$ bits of selection. What bound remains on $a_n/n$? For the triangle find a necessary $\rho$ if $a_n\le n$.}
+\Prob{For $d\ge0$ and a nonzero $X$ with $\mathcal P_k(X)\le w(Y)-d$ and $\Delta(S)>0$, bound the best relative error in approximating $Y$ by a scalar multiple of $X$.}

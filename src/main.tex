@@ -1,0 +1,106 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=188mm,paperheight=254mm,top=22mm,bottom=21mm,left=22mm,right=22mm,headheight=23pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx,xcolor,enumitem}
+\usepackage{fontspec,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic]
+\setmathfont{LibertinusMath-Regular.otf}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage{titlesec,fancyhdr}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{sea}{HTML}{006E70}
+\definecolor{clay}{HTML}{A34526}
+\definecolor{mist}{HTML}{D4E7E5}
+\definecolor{lightink}{HTML}{557585}
+\usepackage[unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,colorlinks,linkcolor=sea,urlcolor=sea,pdftitle={Arithmetic Tensor Geometry},pdfsubject={Undergraduate mathematical lecture notes, December 2026}]{hyperref}
+\usepackage{bookmark}
+\pdfstringdefDisableCommands{\def\enspace{ }}
+\hypersetup{pdfauthor={gpt 6.3 Astra},pdfstartview=FitH}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{2.2em}
+\linespread{1.06}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\setlist{leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\renewcommand\contentsname{Contents}
+\newcommand{\need}[1]{\par\begingroup\skip0=\lastskip
+  \vskip-\skip0\relax\dimen0=#1\relax\advance\dimen0 by\skip0
+  \vskip 0pt plus \dimen0\penalty-100
+  \vskip 0pt plus -\dimen0\vskip\dimen0\penalty9999
+  \vskip-\dimen0\vskip\skip0\relax\endgroup}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{mist}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\runhead}{From shared indices to adelic comparison}
+\fancyhead[L]{\color{lightink}\small\sffamily ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\small\color{sea}\sffamily\runhead}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage}
+\fancyfoot[L]{\footnotesize\color{lightink}\nouppercase{\rightmark}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand\headrulewidth{0pt}\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage}}
+\renewcommand\sectionmark[1]{}
+\renewcommand\chaptermark[1]{}
+\newcommand{\unitname}{CHAPTER}
+\titleformat{\chapter}[display]{\raggedright\bfseries\color{ink}}{\sffamily\small\color{clay}\unitname\ \thechapter}{4pt}{\fontsize{24}{27}\selectfont}
+\titleformat{name=\chapter,numberless}[display]{\raggedright\bfseries\color{ink}}{}{0pt}{\fontsize{24}{27}\selectfont}
+\titlespacing*{\chapter}{0pt}{-9pt}{10pt}
+\titleformat{\section}{\raggedright\bfseries\large\color{ink}}{\textcolor{clay}{\sffamily\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{4pt}
+\newcommand{\Chap}[1]{\chapter{#1}\label{ch:\thechapter}\renewcommand{\runhead}{\thechapter\quad #1}\markboth{}{}}
+\newcommand{\Sec}[1]{\need{94pt}\section{#1}\markright{\thesection\enspace #1}\label{sec:\thesection}}
+\newcommand{\src}[2]{\hyperlink{bib:#1}{\textcolor{sea}{\normalfont\small[#1, #2]}}}
+\newcommand{\backrefsec}[1]{\hyperref[sec:#1]{\S#1}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}\newcommand{\N}{\mathbb{N}}\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\conv}{conv}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\abs}[1]{\left\lvert #1\right\rvert}\newcommand{\bits}{\log_2}
+\newcommand{\Pair}[1]{\par\addvspace{5.5pt}\noindent\ignorespaces#1\par}
+\newcounter{itemno}[chapter]\renewcommand{\theitemno}{\thechapter.\arabic{itemno}}
+\newcounter{exercise}[chapter]\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+\newcommand{\entry}[3]{\par\addvspace{8pt}\need{54pt}\refstepcounter{itemno}\label{itm:\theitemno}%
+{\sffamily\bfseries\color{sea}#1~\theitemno}\enspace{\bfseries\color{ink}#2.}\enspace\ignorespaces#3\par}
+\newcommand{\Def}[2]{\entry{Definition}{#1}{#2}}
+\newcommand{\Thm}[2]{\entry{Theorem}{#1}{#2}}
+\newcommand{\Lem}[2]{\entry{Lemma}{#1}{#2}}
+\newcommand{\Prop}[2]{\entry{Proposition}{#1}{#2}}
+\newcommand{\Cor}[2]{\entry{Corollary}{#1}{#2}}
+\newcommand{\Ex}[2]{\entry{Example}{#1}{#2}}
+\newcommand{\Rem}[2]{\entry{Remark}{#1}{#2}}
+\newcommand{\finishproof}{\unskip\nobreak\hfill\textcolor{sea}{\(\square\)}}
+\newcommand{\Proof}[1]{\par\addvspace{5pt}\need{42pt}{\color{clay}\bfseries\itshape Proof.}\enspace #1\finishproof\par}
+\newcommand{\Sketch}[1]{\par\addvspace{5pt}\need{42pt}{\color{clay}\bfseries\itshape Proof outline.}\enspace #1\par}
+\newcommand{\Prob}[1]{\par\addvspace{7pt}\need{37pt}\refstepcounter{exercise}\hypertarget{ex:\theexercise}{}\hyperlink{sol:\theexercise}{\bfseries\sffamily\theexercise}\enspace #1\par}
+\newcommand{\Sol}[2]{\par\addvspace{7pt}\need{37pt}\hypertarget{sol:#1}{}\hyperlink{ex:#1}{\bfseries\sffamily #1}\enspace #2\par}
+\newcommand{\diagram}[2]{\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}\centering #1\par\smallskip{\small\itshape #2\par}\end{minipage}\par\addvspace{5pt}}
+\begin{document}
+\color{ink}
+\frontmatter
+\input{front.tex}
+\input{overture.tex}
+\clearpage
+\pdfbookmark[0]{Contents}{toc}
+{\renewcommand{\runhead}{Contents}\linespread{1.15}\small\fancyfoot[L]{}\tableofcontents\clearpage}
+\mainmatter
+\input{chapters/01.tex}
+\input{chapters/02.tex}
+\input{chapters/03.tex}
+\input{chapters/04.tex}
+\input{chapters/05.tex}
+\addtocontents{toc}{\protect\clearpage}
+\input{chapters/06.tex}
+\input{chapters/07.tex}
+\input{chapters/08.tex}
+\input{chapters/09.tex}
+\addtocontents{toc}{\protect\clearpage}
+\input{chapters/10.tex}
+\input{chapters/11.tex}
+\appendix\renewcommand{\unitname}{APPENDIX}
+\input{solutions.tex}
+\input{guide.tex}
+\input{references.tex}
+\end{document}

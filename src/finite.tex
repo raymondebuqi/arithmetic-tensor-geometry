@@ -1,0 +1,36 @@
+\Sec{Transfer on several sheets}
+\Pair{The preceding circle argument assumes exact certificates at special sample points. The general theorem lets us choose the samples from a large measurable set, and the sampled values themselves can have errors. This section is optional. It makes the roles of algebraic parameters and precision explicit.}
+\Lem{Interpolation with controlled coefficients}{Fix a closed polydisc in $\C^l$, a product of $l$ closed discs of positive radii. Let $E$ have relative Lebesgue measure $\lambda>0$ in it. One can choose at most $(m+1)^l$ points of $E$ so that each coefficient of every polynomial of degree at most $m$ is a linear combination of its values at these points. The multipliers $c$ satisfy
+\[
+ \log^+|c|=O\big((m+1)\log((m+2)/\lambda)\big).
+\]
+The implied constant depends on the polydisc. See \src{T}{Lem.~16.6}.}
+\Proof{In one disc of radius $r$ choose $m+1$ points greedily, excluding a disc of radius $\delta=r\lambda/(2m+2)$ around each earlier point. The excluded area is at most $m\pi\delta^2<\lambda\pi r^2$. If $|z|\le M$ on the original disc, each Lagrange basis polynomial has coefficient sum in absolute value at most $((1+M)/\delta)^m$. Take logarithms.
+
+For $l>1$ the base points with last-coordinate fiber of relative measure at least $\lambda/2$ have relative measure at least $\lambda/2$. Otherwise integration of the fiber measures gives a total less than $\lambda$. Choose the base samples by induction. Interpolate on each chosen fiber first, then on the base. The counts multiply and the logarithmic bounds add. The case $l=0$ needs a single evaluation.}
+
+\Def{Fixed parameter data}{Fix a prime $p$, a number field $K_0$ with a chosen $p$-adic embedding, and a geometrically integral affine variety over $K_0$. This means that its coordinate ring remains a domain after extension to an algebraic closure. Fix a point $\theta$ in a fixed finite extension of $\Q_p$ over that embedding. Require it to be generic, meaning that evaluation on the coordinate ring is injective.}
+\Pair{Use a chart on a dense open set of the form $F(a,b)=0$, $d(a)\ne0$, where $a$ is an independent tuple and $F$ is monic in $b$. Require its discriminant in $b$ to be invertible there. The original coordinates are polynomials in $a,b,1/d(a)$. This description follows by choosing a transcendence basis, using a primitive element for the remaining finite extension and clearing denominators. For each complex embedding of $K_0$ fix a closed polydisc of positive radii in the $a$ variables avoiding $d=0$, with normalized volume. Above each base point the distinct roots in $b$ are the sheets. A zero-dimensional base has mass one at a single point.}
+\Ex{Two sheets}{For $b^2=a\ne0$, reduce a polynomial to $U(a)+bV(a)$. The values at $b$ and $-b$ recover $U$ by averaging and $V$ by taking the difference divided by $2b$. A compact base avoiding zero keeps $1/(2b)$ bounded. A value on one sheet alone does not determine both unknowns at that base point.}
+
+\Thm{Finite-prime transfer}{Keep the preceding parameter data. Use the common assumptions in §§9.2 and 9.4 on $X,S,w,D_X,P,g$ and on the degree and discriminant of $K$. Require $K\supseteq K_0$. Let
+\[
+ P\le H\le P\,\mathrm{poly},\qquad \log Q\le\mathrm{poly},
+ \qquad Q/P\ \text{superpolynomial}.
+\]
+There is no sequence of $K$-tensors $T$ in the format of $X$ satisfying all three conditions below. This is \src{T}{Thm.~16.7}.}
+\Pair{\emph{(i)} The joint size of $T$ is at most $H$. For one embedding $\iota$ the Frobenius distance from $\iota(T)$ to $X$ is at most $2^{-P^{1/5}}$.}
+\Pair{\emph{(ii)} Choose places $\Sigma$ over the specified place of $K_0$ with $\sum_{v\in\Sigma}n_v\ge1/\mathrm{poly}$. At each $v$ realize the fixed $\theta$ as $\theta_v$ in $K_v$ by a compatible local embedding. Require $h_v(T)\le H$ and $\norm{T-F_v(\theta_v)}_v\le2^{-Q}$ for a polynomial tensor $F_v$ over $K$ in the original coordinates, with degree at most $P$ and joint coefficient size at most $Q\,\mathrm{poly}$.}
+\Pair{\emph{(iii)} For arbitrarily large fixed $C$ and all sufficiently large $J$ depending on $C$, take every $v\in\Sigma$ and every embedding $\sigma:K\hookrightarrow\C$. On a measurable subset of relative volume at least $1/2$ in the corresponding base polydisc, at every point and on every sheet, $\sigma(F_v)$ is within Frobenius distance $2^{-QJ^C}$ of a tensor certified at $w-g$. The subset may vary with $C$. The $F_v$, $g$ and all certificate bounds are independent of $C$.}
+\Sketch{Start with the multiplier of §9.5. For $t=\lceil J^B\rceil$, clear the chart denominator in $F_v^{\otimes t}$ and reduce the powers of $b$ using the monic equation. This yields
+\[
+ d(a)^D F_v^{\otimes t}=\sum_\mu c_\mu\,\mu(a,b),\qquad
+ D=O(Pt),\quad \deg_b\mu<\deg_b F .
+\]
+There are $(Pt)^{O(1)}$ monomials, of degree $O(Pt)$ in fixed dimension. Preserve the coefficient tensors $c_\mu$ over $K$. Lift only the local scalars $\xi\,(\mu/d^D)(\theta_v)$ by covering, as in §9.5. The corrected trace is divisible by $2^q$.
+
+At the complex embeddings interpolate first in $b$ on all sheets. The inverse Vandermonde matrices are uniformly bounded by compactness and separation of the roots. Next interpolate in $a$ by the lemma. Each coefficient tensor now uses $(Pt)^{O(1)}$ evaluations with multipliers of positive logarithm $O(Pt\log(Pt))$. Substitution of the certified approximations gives error bounded in the source by
+\[
+ 2^{-QJ^C+Q\,\mathrm{poly}\,(1+t)^{O(1)}} .
+\]
+For each fixed $B$ choose $C$ large enough. The error is negligible. The certificate bounds remain uniform in $B$ precisely because of the last independence requirement. Apply the obstruction lemma. The lift and coefficient estimates in full are in \src{T}{§16.4}.}

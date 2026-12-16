@@ -1,0 +1,129 @@
+\Chap{Two errors and one determinant}{两种误差与一个行列式}
+\Pair{The integer $2^{100}$ is large in ordinary magnitude and divisible by a high power of two. The rational number $2^{-100}$ has the opposite properties. An approximation may incur both errors in the very same entry. Taking a norm of their sum loses the divisibility. Reducing the sum modulo a power of two need not even make sense with the denominators present. A determinant gives a quantity we can estimate twice.}
+{整数 $2^{100}$ 的通常绝对值很大，同时又能被很大的 $2$ 的幂整除。有理数 $2^{-100}$ 的情形恰好相反。两种误差可能同时出现在同一个坐标。对误差的和取范数会丢掉整除信息。有分母时，直接对这个和取模甚至未必有意义。行列式提供了一个可以从两头估计的量。}
+
+\Sec{Size and divisibility}{大小与整除性}
+\Def{A dyadic approximation}{二进有理逼近}
+{A dyadic rational is $m/2^b$ with $m\in\Z$, $b\ge0$ an integer. In fixed coordinate bases consider
+\[
+ Y=Z+G+L,\qquad Z\in 2^{-b}\Z,\quad G\in 2^q\Z
+ \quad\text{entrywise},\qquad q\in\Z_{\ge1}.
+\]
+The divisible error $G$ has no magnitude bound. For the small error $L$ use $\epsilon=\norm L_F/\norm Y_F$, with $\norm T_F^2=\sum_i|T_i|^2$. The target $Y$ is a nonzero product of shared labels, so its entries are zeros and ones.}
+{二进有理数指 $m/2^b$，其中 $m\in\Z$，$b$ 为非负整数。在固定坐标基下考虑
+\[
+ Y=Z+G+L,\qquad Z\text{ 逐项属于 }2^{-b}\Z,\quad
+ G\text{ 逐项属于 }2^q\Z,\qquad q\in\Z_{\ge1}.
+\]
+整除误差 $G$ 无大小限制。小误差 $L$ 用 $\epsilon=\norm L_F/\norm Y_F$ 衡量，其中 $\norm T_F^2=\sum_i|T_i|^2$。目标 $Y$ 是非零的共享指标乘积，系数都是零或一。}
+\Pair{Here $L$ automatically lies on the same grid as $Z$. An arbitrary change of basis can destroy this information. Also, $2^q\Z$ is an additive subgroup of $\Q$. We ask for membership in this subgroup, even though $2$ is invertible in the ring of dyadic rationals.}
+{此时 $L$ 自动与 $Z$ 位于同一格上。任意换基可能破坏这个条件。还要注意，$2^q\Z$ 是 $\Q$ 的加法子群。我们要求元素落在这个子群中，尽管 $2$ 在二进有理数环里可逆。}
+\Ex{A tempting but invalid shortcut}{一个行不通的捷径}
+{For $Y=I_2$ put $M=2^q$ and
+\[
+ Z=\begin{pmatrix}1&M^{-1}\\M&1\end{pmatrix},\quad
+ G=\begin{pmatrix}0&0\\-M&0\end{pmatrix},\quad
+ L=\begin{pmatrix}0&-M^{-1}\\0&0\end{pmatrix}.
+\]
+Then $\rk Z=1$, $\epsilon=1/(\sqrt2 M)$ and $b=q$. Arbitrarily good agreement in both senses need not preserve full rank when the denominator keeps pace with the modulus.}
+{令 $Y=I_2$，取 $M=2^q$ 及
+\[
+ Z=\begin{pmatrix}1&M^{-1}\\M&1\end{pmatrix},\quad
+ G=\begin{pmatrix}0&0\\-M&0\end{pmatrix},\quad
+ L=\begin{pmatrix}0&-M^{-1}\\0&0\end{pmatrix}.
+\]
+则 $\rk Z=1$，$\epsilon=1/(\sqrt2 M)$，且 $b=q$。当分母的增长跟上模数时，即使两种意义下的逼近都任意精确，也未必保住满秩。}
+
+\Sec{Two elementary inequalities}{两个初等不等式}
+\Lem{A kernel costs norm}{核空间消耗范数}
+{If $B=I_r-E$ has rank $s$, then $r-s\le\norm E_F^2$.}
+{若 $B=I_r-E$ 的秩为 $s$，则 $r-s\le\norm E_F^2$。}
+\Proof{Choose an orthonormal basis $(u_j)$ beginning with a basis of $\ker B$. For its first $r-s$ members $Eu_j=u_j$. Sum $\norm{Eu_j}_2^2$ over the whole basis to obtain $\Tr(E^*E)=\norm E_F^2$.}
+{取一组标准正交基 $(u_j)$，其开头部分为 $\ker B$ 的基。对前 $r-s$ 个向量，$Eu_j=u_j$。对整组基求和 $\sum_j\norm{Eu_j}_2^2=\Tr(E^*E)=\norm E_F^2$ 即可。}
+\Lem{A determinant costs norm}{行列式消耗范数}
+{For any complex $s$ by $s$ matrix $C$ with $s\ge1$,
+\[
+ |\det C|\le\bigl(\norm C_F/\sqrt{s}\bigr)^s .
+\]}
+{任意 $s$ 阶复方阵 $C$ 在 $s\ge1$ 时满足
+\[
+ |\det C|\le\bigl(\norm C_F/\sqrt{s}\bigr)^s .
+\]}
+\Proof{The eigenvalues of $C^*C$ are the squared singular values $\sigma_i^2\ge0$. Their sum is $\norm C_F^2$ and their product is $|\det C|^2$. Apply the arithmetic-geometric mean inequality and take square roots.}
+{$C^*C$ 的特征值是奇异值的平方 $\sigma_i^2\ge0$。它们的和为 $\norm C_F^2$，积为 $|\det C|^2$。用算术平均与几何平均不等式，再开平方。}
+\Pair{The first estimate controls how large a nonzero minor we can find. The second controls how large its determinant can be. Neither estimates the divisible error itself.}
+{第一个估计控制能找到多高阶的非零子式，第二个控制该子式的行列式绝对值能有多大。两者都不需要估计整除误差本身。}
+
+\Sec{A stable rank inequality}{稳定的秩不等式}
+\Thm{Rank with two errors}{双误差下的秩}
+{Use the decomposition in §5.1 with $0\le\epsilon<1$. At a fixed nontrivial cut write $r=r_Y(A)$ and $R=r_Z(A)$, calculated over $\R$ or $\C$. Then
+\[
+ R\ \ge\ (1-\epsilon^2)r\,
+ \frac{q-\log\bigl(1+\epsilon/\sqrt{1-\epsilon^2}\bigr)}{q+b}.
+\]
+This is \src{T}{Thm.~2.1}.}
+{采用第 5.1 节的分解，设 $0\le\epsilon<1$。固定一个非平凡割，在 $\R$ 或 $\C$ 上记 $r=r_Y(A)$，$R=r_Z(A)$。则
+\[
+ R\ \ge\ (1-\epsilon^2)r\,
+ \frac{q-\log\bigl(1+\epsilon/\sqrt{1-\epsilon^2}\bigr)}{q+b}.
+\]
+这就是 \src{T}{定理~2.1}。}
+\Proof{Let $m$ be the number of identity blocks in Chapter 2. Their squared norms sum to $mr=\norm Y_F^2$. By averaging, on one block $\norm{L_0}_F^2\le\epsilon^2 r$. Put
+\[
+ B=Z_0+G_0=I_r-L_0,\qquad s=\rk B\ge(1-\epsilon^2)r>0 .
+\]
+If $R>s$ the claim follows at once. Otherwise choose an invertible $s$ by $s$ submatrix $C$ of $B$. In its row expansion into $Z_0$ and $G_0$, a term using $j>R$ rows from $Z_0$ vanishes by dependence. Every term that remains lies in
+\[
+ 2^{q(s-j)-bj}\Z\ \subseteq\ 2^{qs-(q+b)R}\Z .
+\]
+Cancellation may give zero or a larger multiple. Our minor is nonzero. Thus $|\det C|\ge2^{qs-(q+b)R}$.
+
+The part of $I_r$ inside the chosen submatrix contains at most $s$ ones. Hence $\norm C_F\le\sqrt s+\epsilon\sqrt r$. The determinant lemma gives
+\[
+ qs-(q+b)R\le\log|\det C|\le s\log(1+\epsilon\sqrt{r/s}).
+\]
+Rearrange and use $\sqrt{r/s}\le(1-\epsilon^2)^{-1/2}$. If the resulting bracket is positive, replace $s$ outside it by its lower bound. Otherwise use $R\ge0$.}
+{记第 2 章所述单位块的个数为 $m$。它们的范数平方之和是 $mr=\norm Y_F^2$。由平均法，有一块满足 $\norm{L_0}_F^2\le\epsilon^2 r$。令
+\[
+ B=Z_0+G_0=I_r-L_0,\qquad s=\rk B\ge(1-\epsilon^2)r>0 .
+\]
+若 $R>s$，结论立即成立。否则取 $B$ 的一个可逆 $s$ 阶子矩阵 $C$。将每行按 $Z_0$ 和 $G_0$ 展开。凡是从 $Z_0$ 取了 $j>R$ 行的项，都因线性相关而为零。其余每项均属于
+\[
+ 2^{q(s-j)-bj}\Z\ \subseteq\ 2^{qs-(q+b)R}\Z .
+\]
+抵消后可能为零，也可能得到更大的倍数。所选子式非零，所以 $|\det C|\ge2^{qs-(q+b)R}$。
+
+所选子矩阵内来自 $I_r$ 的部分至多含 $s$ 个一。因此 $\norm C_F\le\sqrt s+\epsilon\sqrt r$。由行列式引理得
+\[
+ qs-(q+b)R\le\log|\det C|\le s\log(1+\epsilon\sqrt{r/s}).
+\]
+整理并用 $\sqrt{r/s}\le(1-\epsilon^2)^{-1/2}$。若所得括号为正，就用下界代替括号外的 $s$，否则用 $R\ge0$。}
+
+\Cor{Two limiting cases}{两种极限情形}
+{If $b=\epsilon=0$, every cut retains at least its target rank. For a sequence with $\epsilon\to0$ and $b/q\to0$, the lower bound is $(1-o(1))r$, uniformly in the cut, even for fixed $q\ge1$.}
+{若 $b=\epsilon=0$，每个割的秩都至少为目标割秩。对于满足 $\epsilon\to0$ 且 $b/q\to0$ 的序列，下界为 $(1-o(1))r$，关于割一致，即使 $q\ge1$ 固定也成立。}
+\Proof{Divide numerator and denominator of the fraction by $q$. The logarithmic correction tends to zero uniformly because $1/q\le1$. If $q$ is fixed, the nonnegative integers $b$ must eventually vanish.}
+{将分式的分子分母同除以 $q$。因 $1/q\le1$，对数修正一致趋于零。若 $q$ 固定，非负整数 $b$ 最终必须为零。}
+\Ex{A numerical reading}{数值解读}
+{For $r=1024$, $q=16$, $b=1$, $\epsilon=0.02$, the bound exceeds $961.6$ and forces $R\ge962$. The large divisible term may have rank $1024$. The proof works because every row it contributes to the determinant brings sixteen powers of two.}
+{取 $r=1024$，$q=16$，$b=1$，$\epsilon=0.02$，下界超过 $961.6$，迫使 $R\ge962$。很大的整除项本身可能有秩 $1024$。证明成立的原因在于，它贡献给行列式的每一行都带来十六个因子 $2$。}
+
+\Sec{Why the denominator matters}{为什么分母重要}
+\Prop{A rank-one near miss}{差一点成功的秩一构造}
+{For $r\ge2$ and $M=2^q$ put $Z_{ij}=M^{i-j}$ for $1\le i,j\le r$. There is a decomposition of $I_r$ as above with $\rk Z=1$, $b=q(r-1)$ and $\epsilon^2\le1/(M^2-1)$.}
+{取 $r\ge2$，$M=2^q$，令 $Z_{ij}=M^{i-j}$，$1\le i,j\le r$。则 $I_r$ 有上述形式的分解，满足 $\rk Z=1$，$b=q(r-1)$ 且 $\epsilon^2\le1/(M^2-1)$。}
+\Proof{The entries factor as $M^i M^{-j}$. Cancel the strict lower triangle by $G$ and the strict upper triangle by $L$. The top right entry requires all $q(r-1)$ denominator bits. Summing squares a diagonal at a time gives
+$\norm L_F^2=\sum_{h=1}^{r-1}(r-h)M^{-2h}\le r/(M^2-1)$.}
+{系数分解为 $M^i M^{-j}$。用 $G$ 抵消严格下三角，用 $L$ 抵消严格上三角。右上角的系数确实需要全部 $q(r-1)$ 个分母比特。沿各条对角线将平方相加得到 $\norm L_F^2=\sum_{h=1}^{r-1}(r-h)M^{-2h}\le r/(M^2-1)$。}
+\Pair{For fixed $r$ and $q\to\infty$ the theorem now gives a lower bound tending to one. Its denominator penalty has the right scale. The next challenge is to pass from individual cuts to a bound compatible with sums.}
+{固定 $r$ 并令 $q\to\infty$，定理给出的下界趋于一。可见其中分母造成的损失具有正确的量级。下一个挑战是从单个割过渡到与求和相容的界。}
+
+\Sec{Exercises}{练习}
+\Prob{For an integer matrix $Z\equiv I_r\bmod 2$, prove full rank over $\Q$ without the theorem. What if $2$ is replaced by $6$?}
+{整数矩阵 $Z\equiv I_r\bmod 2$。不用本章定理证明它在 $\Q$ 上满秩。若将 $2$ 换成 $6$ 呢？}
+\Prob{When $G=0$, show that $R\ge(1-\epsilon^2)r$ needs no denominator assumption. Give a case of equality.}
+{若 $G=0$，证明 $R\ge(1-\epsilon^2)r$ 无需分母假设。给出取等号的情形。}
+\Prob{For the rank-one construction take $r=2^m$ and $q=m^2$. Compute $\log(2+b)$ to leading order. Compare with the number of target bits.}
+{对秩一构造取 $r=2^m$，$q=m^2$。求 $\log(2+b)$ 的主项，并与目标比特数比较。}
+\Prob{If the theorem gives $r_Z(A)\ge c\,r_Y(A)$ at all cuts with $0<c\le1$, show $J(Z)\ge w(Y)+w(I)\log c$, where $I$ is the set of positions. Why does this still leave the sum problem open?}
+{若定理在所有割上给出 $r_Z(A)\ge c\,r_Y(A)$，其中 $0<c\le1$，证明 $J(Z)\ge w(Y)+w(I)\log c$，$I$ 为位置集合。为什么求和问题仍未解决？}

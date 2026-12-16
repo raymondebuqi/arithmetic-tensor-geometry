@@ -1,0 +1,146 @@
+\Chap{Absolute values and traces}
+
+\Pair{An integer divisible by $2^{20}$ can be very close to zero in one distance and very far away in another. The first distance uses the prime $2$ and the second uses the real line. We shall learn to compare these distances even when the entries of a tensor are algebraic numbers.}
+
+\Sec{Distance by divisibility}
+
+\Def{The $p$-adic absolute value}{Fix a prime $p$. For $x\in\Q^\times=\Q\setminus\{0\}$, write $x=p^k a/b$ with $k\in\Z$ and $a,b$ integers prime to $p$. Set $\operatorname{ord}_p x=k$ and $|x|_p=p^{-k}$. Put $|0|_p=0$. Thus integers $x,y$ agree modulo $p^m$ exactly when $|x-y|_p\le p^{-m}$, for $m\ge0$.}
+
+\Prop{The strong triangle inequality}{For rational numbers $x,y$,
+\[
+ |xy|_p=|x|_p |y|_p,\qquad |x+y|_p\le\max(|x|_p,|y|_p).
+\]
+The inequality is an equality if the two absolute values differ.}
+\Proof{The exponents add under multiplication. For addition, factor out the smaller power of $p$ and use a common denominator prime to $p$. The numerator is integral and is prime to $p$ when exactly one summand is a unit modulo $p$. Cases involving zero are immediate.}
+
+\Def{Completion}{The field $\Q_p$ is the completion of $\Q$ for the distance $|x-y|_p$. Concretely its elements are Cauchy sequences modulo sequences tending to zero. The closed unit ball $\Z_p=\{x\in\Q_p:|x|_p\le1\}$ is a ring by the strong triangle inequality. The nonzero absolute values remain powers of $p$. Indeed if $x_n\to x\ne0$, then eventually $|x_n-x|_p<|x|_p$, so $|x_n|_p=|x|_p$. We write $\Q_\infty=\R$ and $|x|_\infty$ for the usual absolute value.}
+
+\Ex{An infinite sum of integers}{The partial sums of $1+2+4+\cdots$ are $2^n-1$. They converge to $-1$ in $\Q_2$, since $|2^n|_2=2^{-n}$. More generally, in a complete field with the strong triangle inequality a series converges whenever its terms tend to zero. Every finite tail is bounded in norm by its largest term.}
+
+\Pair{Factorization of a nonzero rational gives its first global constraint,
+\[
+ \log|x|_\infty+\sum_p\log|x|_p=0.
+\]
+Only finitely many terms are nonzero. For $x=12/5$ the three finite contributions are $-2$, $-\log 3$ and $\log 5$. The denominator has the opposite sign from the numerator.}
+
+\Sec{Multiplication as a matrix}
+
+\Def{Number field, trace and norm}{A number field $K$ is a field containing $\Q$ of finite vector-space dimension $r=[K:\Q]$ over $\Q$. Multiplication by $x\in K$ defines a rational linear operator $M_x:y\mapsto xy$. Its field trace and field norm are
+\[
+ \Tr_{K/\Q}(x)=\Tr(M_x),\qquad N_{K/\Q}(x)=\det(M_x).
+\]
+Both are independent of the basis. The field norm is multiplicative and can be negative.}
+
+\Ex{A quadratic field}{In $K=\Q(\sqrt2)$ every element is uniquely $x=a+b\sqrt2$ with $a,b\in\Q$. In the basis $1,\sqrt2$ we get
+\[
+ M_x=\begin{pmatrix}a&2b\\ b&a\end{pmatrix},\qquad
+ \Tr_{K/\Q}(x)=2a,\qquad N_{K/\Q}(x)=a^2-2b^2 .
+\]
+The eigenvalues are $a+b\sqrt2$ and $a-b\sqrt2$. They result from the two choices of a square root of $2$ in $\C$.}
+
+\Pair{An embedding $\sigma:K\hookrightarrow\C$ preserves sums, products and $1$, hence fixes $\Q$. We use the primitive element theorem, which says $K=\Q(\theta)$ for one element $\theta$. Its minimal polynomial $f$, the monic polynomial over $\Q$ of least degree vanishing at $\theta$, has degree $r$. Indeed division by $f$ gives the basis $1,\theta,\ldots,\theta^{r-1}$. See \src{M}{Chs.~1--2}.}
+
+\Prop{Diagonalization by embeddings}{There are $r$ embeddings. Counting each once, one has
+\[
+ \Tr_{K/\Q}(x)=\sum_\sigma \sigma(x),\qquad
+ N_{K/\Q}(x)=\prod_\sigma \sigma(x).
+\]}
+\Proof{The irreducible polynomial $f$ is relatively prime to its derivative, so its $r$ complex roots are distinct. Each choice of root for $\sigma(\theta)$ gives exactly one embedding by evaluation of polynomials modulo $f$. In the power basis the row $(1,\sigma(\theta),\ldots,\sigma(\theta)^{r-1})$ is a left eigenvector of $M_x$ with eigenvalue $\sigma(x)$, by $\sigma(xy)=\sigma(x)\sigma(y)$. These rows form an invertible Vandermonde matrix. Take trace and determinant.}
+
+\Sec{Integers in a number field}
+
+\Def{Algebraic integers and discriminant}{An algebraic integer is a root of a monic polynomial in $\Z[z]$. We use the standard theorem that the algebraic integers in $K$ form a ring $\mathcal O_K$ with a $\Z$-basis $\omega_1,\ldots,\omega_r$. Thus each element of $\mathcal O_K$ has unique integer coordinates in this basis. Define
+\[
+ \operatorname{disc} K=\det\big(\Tr_{K/\Q}(\omega_i\omega_j)\big)_{i,j=1}^r .
+\]
+See \src{M}{Ch.~2}.}
+
+\Prop{Integrality of the trace}{If $x\in\mathcal O_K$, its trace and norm are rational integers. The discriminant is a nonzero integer independent of the integral basis.}
+\Proof{The matrix of $M_x$ in an integral basis has integer entries. For the discriminant, let $B_{\sigma j}=\sigma(\omega_j)$. The trace matrix is $B^{\mathsf T}B$, with ordinary transpose. The power-basis calculation shows that $B$ is invertible after any change of basis. Two integral bases differ by an integer matrix with integer inverse, hence determinant $\pm1$. Squaring that determinant leaves the discriminant unchanged.}
+
+\Ex{Finding the ring in degree two}{Let $x=a+b\sqrt2$ be integral. Then $m=2a$ and $N=a^2-2b^2$ are integers, so $8b^2=m^2-4N$ is integral. In lowest terms the square of the denominator of $b$ divides $8$. Hence $n=2b$ is integral. From $m^2-2n^2=4N$ modulo $4$, both $m$ and $n$ must be even. Conversely, $\sqrt2$ is integral, so $\mathcal O_K=\Z[\sqrt2]$. The trace matrix of $1,\sqrt2$ is $\diag(2,4)$ and $\operatorname{disc}K=8$.}
+
+\Cor{A scalar obstruction}{If $0\ne x\in m\mathcal O_K$ for an integer $m\ge1$ and $|\sigma(x)|\le R$ at all embeddings except $\iota$, where $R>0$, then
+\[
+ |\iota(x)|\ge m^r R^{1-r}.
+\]}
+\Proof{The norm $N_{K/\Q}(x/m)$ is a nonzero integer. Its absolute value is at least one, so $m^r\le\prod_\sigma|\sigma(x)|\le|\iota(x)|R^{r-1}$.}
+
+\Pair{For example, take $x=7-5\sqrt2$. Its norm is $-1$, and $|x|=(7+5\sqrt2)^{-1}$. An exceptionally small factor is balanced exactly by its conjugate. In Chapter~9 we will use a multiple of $x$ to rescale a matrix.}
+
+\Sec{Places and the product formula}
+
+\Def{A place and its weight}{A place $v$ of $K$ is an equivalence class of nontrivial absolute values inducing the same topology. We choose the representative extending $|\cdot|_{v_0}$ on $\Q$, writing $v\mid v_0$, with $v_0=p$ or $\infty$. Write $K_v$ for the completion. Its local degree and normalized weight are
+\[
+ d_v=[K_v:\Q_{v_0}],\qquad n_v=d_v/r.
+\]
+At a finite place $v\mid p$, the unit ball is $\mathcal O_{K_v}=\{y:|y|_v\le1\}$. At an infinite or archimedean place $K_v$ is either $\R$ or $\C$. Two conjugate nonreal embeddings give one complex place, of degree two.}
+
+\Pair{Here are the standard facts about completions that we use without proof. Factor the minimal polynomial $f$ over $\Q_{v_0}$ as $\prod_v f_v$ into monic irreducibles. Each factor gives one place over $v_0$, with $K_v$ isomorphic to $\Q_{v_0}[z]/(f_v)$. On this field the extended absolute value satisfies
+\[
+ |N_{K_v/\Q_{v_0}}(x)|_{v_0}=|x|_v^{d_v}.
+\]
+In particular $d_v=\deg f_v$ and $\sum_{v\mid v_0}n_v=1$. This sum is taken over one rational place at a time. See \src{M}{Chs.~7--8}.}
+
+\Thm{Product formula}{For $x\in K^\times$, only finitely many summands are nonzero, and
+\[
+ \sum_v n_v\log |x|_v=0 .
+\]}
+\Proof{A monic equation with integer coefficients forces $|x|_v\le1$ at a finite place. Otherwise its leading term would strictly dominate all the others. Clearing denominators in coordinates in an integral basis, we can choose an integer $D\ge1$ for which both $Dx$ and $Dx^{-1}$ are integral. Thus $|x|_v=1$ away from places above primes dividing $D$ and the infinite places.
+
+Over $\Q_{v_0}$, reduction modulo the pairwise coprime $f_v$ identifies polynomials modulo $f$ with tuples of residues modulo the $f_v$, by the Chinese remainder theorem. Multiplication by $x$ acts separately on these blocks. Its determinant is the same rational number as before, so
+\[
+ \log|N_{K/\Q}(x)|_{v_0}=\sum_{v\mid v_0} d_v\log|x|_v .
+\]
+Sum over $v_0$, apply the rational product formula to the norm and divide by $r$.}
+
+\Pair{In \src{M}{Thm.~7.15} the normalized local factor equals our $|x|_v^{d_v}$. The two formulas agree after taking logarithms and dividing by $r$. In particular we use ordinary modulus at a complex place and count it twice through $d_v$.}
+
+\Ex{The prime two in $\Q(\sqrt2)$}{No element of $\Q_2^\times$ squares to $2$ since every square has even valuation. Thus $z^2-2$ is irreducible over $\Q_2$ and there is one place above $2$, of weight $1$. For $x=\sqrt2$, the local absolute value there is $2^{-1/2}$. At the two real places it is $2^{1/2}$, and each weight is $1/2$. The weighted logarithms are $-1/2,1/4,1/4$.}
+
+\Sec{A height and a trace for arrays}
+
+\Def{Tensor height}{Fix the coordinate bases and let $T=(t_j)$ be a nonzero tensor over $K$, with a multi-index $j$. Put
+\[
+ F_v(T)=
+ \begin{cases}
+ \max_j |t_j|_v,&v\nmid\infty,\\
+ \big(\sum_j|t_j|_v^2\big)^{1/2},&v\mid\infty,
+ \end{cases}
+ \qquad h(T)=\sum_v n_v\log F_v(T).
+\]
+The same formula applies to any nonzero list of coordinates.}
+
+\Prop{Three rules for height}{The height is finite and nonnegative. For $c\in K^\times$ and $T,U\ne0$,
+\[
+ h(cT)=h(T),\qquad h(T\otimes U)=h(T)+h(U).
+\]}
+\Proof{Every nonzero entry has absolute value one at almost every finite place, so the sum is finite. Choose any nonzero $t_j$ and use $F_v(T)\ge |t_j|_v$ with the product formula. For scaling use that formula again for $c$. The last identity follows from $F_v(T\otimes U)=F_v(T)F_v(U)$, by taking maxima or multiplying sums of squares.}
+
+\Pair{The height forgets common scaling. A trace calculation also needs to know how large individual entries and denominators can get. Chapter~9 uses a separate quantity called size for this purpose. For instance $(1,2)$ and $(1/7,2/7)$ have the same height, although only the latter requires a denominator.}
+
+\Lem{From local divisibility to a trace}{Let $m$ be a positive integer. Suppose each entry of a tensor $U$ over $K$ lies in $m\mathcal O_{K_v}$ at every finite place. Then
+\[
+ \Tr_{K/\Q}(U):=\big(\Tr_{K/\Q}(U_j)\big)_j
+   =\sum_{\sigma:K\hookrightarrow\C}\sigma(U)
+   \quad\text{has entries in }m\Z .
+\]
+This trace acts on coefficients and leaves all tensor legs in place.}
+\Proof{Put $x=U_j/m$. Fix $p$. By the same block decomposition as for the norm, $\Tr_{K/\Q}(x)$ is the sum of the local traces at $v\mid p$. Each local trace is a sum of conjugates in a splitting field over $\Q_p$. We use uniqueness of extension of the $p$-adic absolute value to finite extensions, so each such conjugate has absolute value $|x|_v\le1$. Their sum therefore belongs to $\Z_p$. A rational number lying in $\Z_p$ for every $p$ has no denominator other than one. Multiply by $m$ and apply the embedding formula.}
+
+\Ex{Rank changes under the trace}{Return to $K=\Q(\sqrt2)$. With $u=(1,\sqrt2)^{\mathsf T}$ and $A=u\otimes u$ we have $h(u)=\tfrac12\log3$, since the finite norms all equal one and both real norms are $\sqrt3$. Thus $h(A)=\log3$. Now
+\[
+ A=\begin{pmatrix}1&\sqrt2\\ \sqrt2&2\end{pmatrix},
+ \qquad \Tr_{K/\Q}(A)=\begin{pmatrix}2&0\\0&4\end{pmatrix}.
+\]
+The two conjugate rank-one matrices add to a rank-two matrix. Multiplication by $2^q$ before taking the trace forces divisibility by $2^q$ while leaving the height unchanged. The next chapter chooses a multiplier whose values at different embeddings can differ greatly.}
+
+\Sec{Exercises}
+
+\Prob{Starting with $a_1=3$, find $a_2$ between $0$ and $48$ such that $a_2\equiv3\pmod7$ and $a_2^2\equiv2\pmod{49}$. Show inductively that a unique digit $c\in\{0,\ldots,6\}$ makes $a_{k+1}=a_k+7^kc$ a square root of $2$ modulo $7^{k+1}$. Deduce the number of places of $\Q(\sqrt2)$ over $7$.}
+
+\Prob{Show that $|\sqrt2-a/b|\ge 1/(4b^2)$ for $a\in\Z$, $b\in\Z_{>0}$. First treat $|a/b-\sqrt2|<1$.}
+
+\Prob{Compute $h((6,8))$ directly over $\Q$. Which finite place changes the answer from $\log 10$? Generalize to a nonzero integer vector with common divisor $d$ equal to the gcd of its coordinates.}
+
+\Prob{Write a tensor over $\Q(\sqrt2)$ as $A+\sqrt2 B$ with rational $A,B$. Find a scalar $\xi$ such that $\Tr_{K/\Q}(\xi(A+\sqrt2 B))=B$ for all $A,B$. Can one choose $\xi$ integral?}

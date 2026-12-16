@@ -1,0 +1,356 @@
+\Chap{The two-error theorem}{双误差定理}
+\Pair{We have two different tools. Cut ranks tolerate simultaneous errors. Spectral functionals control sums even if different terms are cheap for different reasons. We now want both advantages at once. The object to bound is the most expensive summand in a construction of a product of shared labels.}
+{我们已有两种工具。割秩可以容忍两类误差同时出现。谱泛函能控制和，即使不同的项各自便宜的理由并不相同。现在希望兼得两者之长。我们要控制的是，在构造一个共享指标乘积时，代价最高的那一项。}
+
+\Sec{The correct supremum}{该对什么取上确界}
+\Def{The whole-space supremum}{全空间上确界}
+{Fix $F=\R$ or $\C$. For a tensor $T$ placed in $\R^k$ put
+\[
+ \mathcal P_k(T)=\sup_{H} H(T).
+\]
+Here $H$ ranges over compatible ordinary spectral systems over $F$ on the entire Euclidean space $\R^k$ that assign distance to every binary wire. We impose no homogeneity on arbitrary tensors. Write $\mathcal P$ for the planar case over $\C$ and set $\mathcal P_k(0)=-\infty$.}
+{固定 $F=\R$ 或 $\C$。对放在 $\R^k$ 上的张量 $T$，令
+\[
+ \mathcal P_k(T)=\sup_H H(T).
+\]
+其中 $H$ 遍历定义在整个欧氏空间 $\R^k$ 上、以 $F$ 为底域、将每条二元线赋值为距离的相容普通谱系统。不要求它在一般张量上齐次。在平面上、底域为 $\C$ 时简记为 $\mathcal P$，并令 $\mathcal P_k(0)=-\infty$。}
+\Pair{A modular flat gives ordinary spectral evaluations on rational tensors. To extend them to $F$, first take a finite list of compatibility conditions. Extend on the union of their sites by \src{E}{Lemma~2.3} and normalize on the subsets. The conditions are closed, so compactness of the product of the finite spectra gives a simultaneous ordinary extension. The supremum includes systems beyond this construction.}
+{模谱平坦子空间给出有理张量上的普通谱泛函值。要把它们扩张到 $F$，先取有限多个相容性条件。由 \src{E}{引理~2.3} 在相关点集的并上作扩域，再对子集归一化。条件是闭的，故由各有限点集之谱的乘积紧性，存在同时满足全部条件的普通扩张。上确界还允许取这个构造之外的系统。}
+\Prop{Calculus of upper bounds}{上界的运算}
+{Write $\Delta=\Delta(S)$ for the width of the output sites. Then
+\[
+ \begin{aligned}
+ \mathcal P_k(Y)&=w(Y) &&\text{for a product of labels},\\
+ \mathcal P_k(T^{\otimes n})&=n\mathcal P_k(T),\\
+ \mathcal P_k(U\otimes V)&\le\mathcal P_k(U)+\mathcal P_k(V),\\
+ \mathcal P_k\Big(\sum_{i=1}^m U_i\Big)&\le\max_i\mathcal P_k(U_i)+\Delta\log m .
+ \end{aligned}
+\]
+Local restrictions cannot increase $\mathcal P_k$.}
+{用 $\Delta=\Delta(S)$ 记输出点集的宽度。则
+\[
+ \begin{aligned}
+ \mathcal P_k(Y)&=w(Y) &&\text{若 }Y\text{ 为共享指标乘积},\\
+ \mathcal P_k(T^{\otimes n})&=n\mathcal P_k(T),\\
+ \mathcal P_k(U\otimes V)&\le\mathcal P_k(U)+\mathcal P_k(V),\\
+ \mathcal P_k\Big(\sum_{i=1}^m U_i\Big)&\le\max_i\mathcal P_k(U_i)+\Delta\log m .
+ \end{aligned}
+\]
+局部限制不会增大 $\mathcal P_k$。}
+\Proof{Apply Chapter 4 to one system at a time. Every system agrees on the shared labels. For a power the same quantity is repeated $n$ times. For distinct factors the maximizing systems might differ, giving only an inequality. For a sum first discard the unused auxiliary sites of each construction, then use the common output set in the direct sum rule. Take suprema last.}
+{逐个系统应用第 4 章。所有系统在共享指标上的取值都相同。对张量幂，同一个量重复了 $n$ 次。对不同的因子，取得最大值的系统可能不同，所以这里只能推出不等式。对和，先删去各构造不再使用的辅助点，再在公共输出集上使用直和法则。最后才取上确界。}
+\Lem{Gathering at a point}{汇集到一点}
+{If the legs of $T$ have dimensions $d_i$ and positions $x_i$, then for any $o\in\R^k$,
+\[
+ \mathcal P_k(T)\le\sum_i\norm{x_i-o}\log d_i.
+\]}
+{若 $T$ 的各条腿的维数为 $d_i$、位置为 $x_i$，则对任意 $o\in\R^k$，
+\[
+ \mathcal P_k(T)\le\sum_i\norm{x_i-o}\log d_i .
+\]}
+\Proof{At $o$ the entire tensor is a vector of cost zero when nonzero. Move its legs out to the required sites by wires and contract locally. The same construction works for every system.}
+{在 $o$ 点整个张量只是一个向量，非零时代价为零。用线把各条腿送到指定位置并在局部缩并。这个构造对每个系统都有效。}
+
+\Sec{A quantitative lower bound}{定量下界}
+\Def{Error fractions and entropy}{误差比例与熵}
+{Let $Y=\bigotimes_\nu D_{S_\nu}(d_\nu)$ on $S\subset\R^k$, with $S$ finite and nonempty. For a fixed even integer $D\ge2$ suppose
+\[
+ Y=Z+L+G,\qquad Z\in D^{-B}\Z,\quad G\in D^Q\Z
+ \quad\text{entrywise},
+\]
+where $B\ge0,Q\ge1$ are integers. Here $Q$ is a precision parameter. Set
+\[
+ \epsilon=\frac{\norm L_F}{\norm Y_F},\quad
+ \alpha=\log(1+3\epsilon),\quad\beta=\frac{B}{B+Q},\quad
+ \theta=1-\alpha-\beta .
+\]
+For a probability vector $p$, let $\mathsf h(p)=-\sum_i p_i\log p_i$ with $0\log0=0$.}
+{设 $Y=\bigotimes_\nu D_{S_\nu}(d_\nu)$，点集 $S\subset\R^k$ 有限非空。固定偶整数 $D\ge2$，设
+\[
+ Y=Z+L+G,\qquad Z\text{ 逐项属于 }D^{-B}\Z,\quad
+ G\text{ 逐项属于 }D^Q\Z ,
+\]
+其中 $B\ge0,Q\ge1$ 为整数。此处 $Q$ 是精度参数。置
+\[
+ \epsilon=\frac{\norm L_F}{\norm Y_F},\quad
+ \alpha=\log(1+3\epsilon),\quad\beta=\frac{B}{B+Q},\quad
+ \theta=1-\alpha-\beta .
+\]
+对概率向量 $p$，记 $\mathsf h(p)=-\sum_i p_i\log p_i$，约定 $0\log0=0$。}
+\Thm{Two-error stability}{双误差稳定性}
+{Suppose $\theta>0$. Put $w=w(Y)$, $K_A=\max(0,\mathcal P_k(A)-w)$ for $A=L,G$, with $K_0=0$. Then
+\[
+ \boxed{\ \theta(w-\mathcal P_k(Z))
+ \le \alpha K_L+\beta K_G+\Delta(S)\mathsf h(\theta,\alpha,\beta).\ }
+\]
+Both excesses are bounded by
+\[
+ \chi=\min_o\sum_\nu(\log d_\nu)\sum_{x\in S_\nu}\norm{x-o}-w .
+\]
+For $G=0$ the bound holds over $F$ without a grid condition, with $\beta=0$. This is \src{T}{Thm.~8.1}. Sections 7.3--7.4 explain the proof and its deeper inputs.}
+{假设 $\theta>0$。置 $w=w(Y)$，对 $A=L,G$ 令 $K_A=\max(0,\mathcal P_k(A)-w)$，并令 $K_0=0$。则
+\[
+ \boxed{\ \theta(w-\mathcal P_k(Z))
+ \le \alpha K_L+\beta K_G+\Delta(S)\mathsf h(\theta,\alpha,\beta).\ }
+\]
+两个超额量都不超过
+\[
+ \chi=\min_o\sum_\nu(\log d_\nu)\sum_{x\in S_\nu}\norm{x-o}-w .
+\]
+若 $G=0$，则允许 $F$ 上任意系数，无需格条件，取 $\beta=0$。这是 \src{T}{定理~8.1}。第 7.3 至 7.4 节解释证明及其依赖的深层结果。}
+\Pair{The gathering lemma applied to $Y,L,G$ proves $\chi\ge0$ and the stated excess bounds. If $Z=0$, each unit entry of $Y$ would differ from the corresponding multiple of $D^Q$ by at least one, giving $\epsilon\ge1$. Thus $Z\ne0$ under the hypotheses.}
+{对 $Y,L,G$ 应用汇集引理得到 $\chi\ge0$ 及上述超额量的界。若 $Z=0$，则 $Y$ 中每个一和相应的 $D^Q$ 的倍数至少相差一，导致 $\epsilon\ge1$。因此在定理假设下 $Z\ne0$。}
+\Cor{Two forms for later use}{后面要用的两种形式}
+{An integral $Z$ congruent to $Y$ modulo two has $\mathcal P_k(Z)\ge w(Y)$. In general, for $D_Y=\prod_\nu d_\nu^{|S_\nu|}$, the total number of entries including zeros, we have
+\[
+ \theta(w-\mathcal P_k(Z))
+ \le(\alpha+\beta)\operatorname{diam}(S)\log D_Y+\Delta(S)\log3 .
+\]
+This last estimate is the form used for the trace.}
+{若整数张量 $Z$ 与 $Y$ 模二同余，则 $\mathcal P_k(Z)\ge w(Y)$。一般地，设 $D_Y=\prod_\nu d_\nu^{|S_\nu|}$ 为包含零项在内的系数总数，则
+\[
+ \theta(w-\mathcal P_k(Z))
+ \le(\alpha+\beta)\operatorname{diam}(S)\log D_Y+\Delta(S)\log3 .
+\]
+最后这个估计是域迹论证中所用的形式。}
+\Proof{In the congruence case take $D=2$, $B=0$, $Q=1$ and $L=0$, so that the entropy vanishes. For the other assertion choose $o\in S$ and bound each distance by the diameter. Jensen's inequality for the concave logarithm gives $\mathsf h(p)=\sum_{p_i>0}p_i\log(1/p_i)\le\log3$ on three symbols.}
+{同余情形取 $D=2$，$B=0$，$Q=1$，$L=0$，此时熵为零。另一结论中取 $o\in S$，用直径控制每个距离。对凹函数对数应用 Jensen 不等式，三符号的熵满足 $\mathsf h(p)=\sum_{p_i>0}p_i\log(1/p_i)\le\log3$。}
+\Thm{No asymptotic saving}{渐近代价下界}
+{Fix the target $Y$ and the placement. Suppose $Y^{\otimes n}=Z_n+G_n+L_n$ on the grids above, $B_n/Q_n\to0$, and $\norm{L_n}_F/\norm Y_F^n\to0$. If $Z_n$ is a sum of $m_n=2^{o(n)}$ restrictions of wire products, the largest weighted length $a_n$ among those products satisfies
+\[
+ \liminf_{n\to\infty}\frac{a_n}{n}\ge w(Y).
+\]}
+{固定目标 $Y$ 及其放置位置。设 $Y^{\otimes n}=Z_n+G_n+L_n$ 满足上述格条件，$B_n/Q_n\to0$，且 $\norm{L_n}_F/\norm Y_F^n\to0$。若 $Z_n$ 是 $m_n=2^{o(n)}$ 个线乘积的限制之和，其中最大的加权线长为 $a_n$，则
+\[
+ \liminf_{n\to\infty}\frac{a_n}{n}\ge w(Y).
+\]}
+\Proof{For the power the log entry count is $n\log D_Y$ and the target value is $nw(Y)$. Since $\alpha_n+\beta_n\to0$, division of the trace estimate by $n\theta_n$ gives $\mathcal P_k(Z_n)/n\ge w(Y)-o(1)$. On the other hand $\mathcal P_k(Z_n)\le a_n+\Delta(S)\log m_n$. Combine and divide by $n$.}
+{对张量幂，系数总数的对数为 $n\log D_Y$，目标代价为 $nw(Y)$。因为 $\alpha_n+\beta_n\to0$，将迹估计除以 $n\theta_n$，得 $\mathcal P_k(Z_n)/n\ge w(Y)-o(1)$。另一方面 $\mathcal P_k(Z_n)\le a_n+\Delta(S)\log m_n$。合并两式并除以 $n$ 即可。}
+\Ex{Return to the three vertices}{回到三个顶点}
+{For the unit equilateral triangle this gives $a_n\ge 3n/2-o(n)$ for a common $n$-bit string. The construction in Chapter 4 attains the rate with no errors. At finite $n$ the statement concerns at least one summand. It places no such lower bound on every summand or on their average.}
+{对单位等边三角形，这给出了共享 $n$ 比特串时的下界 $a_n\ge3n/2-o(n)$。第 4 章的构造在无误差时就能达到这一渐近速率。对于有限的 $n$，下界约束的是至少一项，不能据此给每一项或各项的平均值加上同样的下界。}
+
+\Sec{High precision and a boundary test}{高精度与边界检验}
+\Pair{Why does the logarithm of a denominator exponent appear in proofs of the theorem? How does fixed precision become high precision? We state two inputs from the paper, keeping track of their quantifiers. In this and the next section assume a modular $k$-flat exists. Neither argument uses a modular $(k+1)$-flat.}
+{为什么定理的证明中会出现分母指数的对数？固定精度如何变成高精度？下面列出原文中的两个工具，特别注意量词。本节与下一节均假定已有 $k$ 维模谱平坦子空间，两者都不使用 $k+1$ 维模谱平坦子空间。}
+\Def{Testing all terminal spectra}{检验端点上的全部谱点}
+{For fixed distinct sites $S\subset\R^k$, $|S|\ge2$, and an ordinary spectral point $f$ on $S$, set
+\[
+ t_f=\max_{\substack{P\subseteq S\\ |P|\ge2}}
+ \frac{\log f(D_P(2))}{\Delta(P)} .
+\]
+Call $c$ a terminal bound for $A$ if $\log f(A)\le t_fc$ for every such $f$. The full set gives $t_f\ge1/\Delta(S)$. The pairs show that the map into the metric of $\log f$ stretches distances by a factor at most $t_f$.}
+{固定由不同点组成的 $S\subset\R^k$，$|S|\ge2$。对 $S$ 上的普通谱点 $f$，置
+\[
+ t_f=\max_{\substack{P\subseteq S\\ |P|\ge2}}
+ \frac{\log f(D_P(2))}{\Delta(P)} .
+\]
+若对所有这样的 $f$ 都有 $\log f(A)\le t_fc$，就称 $c$ 为 $A$ 的端点上界。取全集得 $t_f\ge1/\Delta(S)$。取所有点对则知，到 $\log f$ 所定义的度量空间的映射至多将距离放大 $t_f$ 倍。}
+\Thm{High precision input}{高精度定理}
+{On fixed $S$ let $Y_m$ carry $O(m)$ shared bits in total and let $A_m$ have terminal bound $c_m\ge0$. If $\norm{Y_m-A_m}_\infty=2^{-\omega(m)}$, then $c_m\ge w(Y_m)-o(m)$. Alternatively assume $Y_m=A_m+P_m+N_m$, where for fixed even $D$ and $\lambda_m\to\infty$,
+\[
+ P_m\in D^{\lceil\lambda_m m\rceil}\Z,\quad
+ \norm{N_m}_\infty\le D^{-\lambda_m m},\quad D^{h_m}N_m\in\Z
+\]
+entrywise, with integers $h_m\ge0$. Then
+\[
+ c_m+\Delta(S)\log(2+h_m)\ge w(Y_m)-o(m).
+\]
+Here $2^{-\omega(m)}$ means at most $2^{-am}$ eventually for every fixed $a>0$. We invoke \src{T}{Thm.~6.1}.}
+{在固定的 $S$ 上，设 $Y_m$ 总共携带 $O(m)$ 个共享比特，$A_m$ 有端点上界 $c_m\ge0$。若 $\norm{Y_m-A_m}_\infty=2^{-\omega(m)}$，则 $c_m\ge w(Y_m)-o(m)$。另一种情形是 $Y_m=A_m+P_m+N_m$，其中对固定偶数 $D$ 和 $\lambda_m\to\infty$ 逐项有
+\[
+ P_m\in D^{\lceil\lambda_m m\rceil}\Z,\quad
+ \norm{N_m}_\infty\le D^{-\lambda_m m},\quad D^{h_m}N_m\in\Z ,
+\]
+$h_m$ 为非负整数。此时
+\[
+ c_m+\Delta(S)\log(2+h_m)\ge w(Y_m)-o(m).
+\]
+这里 $2^{-\omega(m)}$ 表示对每个固定的 $a>0$，最终均至多为 $2^{-am}$。此处引用 \src{T}{定理~6.1}。}
+\Pair{A useful part of the proof is the following construction. For $s>0$ and a large block length $h$, form the direct sum over all $P$ in the maximum defining $t_f$,
+\[
+ U_h=\bigoplus_P D_P\bigl(2^{\lceil sh/\Delta(P)\rceil}\bigr).
+\]
+Use all of $S$ for the blocks. Each ordinary $f$ can choose its own maximizing $P$, giving $\log f(U_h)\ge sht_f$. Yet on a flat each summand costs at most $sh+\Delta(S)$, so the sum costs $sh+O_S(1)$. This one supply tests all possible distortions. The difficult step in \src{T}{Lemma~6.2} converts a strict comparison along a subsequence of very accurate approximations into modular comparison of fixed tensors, with extra common bits for the denominator. Exercise 5.3 shows why that extra term can be large.}
+{证明中有一个有用的构造。取 $s>0$ 和很大的分块长度 $h$，对定义 $t_f$ 的最大值所涉及的全部 $P$ 作直和，
+\[
+ U_h=\bigoplus_P D_P\bigl(2^{\lceil sh/\Delta(P)\rceil}\bigr).
+\]
+各块在 $S$ 全体点上分开。每个普通谱点 $f$ 都能选择自己的最大化集合 $P$，因而 $\log f(U_h)\ge sht_f$。但在平坦子空间上，每项代价至多为 $sh+\Delta(S)$，所以和的代价是 $sh+O_S(1)$。这一个供给张量就能检验所有可能的畸变。\src{T}{引理~6.2} 中困难的一步，是把高精度逼近子列上的严格比较转为固定张量的模比较，并为分母额外支付若干公共比特。练习 5.3 说明这个附加项可能很大。}
+\Def{Boundary flux}{边界通量}
+{Use rotation-invariant measure $\sigma$ on the unit sphere normalized by $\int h_P(g)\,d\sigma(g)=\Delta(P)$. It comes from the Gaussian formula by integrating the radial variable. For a boundary array $B$ let $I_g$ be a set of input legs such that every input word determines exactly one point of $\supp B$, and all support points arise this way. Put
+\[
+ \Phi(B)=\int\sum_{j\in I_g}(\log d_j)\,g\cdot x_j\,d\sigma(g).
+\]
+The input set may change between the finitely many regions cut out by hyperplanes through zero.}
+{在单位球面上用旋转不变测度 $\sigma$，归一化为 $\int h_P(g)\,d\sigma(g)=\Delta(P)$，它来自对高斯公式的径向变量积分。对边界数组 $B$，令 $I_g$ 为一组输入腿，使每个输入词恰好确定 $\supp B$ 的一点，且所有支撑点均如此得到。置
+\[
+ \Phi(B)=\int\sum_{j\in I_g}(\log d_j)\,g\cdot x_j\,d\sigma(g).
+\]
+若干过原点的超平面将方向分成有限个区域，输入集在每个区域内固定。}
+\Lem{Boundary test}{边界检验}
+{Suppose the positions belong to a fixed finite set, the directional regions are fixed and the total number of leg bits is $O(N)$. Let $B\ne0$ have entries $0,\pm1$ and the preceding input property. If $B'$ approximates $B$ with the high precision conditions above at scale $N$, requiring $\log(2+h_N)=o(N)$ in the grid case, then
+\[
+ M\ge\Phi(B)-o(N)
+\]
+for every nonnegative upper bound $M$ on the value of $B'$ under all distance-nonincreasing maps of the positions into complete ordinary spectral spaces. We use this deep decoding lemma from \src{T}{Lemma~7.1}.}
+{设位置属于固定有限集，方向区域固定，全部腿的总比特数为 $O(N)$。设非零 $B$ 的系数为 $0,\pm1$，且具备上述输入性质。若 $B'$ 在尺度 $N$ 上按前述高精度条件逼近 $B$，格情形还要求 $\log(2+h_N)=o(N)$，则
+\[
+ M\ge\Phi(B)-o(N).
+\]
+这里 $M$ 是一个非负上界，须在将位置以任意不增距映射送入完备普通谱空间后都能控制 $B'$ 的值。我们引用 \src{T}{引理~7.1} 的这一深层解码结果。}
+\Ex{Flux of a diagonal}{对角张量的通量}
+{For $D_P(d)$ choose as input the site of largest projection. Its symbol determines every other symbol. The flux is exactly $\int h_P(g)\log d\,d\sigma(g)=w(P)\log d$. The boundary test also works when the determining equations mix different symbols.}
+{对 $D_P(d)$ 选投影最大的点作输入。它的符号决定其余全部符号。通量恰为 $\int h_P(g)\log d\,d\sigma(g)=w(P)\log d$。即使决定其他符号的方程会混合不同符号，边界检验仍然适用。}
+
+\Sec{Why the two fractions occur}{两个比例是怎样产生的}
+\Pair{Here is a detailed outline of the passage from one fixed approximation to the boundary lemma. We first assume every label has at least two sites and at least two symbols. The construction uses an abstract lattice. Its dimension is the number of sites, even for a drawing in the plane.}
+{下面详细解释如何从一个固定逼近过渡到边界引理。先设每个指标至少涉及两个点和两个符号。构造使用一个抽象格，即使图画在平面上，格的维数也是点的个数。}
+\Sketch{\textbf{Probes.} Suppose the claimed bound fails and let $d=w-\mathcal P_k(Z)>0$. A bound on a flat need not control every distance-nonincreasing image. By \src{T}{Lemma~8.2}, for any $\delta>0$ we may attach the same auxiliary wires $P$ to $Z,L,G$, so that at every such image
+\[
+ H(A)+H(P)\le w+w(P)+k_A+\delta,\qquad
+ (k_Z,k_L,k_G)=(-d,K_L,K_G).
+\]
+The idea is to put many binary wires on pairs in a finite mesh. A violation would make every heavily repeated distance nearly exact. Increasing the meshes and taking a limit would violate the original bound on a whole flat. Another probe family $P_0$ tests the binary selector on $S$. Attach two copies of it per tile since $\log3<2$. Write $w_*=w+w(P)+2w(P_0)$ for the enlarged target cost.}
+{\textbf{探测线。} 假设所求不等式不成立，令 $d=w-\mathcal P_k(Z)>0$。平坦子空间上的界未必能控制每个不增距像。由 \src{T}{引理~8.2}，对任意 $\delta>0$，可给 $Z,L,G$ 加上同一组辅助线 $P$，使得对每个这样的像都有
+\[
+ H(A)+H(P)\le w+w(P)+k_A+\delta,\qquad
+ (k_Z,k_L,k_G)=(-d,K_L,K_G).
+\]
+思路是在有限网格的各点对之间放置许多二元线。一旦违反此界，每个大量重复的距离都必须几乎保持不变。让网格逐步扩大并取极限，就会违反整个平坦子空间上的原界。另一组探测线 $P_0$ 用来检验 $S$ 上的二元选择指标。因 $\log3<2$，每个单元附上两份。记扩大后的目标代价为 $w_*=w+w(P)+2w(P_0)$。}
+\Pair{\textbf{A box of equalities.} Index the $r$ sites of the enlarged target by basis vectors $e_x$ of $\Z^r$. Let $\pi(e_x)=x$, extended linearly. Place a copy of the enlarged target at each $o\in\{1,\ldots,R\}^r$, with its $x$-port at $\pi(o+e_x)/R$. At a reached lattice position $y$, add for each incident label a check that sums its symbols to zero modulo the alphabet size. Give the check one port for each site of the label. Connect the port for $x$ to tile $y-e_x$ if present. Missing neighbors leave external legs.}
+{\textbf{由相等约束组成的盒子。} 用 $\Z^r$ 的基向量 $e_x$ 标记扩大后的 $r$ 个点。令 $\pi(e_x)=x$ 并线性延拓。在每个 $o\in\{1,\ldots,R\}^r$ 放一份扩大后的目标，其 $x$ 端口位于 $\pi(o+e_x)/R$。在到达的格点 $y$，对每种到达该点的指标加入校验，要求相应符号之和模字母表大小为零。该指标的每个点对应一个校验端口。若单元 $y-e_x$ 存在，就把 $x$ 端口与它相连。缺失的邻居留下外部腿。}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\node at (0,.64) (u) {$u$};\node at (0,-.64)(v){$v$};
+\node[draw=sea,rounded corners=2pt,minimum height=8mm] at (2.35,0)(p){$z=-u-v$};
+\node[draw=clay,rounded corners=2pt,minimum height=8mm] at (5.7,0)(t){$z\mapsto(z,z)$};
+\draw[->,sea,thick](u)--(p);\draw[->,sea,thick](v)--(p);
+\draw[->,ink,thick](p)--node[above]{$z$}(t);
+\draw[->,sea,thick](t)--(8,.64) node[right]{$z$};\draw[->,sea,thick](t)--(8,-.64)node[right]{$z$};
+\end{tikzpicture}}{A three-symbol check followed by the equality constraint. Arithmetic is modulo $d_\nu$.}{三个符号的校验之后接相等约束。运算按 $d_\nu$ 取模。}
+\Pair{\textbf{Sweep and flux.} Fix a generic direction $g$. For each label choose its site $x_*$ with largest $g\cdot x$. Each check solves for that port and each tile copies its incoming symbol. Process centers by decreasing projection. The other inputs come earlier because $g\cdot\pi(y-e_x)>g\cdot\pi(y-e_{x_*})$ for $x\ne x_*$. Thus every incoming word extends uniquely. Independent signed permutations of ports preserve this property and give coefficients $0,\pm1$.}
+{\textbf{扫描与通量。} 固定一般方向 $g$。对每个指标选取使 $g\cdot x$ 最大的点 $x_*$。每个校验解出该端口，每个单元再复制收到的符号。按投影递减处理各中心。其他输入来自更早的单元，因为 $x\ne x_*$ 时 $g\cdot\pi(y-e_x)>g\cdot\pi(y-e_{x_*})$。故每个输入词唯一延拓。对各端口独立施加带符号置换仍保持这一性质，且系数属于 $0,\pm1$。}
+\Pair{Take $t=R^3$ parallel copies and put $N=tR^{r-1}$, $n=tR^r=RN$. There are $O(N)$ external bits and $n$ tiles. Count all incoming ports of checks and subtract those supplied internally. The first count contributes a linear form in $g$ because the number of incoming ports at a check is constant. It integrates to zero. In the subtraction for one tile and one label, the only nonlinear term left is
+\[
+ R^{-1}\log d_\nu\ \max_{x\in S_\nu}g\cdot x.
+\]
+The flux is therefore $nw_*/R=Nw_*$. All positions lie in a bounded region. Rounding them to a sufficiently fine fixed mesh changes flux and transport cost by at most an arbitrarily small fixed multiple of $N$.}
+{取 $t=R^3$ 个平行副本，置 $N=tR^{r-1}$，$n=tR^r=RN$。外部共有 $O(N)$ 比特，内部有 $n$ 个单元。先数全部校验的输入端口，再减掉内部供给的端口。第一部分对 $g$ 是线性的，因为每个校验的输入端口数恒定，积分为零。对一个单元的一个指标，减法中留下的唯一非线性项为
+\[
+ R^{-1}\log d_\nu\ \max_{x\in S_\nu}g\cdot x .
+\]
+故通量为 $nw_*/R=Nw_*$。所有位置都在有界区域内。将它们舍入到充分细的固定网格上，通量变化及搬移代价都至多为 $N$ 的任意小固定倍数。}
+
+\Lem{The first cutoff}{第一个截断点}
+{If $\ell>\alpha$ then
+\[
+ \sum_{j>\ell n}\binom nj\epsilon^j(1+\epsilon)^{n-j}
+ \le 2^{-(\ell-\alpha)n}.
+\]}
+{若 $\ell>\alpha$，则
+\[
+ \sum_{j>\ell n}\binom nj\epsilon^j(1+\epsilon)^{n-j}
+ \le 2^{-(\ell-\alpha)n}.
+\]}
+\Proof{Multiply each summand by $2^{j-\ell n}\ge1$ and add all missing terms. The binomial theorem gives $2^{-\ell n}(1+3\epsilon)^n$.}
+{把每项乘以 $2^{j-\ell n}\ge1$，再补齐缺少的项。二项式定理给出 $2^{-\ell n}(1+3\epsilon)^n$。}
+\Pair{\textbf{Discard large counts of $L$ first.} Expand $Y=L+(Y-L)$, keeping $Z+G$ together because it has norm at most $(1+\epsilon)\norm Y_F$. To justify the preceding sum for a contracted network, randomize the ports by independent uniform signed permutations. The two ends of an internal edge are independent. Reuse the choice at each port in every term of the expansion. For a local matrix $V$ with input dimension $d_{\rm in}$, the resulting matrix satisfies
+\[
+ \E\,\widetilde V^*\widetilde V=\frac{\norm V_F^2}{d_{\rm in}}I .
+\]
+Signs kill cross terms and permutations equalize diagonal terms. For the ideal constraints each input has one completion. The quotient is then one. For $L$ and $Y-L$ it is at most $\epsilon^2$ and $(1+\epsilon)^2$ respectively, since the same probes are attached.}
+{\textbf{先舍去含有过多 $L$ 的项。} 展开 $Y=L+(Y-L)$，把 $Z+G$ 保持在一起，因为它的范数至多为 $(1+\epsilon)\norm Y_F$。为了让上述求和控制缩并网络，对各端口随机施加独立均匀的带符号置换。内边的两端独立随机化，同一端口在展开的各项中沿用同一次选择。对输入维数为 $d_{\rm in}$ 的局部矩阵 $V$，所得矩阵满足
+\[
+ \E\,\widetilde V^*\widetilde V=\frac{\norm V_F^2}{d_{\rm in}}I .
+\]
+随机符号消去交叉项，置换使对角项相等。理想约束下每个输入只有一个补全，故商为一。对 $L$ 和 $Y-L$，因附加了同样的探测线，商分别至多为 $\epsilon^2$ 和 $(1+\epsilon)^2$。}
+\Pair{Condition successively along one sweep. Starting with $2^A$ input words, $A=O(N)$, a term with $j$ small errors has root mean square Frobenius norm at most $2^{A/2}\epsilon^j(1+\epsilon)^{n-j}$. The triangle inequality in mean square and the cutoff lemma give a choice of permutations with discarded norm at most $2^{A/2-(\ell-\alpha)n}=2^{-\omega(N)}$. The factor $n/N=R$ is the gain from the box.}
+{沿一次扫描逐步取条件期望。初始有 $2^A$ 个输入词，$A=O(N)$。含 $j$ 个小误差的项，其 Frobenius 范数的均方根至多为 $2^{A/2}\epsilon^j(1+\epsilon)^{n-j}$。由均方意义下的三角不等式及截断引理，存在一组置换使舍去部分的范数至多为 $2^{A/2-(\ell-\alpha)n}=2^{-\omega(N)}$。增益来自盒子的体积与边界尺度之比 $n/N=R$。}
+\Pair{\textbf{Discard large counts of $G$ second.} Only now expand the remaining $Y-L=Z+G$. A term with $j$ copies of $G$ has exponent at least $jQ-(n-j)B$. For $j>un$, $u>\beta$, this exceeds $n(uQ-(1-u)B)>0$. The discarded sum is divisible to precision $\Omega(n)$ in radix $D$. The small remainder from the first step has clearing exponent at most $Bn$, so $\log(2+Bn)=o(N)$. Reversing the order would ask for a size bound on $G$, which is unavailable.}
+{\textbf{再舍去含有过多 $G$ 的项。} 现在才将余下的 $Y-L=Z+G$ 展开。含 $j$ 个 $G$ 的项，其指数至少为 $jQ-(n-j)B$。当 $j>un$ 且 $u>\beta$ 时，它大于 $n(uQ-(1-u)B)>0$。舍去部分在 $D$ 进制下具有 $\Omega(n)$ 的整除精度。第一步留下的小误差清分母指数至多为 $Bn$，故 $\log(2+Bn)=o(N)$。颠倒顺序就需要一个不存在的 $G$ 的大小上界。}
+
+\Lem{The price of specifying positions}{指定位置的代价}
+{For counts $a_i\ge0$ summing to $t$ and $p_i=a_i/t$,
+\[
+ \log\binom{t}{a_1,\ldots,a_s}\le t\mathsf h(p).
+\]}
+{设非负整数 $a_i$ 之和为 $t$，$p_i=a_i/t$，则
+\[
+ \log\binom{t}{a_1,\ldots,a_s}\le t\mathsf h(p).
+\]}
+\Proof{In the expansion of $(\sum_i p_i)^t=1$ isolate the term with the specified counts. Its coefficient times $\prod_{a_i>0}p_i^{a_i}$ is at most one. Take logarithms.}
+{在 $(\sum_i p_i)^t=1$ 的展开中取指定计数的项。它的系数乘以 $\prod_{a_i>0}p_i^{a_i}$ 至多为一。取对数即可。}
+\Pair{\textbf{Pay locally for order.} Fix counts at each center among its $t$ copies, with proportions $p=(p_Z,p_L,p_G)$. Sum over their order at that center before contraction. The selector needs at most $t\mathsf h(p)$ bits. Its probes keep the price per bit at most $\Delta(S)+\delta$ after accounting for their own lengths. Concavity of entropy bounds the average of local entropies by the entropy of the global proportions, again denoted $p$. Before rescaling positions, the resulting upper bound per tile is
+\[
+ w_*-p_Zd+p_LK_L+p_GK_G+\Delta(S)\mathsf h(p)+3\delta .
+\]
+There are at most $(t+1)^{3R^r}$ count records. Their logarithm is $o(N)$. Choosing an entire word globally on the boundary instead would cost too much.}
+{\textbf{在局部为顺序付费。} 先固定每个中心的 $t$ 份中三类项的个数，记比例为 $p=(p_Z,p_L,p_G)$。在缩并前就地对这些项的次序求和。选择指标至多需要 $t\mathsf h(p)$ 比特。扣除探测线本身的长度后，它们使每比特代价至多为 $\Delta(S)+\delta$。由熵的凹性，局部熵的平均值至多为全局比例的熵，仍把全局比例记作 $p$。位置缩放前，每个单元的上界为
+\[
+ w_*-p_Zd+p_LK_L+p_GK_G+\Delta(S)\mathsf h(p)+3\delta .
+\]
+各中心的计数记录至多有 $(t+1)^{3R^r}$ 种，其对数为 $o(N)$。如果在边界上统一选取整个词，代价就太高了。}
+\Pair{\textbf{Finish the contradiction.} The ratio $(p_LK_L+p_GK_G+\Delta(S)\mathsf h(p))/p_Z$ is nondecreasing separately in $p_L,p_G$ when $p_Z=1-p_L-p_G>0$ (Exercise 7.2). The alleged failure means its value at $(\alpha,\beta)$ is strictly below $d$. Choose $\ell>\alpha,u>\beta$ close enough that this persists and $\ell+u<1$. Then choose $\delta$ small. All retained counts have $p_L\le\ell,p_G\le u$, giving a uniform saving per tile.}
+{\textbf{导出矛盾。} 当 $p_Z=1-p_L-p_G>0$ 时，比值 $(p_LK_L+p_GK_G+\Delta(S)\mathsf h(p))/p_Z$ 分别关于 $p_L,p_G$ 单调不减（练习 7.2）。所设的定理失效意味着它在 $(\alpha,\beta)$ 处严格小于 $d$。选充分接近的 $\ell>\alpha,u>\beta$，使严格不等式仍然成立且 $\ell+u<1$。再取充分小的 $\delta$。所有保留的计数都满足 $p_L\le\ell,p_G\le u$，所以每个单元都有一致的正节省量。}
+\Pair{Embed the target spectral space into a complete geodesic spectral extension as in Chapter 4. It is $\mathrm{CAT}(0)$. Extend the boundary map to interior sites without increasing distances, using the Euclidean-to-complete-$\mathrm{CAT}(0)$ extension theorem as in \src{T}{§7}. One applies the uniform estimates to the image distances multiplied by $R$, rescaling the spectral values by the same factor. Thus no homogeneity of an individual system is needed. After division by $R$, mesh rounding and summing the records, the upper bound is below the flux by a positive multiple of $N$. This contradicts the boundary lemma. Singleton labels may first be pinned to a slice of no larger relative error by averaging squared norms. The grid-free case omits the second cutoff.}
+{先按第 4 章将目标谱空间等距嵌入完备测地谱扩张中，该扩张是 $\mathrm{CAT}(0)$ 空间。再按 \src{T}{§7} 中从欧氏空间到完备 $\mathrm{CAT}(0)$ 空间的延拓定理，将映射不增距地延拓到内部点。将像空间距离与谱值都乘以 $R$ 后再使用一致估计，因而无需假定某一个具体系统齐次。除以 $R$、舍入到网格并对记录求和后，上界比通量少了 $N$ 的一个固定正倍数，与边界引理矛盾。若有单点指标，可先对范数平方取平均，选取相对误差不增的切片。没有格条件的情形则省掉第二次截断。}
+
+\Sec{An estimate that closes the induction}{完成归纳所需的估计}
+\Cor{Opposite ends of coordinate axes}{坐标轴的相对端点}
+{Take $E$ binary wires, each from $-e_i$ to $e_i$ in fixed dimension $k$. A dyadic $Z$ with denominator dividing $2^B$ approximates their product entrywise up to multiples of $2^{4E}$ and absolute errors $\le2^{-4E}$. If $\log(B+1)=o(E)$ then
+\[
+ \mathcal P_k(Z)\ge 2E-O_k\bigl(1+\log(1+B/E)\bigr).
+\]
+This is the estimate used in Chapter 6, from \src{T}{Cor.~8.5}.}
+{在固定的 $k$ 维空间中，取 $E$ 条二元线，每条都从某个 $-e_i$ 连到 $e_i$。二进有理张量 $Z$ 的分母整除 $2^B$，它对线乘积的逐项逼近只差 $2^{4E}$ 的倍数和至多 $2^{-4E}$ 的绝对误差。若 $\log(B+1)=o(E)$，则
+\[
+ \mathcal P_k(Z)\ge 2E-O_k\bigl(1+\log(1+B/E)\bigr).
+\]
+这就是第 6 章用到的估计，见 \src{T}{推论~8.5}。}
+\Proof{The origin is on every segment, so $\chi=0$. There are $2^{2E}$ entries and $2^E$ ones. Hence $\epsilon\le2^{-7E/2}$ and $\alpha=O(2^{-7E/2})$. Put $a=1-\beta=4E/(B+4E)$. Then $\log(1/a)=o(E)$ and $\theta=a-\alpha\sim a$. In $\mathsf h(\theta,\alpha,\beta)/\theta$ the first contribution is $\log(1/\theta)$, the second is $o(1)$, and the last is at most $(1-\beta)/(\theta\ln2)=O(1)$. The width of the fixed coordinate frame is bounded in terms of $k$ alone. Substitute in the theorem.}
+{原点位于每条线段上，所以 $\chi=0$。共有 $2^{2E}$ 项，其中 $2^E$ 项为一。故 $\epsilon\le2^{-7E/2}$ 且 $\alpha=O(2^{-7E/2})$。令 $a=1-\beta=4E/(B+4E)$，则 $\log(1/a)=o(E)$，$\theta=a-\alpha\sim a$。在 $\mathsf h(\theta,\alpha,\beta)/\theta$ 中，第一项为 $\log(1/\theta)$，第二项为 $o(1)$，最后一项至多为 $(1-\beta)/(\theta\ln2)=O(1)$。固定坐标端点集的宽度只依赖于 $k$。代入定理即可。}
+\Pair{This is why replacing the entropy by $\log3$ too soon would be a mistake. If $B=E\log E$, the crude bound after division by $\theta$ is of order $\log E$, while the displayed estimate loses only $O(1+\log\log E)$.}
+{这解释了为什么不宜过早用 $\log3$ 替换熵。若 $B=E\log E$，除以 $\theta$ 后粗界为 $\log E$ 量级，而上式的损失仅为 $O(1+\log\log E)$。}
+
+\Sec{Correlation and simultaneous tests}{相关性与同时检验}
+\Thm{Correlation inequality}{相关性不等式}
+{Let $X$ have the format of $Y$. If their absolute cosine satisfies $\gamma=|\langle X,Y\rangle|/(\norm X_F\norm Y_F)>0$, one has
+\[
+ \mathcal P_k(X)+\Delta(S)\log(\gamma^{-2})\ge w(Y).
+\]
+The coefficient is best possible for one common label. See \src{T}{Thm.~8.3}.}
+{设 $X$ 与目标同型，且 $\gamma=|\langle X,Y\rangle|/(\norm X_F\norm Y_F)>0$，则
+\[
+ \mathcal P_k(X)+\Delta(S)\log(\gamma^{-2})\ge w(Y).
+\]
+对于单个公共指标，该系数是最优的。见 \src{T}{定理~8.3}。}
+\Proof{For each label choose independent random diagonal signs on all but its last leg, placing their product on the last. A mismatched tuple has an unpaired sign and averages to zero. Then permute the symbols uniformly and identically on the legs of this label. Averaging makes all surviving coefficients equal. Doing this independently for every label is orthogonal projection onto the line of $Y$.
+
+Apply the operation to the enlarged alphabets of $Y^{\otimes b}$. Rescale $X^{\otimes b}$ so that the random output $V$ has mean $Y^{\otimes b}$. Its norm is always $\gamma^{-b}\norm Y_F^b$. For $m$ independent samples the mean squared deviation of their average is at most $\gamma^{-2b}\norm Y_F^{2b}/m$, since mixed centered terms have zero expectation. Take $m=\lceil b^2\gamma^{-2b}\rceil$. Some average $Z_b$ has relative error at most $1/b$, and
+\[
+ \mathcal P_k(Z_b)\le b\mathcal P_k(X)+\Delta(S)\log m.
+\]
+The grid-free theorem and the gathering bound give $\mathcal P_k(Z_b)\ge bw(Y)-o(b)$, since the excess is $O(b)$ and $\alpha\to0$. Divide by $b$ and pass to the limit. For sharpness keep $r$ of the $q$ entries of a full diagonal. Then $\gamma^2=r/q$ and the lost value is exactly $\Delta(S)\log(q/r)$.}
+{对每个指标，除最后一条腿外，各腿独立选取随机对角符号矩阵，最后一条腿用这些矩阵之积。指标不一致的元组中有未配对的随机符号，平均后为零。再把这个指标各腿上的符号作同一个均匀随机置换。平均后，所有保留的系数都相等。对各指标独立执行，所得平均算子就是到 $Y$ 所在直线的正交投影。
+
+对 $Y^{\otimes b}$ 的扩大字母表作此操作。缩放 $X^{\otimes b}$，使随机输出 $V$ 的均值为 $Y^{\otimes b}$。它的范数恒为 $\gamma^{-b}\norm Y_F^b$。取 $m$ 个独立样本，其平均的均方偏差至多为 $\gamma^{-2b}\norm Y_F^{2b}/m$，因为中心化后的交叉项期望为零。取 $m=\lceil b^2\gamma^{-2b}\rceil$。某个平均值 $Z_b$ 的相对误差至多为 $1/b$，且
+\[
+ \mathcal P_k(Z_b)\le b\mathcal P_k(X)+\Delta(S)\log m.
+\]
+由于超额量为 $O(b)$ 而 $\alpha\to0$，无格条件的定理与汇集界给出 $\mathcal P_k(Z_b)\ge bw(Y)-o(b)$。除以 $b$ 并取极限。为说明最优性，在全体点共享的 $q$ 值对角张量中只保留 $r$ 项。此时 $\gamma^2=r/q$，损失的代价恰为 $\Delta(S)\log(q/r)$。}
+\Cor{One average for every test}{所有检验共用一个平均}
+{For fixed $F,k$ there is a probability measure $\mu$ on ordinary whole-space systems such that the last inequality holds simultaneously for all tests with $\mathcal P_k(X)$ replaced by $\int H(X)\,d\mu(H)$. The average adds on products. This is \src{T}{Cor.~8.4}.}
+{对固定的 $F,k$，存在普通全空间谱系统上的概率测度 $\mu$，使上一个不等式中的 $\mathcal P_k(X)$ 换成 $\int H(X)\,d\mu(H)$ 后，所有检验同时成立。这个平均对张量积可加。见 \src{T}{推论~8.4}。}
+\Sketch{For finitely many tests first perform the averaging construction separately at power $b$. Each pays its own width in $\log m_i$, leaving cosine tending to one. Apply the correlation inequality to a product with arbitrary fixed nonnegative integer multiplicities. The width of the union now multiplies only a vanishing cosine loss. Divide by $b$ and pass to the limit. Thus every nonnegative weighted sum of the desired inequalities holds for some system, extending from integer to real weights by continuity. Separation of convex sets then puts a convex combination of the test vectors in the nonnegative orthant. Compactness of probability measures on the compact system space gives a common measure for all finite lists.}
+{对有限组检验，先在幂次 $b$ 上分别进行平均构造。每一组用自己的宽度支付 $\log m_i$，剩下的余弦趋于一。把各组按任意固定的非负整数重数作乘积，再用相关性不等式。此时并集宽度只乘到趋于零的余弦损失上。除以 $b$ 再取极限。于是所求不等式的每个非负加权和都能在某个系统上成立，权重由整数通过齐次性和连续性推广到实数。用凸集分离定理，可使检验向量的某个凸组合落在非负正交区域中。最后用紧系统空间上概率测度的紧性，得到对所有有限列表通用的测度。}
+
+\input{rectangle.tex}
+\clearpage\Sec{Exercises}{练习}
+\Prob{Compute $\chi$ for a binary common label at a unit equilateral triangle. Prove the minimizing point is its center by averaging the three rotations of any candidate.}
+{求单位等边三角形上二元公共指标的 $\chi$。将任一候选点的三个旋转像平均，证明中心是极小点。}
+\Prob{Set $z=1-x-y>0$. Differentiate $\mathsf h(z,x,y)/z$ in $x$, keeping $y$ fixed. Deduce the monotonicity used in §7.4, including the boundary by continuity.}
+{置 $z=1-x-y>0$。固定 $y$，对 $x$ 求 $\mathsf h(z,x,y)/z$ 的导数。推出第 7.4 节所用的单调性，并由连续性补上边界。}
+\Prob{Suppose $Z_n$ in §7.2 needs $\log m_n\le\rho n+o(n)$ bits of selection. What bound remains on $a_n/n$? For the triangle find a necessary $\rho$ if $a_n\le n$.}
+{若第 7.2 节的 $Z_n$ 需要 $\log m_n\le\rho n+o(n)$ 比特的选择信息，$a_n/n$ 还有什么下界？对于三角形，若 $a_n\le n$，求 $\rho$ 的必要条件。}
+\Prob{For $d\ge0$ and a nonzero $X$ with $\mathcal P_k(X)\le w(Y)-d$ and $\Delta(S)>0$, bound the best relative error in approximating $Y$ by a scalar multiple of $X$.}
+{若非零 $X$ 满足 $\mathcal P_k(X)\le w(Y)-d$ 且 $\Delta(S)>0$，求用 $X$ 的标量倍数逼近 $Y$ 时最佳相对误差的下界，设 $d\ge0$。}

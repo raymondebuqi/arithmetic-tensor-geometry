@@ -1,0 +1,7 @@
+\Sol{9.1}{Take a unit vector $u\in\ker V$. Then $\norm{T_-u}_2\ge |a_-|$ since $|a_-|<1$. The Frobenius norm dominates the norm on any unit vector. Multiply by $|\xi_-|$ and use $\xi_-a_-=1$. Equality holds for $\diag(1,0)$.}
+
+\Sol{9.2}{For $0<g<1$, the desired logarithm is at most $k+2k\log(1/g)+t\log(1+g^2)$, since $g^{2j}\ge g^{2k}$ for $j\le k$. Dividing by $tg$ leaves $O(g+g\log(1/g))$, independently of $t$.}
+
+\Sol{9.3}{Here $w=J$, $\log D_X=2J$, $\rho=1/2$ and $Q=2HJ^4$, so $\rho Q=H/g^4$. Every conjugate has the certificate given by its entries as free variables, of bound $J$. A rank factorization of the approximant gives bound $J-1\le w-g$. Split its singular values into two square roots and absorb them into the singular vectors. The entries of both factors are bounded by the square root of the operator norm, at most $(2^{J+H}+1)^{1/2}$ by the size and approximation hypotheses. Thus the certificates meet the uniform bounds, contradicting archimedean transfer.}
+
+\Sol{9.4}{The coefficient is $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ of rank two, although all evaluations have rank one. With $\zeta=e^{2\pi i/3}$ it equals $\sum_{\ell=0}^2\zeta^{-\ell}F(\zeta^\ell)/3$. Taking powers of this sum produces $3^t$ terms before collecting. Interpolation on $F(z)^{\otimes t}$ uses just $2t+1$ evaluations for every coefficient of the powered family, each a power of a rank-one tensor.}

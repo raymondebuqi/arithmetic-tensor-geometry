@@ -1,0 +1,111 @@
+% !TeX program = xelatex
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[paperwidth=188mm,paperheight=254mm,top=22mm,bottom=21mm,left=22mm,right=22mm,headheight=23pt,headsep=11pt,footskip=23pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,graphicx,xcolor,enumitem}
+\usepackage{fontspec,xeCJK,unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Ligatures=TeX]
+\setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic]
+\setmathfont{LibertinusMath-Regular.otf}
+\setCJKmainfont{Noto Serif CJK SC}[Scale=.885,ItalicFont=Noto Serif CJK SC,BoldFont=Noto Serif CJK SC Bold]
+\setCJKsansfont{Noto Sans CJK SC}[Scale=.888,BoldFont=Noto Sans CJK SC Bold]
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage{titlesec,fancyhdr}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{sea}{HTML}{006E70}
+\definecolor{chinese}{HTML}{334C59}
+\definecolor{clay}{HTML}{A34526}
+\definecolor{mist}{HTML}{D4E7E5}
+\definecolor{lightink}{HTML}{557585}
+\usepackage[unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=0,colorlinks,linkcolor=sea,urlcolor=sea,pdftitle={Arithmetic Tensor Geometry | 算术张量几何},pdfsubject={Bilingual mathematical lecture notes, December 2026}]{hyperref}
+\usepackage{bookmark}
+\pdfstringdefDisableCommands{\def\enspace{ }}
+\hypersetup{pdfauthor={gpt 6.3 Astra},pdfstartview=FitH}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+\setlength\emergencystretch{2.2em}
+\linespread{1.035}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\setlist{leftmargin=1.8em,topsep=3pt,itemsep=2pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\renewcommand\contentsname{Contents\quad {\large\sffamily 目录}}
+\newcommand{\need}[1]{\par\begingroup\skip0=\lastskip
+  \vskip-\skip0\relax\dimen0=#1\relax\advance\dimen0 by\skip0
+  \vskip 0pt plus \dimen0\penalty-100
+  \vskip 0pt plus -\dimen0\vskip\dimen0\penalty9999
+  \vskip-\dimen0\vskip\skip0\relax\endgroup}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{mist}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\runhead}{算术张量几何}
+\fancyhead[L]{\color{lightink}\small\sffamily ARITHMETIC TENSOR GEOMETRY}
+\fancyhead[R]{\small\color{sea}\sffamily\runhead}
+\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage}
+\fancyfoot[L]{\footnotesize\color{lightink}\nouppercase{\rightmark}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand\headrulewidth{0pt}\fancyfoot[R]{\sffamily\color{ink}\bfseries\thepage}}
+\renewcommand\sectionmark[1]{}
+\renewcommand\chaptermark[1]{}
+\newcommand{\unitname}{CHAPTER}
+\titleformat{\chapter}[display]{\raggedright\bfseries\color{ink}}{\sffamily\small\color{clay}\unitname\ \thechapter}{4pt}{\fontsize{24}{27}\selectfont}
+\titleformat{name=\chapter,numberless}[display]{\raggedright\bfseries\color{ink}}{}{0pt}{\fontsize{24}{27}\selectfont}
+\titlespacing*{\chapter}{0pt}{-9pt}{10pt}
+\titleformat{\section}{\raggedright\bfseries\large\color{ink}}{\textcolor{clay}{\sffamily\thesection}}{.65em}{}
+\titlespacing*{\section}{0pt}{13pt plus 2pt minus 2pt}{4pt}
+\newcommand{\Chap}[2]{\chapter[#1\enspace #2]{#1\\[-1pt]{\large\sffamily\color{sea}#2}}\label{ch:\thechapter}\renewcommand{\runhead}{\thechapter\quad #2}\markboth{}{}}
+\newcommand{\Sec}[2]{\need{112pt}\section[#1\enspace #2]{#1\enspace{\normalsize\sffamily\color{sea}#2}}\markright{\thesection\enspace #1}\label{sec:\thesection}}
+\newcommand{\src}[2]{\hyperlink{bib:#1}{\textcolor{sea}{\normalfont\small[#1, #2]}}}
+\newcommand{\backrefsec}[1]{\hyperref[sec:#1]{\S#1}}
+\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}\newcommand{\N}{\mathbb{N}}\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\rk}{rank}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\conv}{conv}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}\newcommand{\abs}[1]{\left\lvert #1\right\rvert}\newcommand{\bits}{\log_2}
+\newcommand{\zh}[1]{\par\nobreak\vspace{2.4pt}\begingroup\color{chinese}\leftskip=9pt\relax\noindent\hspace{-9pt}\textcolor{sea}{\rule[1.3pt]{3pt}{3pt}}\hspace{6pt}\ignorespaces#1\par\endgroup}
+\newcommand{\Pair}[2]{\par\addvspace{6pt}\noindent\ignorespaces#1\zh{#2}}
+\newcounter{itemno}[chapter]\renewcommand{\theitemno}{\thechapter.\arabic{itemno}}
+\newcounter{exercise}[chapter]\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+\newcommand{\entry}[6]{\par\addvspace{9pt}\need{65pt}\refstepcounter{itemno}\label{itm:\theitemno}%
+{\sffamily\bfseries\color{sea}#1~\theitemno}\enspace{\bfseries\color{ink}#3.}\enspace\ignorespaces#5%
+\zh{{\bfseries\sffamily\color{sea}#2~\theitemno}\quad{\bfseries#4}\quad\ignorespaces#6}}
+\newcommand{\Def}[4]{\entry{Definition}{定义}{#1}{#2}{#3}{#4}}
+\newcommand{\Thm}[4]{\entry{Theorem}{定理}{#1}{#2}{#3}{#4}}
+\newcommand{\Lem}[4]{\entry{Lemma}{引理}{#1}{#2}{#3}{#4}}
+\newcommand{\Prop}[4]{\entry{Proposition}{命题}{#1}{#2}{#3}{#4}}
+\newcommand{\Cor}[4]{\entry{Corollary}{推论}{#1}{#2}{#3}{#4}}
+\newcommand{\Ex}[4]{\entry{Example}{例}{#1}{#2}{#3}{#4}}
+\newcommand{\Rem}[4]{\entry{Remark}{注}{#1}{#2}{#3}{#4}}
+\newcommand{\finishproof}{\unskip\nobreak\hfill\textcolor{sea}{\(\square\)}}
+\newcommand{\Proof}[2]{\par\addvspace{5pt}\need{42pt}{\color{clay}\bfseries\itshape Proof.}\enspace #1\finishproof\zh{{\bfseries\color{clay}证明}\quad #2\finishproof}}
+\newcommand{\Sketch}[2]{\par\addvspace{5pt}\need{42pt}{\color{clay}\bfseries\itshape Proof outline.}\enspace #1\zh{{\bfseries\color{clay}证明思路}\quad #2}}
+\newcommand{\Prob}[2]{\par\addvspace{7pt}\need{55pt}\refstepcounter{exercise}\hypertarget{ex:\theexercise}{}\hyperlink{sol:\theexercise}{\bfseries\sffamily\theexercise}\enspace #1\zh{#2}}
+\newcommand{\Sol}[3]{\par\addvspace{7pt}\need{55pt}\hypertarget{sol:#1}{}\hyperlink{ex:#1}{\bfseries\sffamily #1}\enspace #2\zh{#3}}
+\newcommand{\diagram}[3]{\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}\centering #1\par\smallskip{\small\itshape #2\par}{\small\color{chinese}#3\par}\end{minipage}\par\addvspace{5pt}}
+\begin{document}
+\color{ink}
+\frontmatter
+\input{front.tex}
+\input{overture.tex}
+\clearpage
+\pdfbookmark[0]{Contents 目录}{toc}
+{\renewcommand{\runhead}{Contents\quad 目录}\linespread{1.15}\small\fancyfoot[L]{}\tableofcontents\clearpage}
+\mainmatter
+\input{chapters/01.tex}
+\input{chapters/02.tex}
+\input{chapters/03.tex}
+\input{chapters/04.tex}
+\input{chapters/05.tex}
+\addtocontents{toc}{\protect\clearpage}
+\input{chapters/06.tex}
+\input{chapters/07.tex}
+\input{chapters/08.tex}
+\input{chapters/09.tex}
+\addtocontents{toc}{\protect\clearpage}
+\input{chapters/10.tex}
+\input{chapters/11.tex}
+\appendix\renewcommand{\unitname}{APPENDIX}
+\input{solutions.tex}
+\input{guide.tex}
+\input{references.tex}
+\end{document}

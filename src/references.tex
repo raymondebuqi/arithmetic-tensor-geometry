@@ -1,0 +1,46 @@
+\Chap{Sources and further reading}
+\newcommand{\sourcebook}[4]{\par\addvspace{11pt}\need{91pt}\hypertarget{bib:#1}{}{\bfseries\sffamily\color{clay}[#1]}\enspace #2\par\nobreak\smallskip{\bfseries\href{#3}{#4}}\par\nobreak}
+\Sec{The four primary manuscripts}
+\Pair{This is a thematic introduction to the versions available on 16 December 2026. The November and December texts are research preprints. Their \href{https://github.com/openai/math/blob/main/README.md}{repository overview} describes different stages of verification. A numbered result cited in these notes refers to its mathematical statement in the named manuscript. Titles below link to the sources.}
+
+\sourcebook{E}{OpenAI. Research preprint, 24 November 2026.}
+{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}
+{Euclidean geometry in the asymptotic spectrum of tensors}
+\Pair{For Chapter 4 begin with Theorems 1.1--1.2, then read §§2--5 on exact comparison, geodesics, curvature and the width formula. The construction of flats occupies much of the later argument.}
+
+\sourcebook{T}{OpenAI. Edition of 11 December 2026. The title page reads 9 December.}
+{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}
+{Arithmetic tensor geometry}
+\Pair{The main source for Chapters 2--7, 9 and 11. Begin with §§1--2, then read the statements of Theorems 5.8, 6.1 and 8.1. Section 16 treats certificates and transfers. Appendices A and B treat codes and determinants. For a first reading one may leave §§9--15, the proof of modular flats, until after §16.}
+\sourcebook{A}{OpenAI. Research preprint, 11 December 2026.}
+{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}
+{Adelic comparison for tensors and Hodge filtrations}
+\Pair{Read §A1 and §A7 together. Theorem A.1 states the fixed-field comparison. Lemma A.6 and the envelope construction explain the route from height estimates to local laws. The geometric applications later in the manuscript are beyond the scope of these notes.}
+\sourcebook{S}{OpenAI. Research preprint, 14 December 2026.}
+{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}
+{Simultaneous adelic comparison and arithmetic tensor geometry}
+\Pair{Read Theorem 1.3 with Lemma 2.1 and Corollary 2.2. The order of choice is the point. The geometric functional and one law for each prime precede the choice of tensor and positive scale. Compare these quantifiers with [A].}
+
+\clearpage
+\Sec{Background}
+\sourcebook{M}{J. S. Milne. Course notes, version 3.08, 19 July 2020.}
+{https://www.jmilne.org/math/CourseNotes/ANT.pdf}{Algebraic Number Theory}
+\Pair{Use the early chapters for rings of integers and discriminants, then Chapters 7--8 for places. Theorem 7.15 uses normalized absolute values. Compare the weights with §8.4 here.}
+
+\sourcebook{W}{Avi Wigderson and Jeroen Zuiddam. Authors' 2025 version.}
+{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}{Asymptotic Spectra: Theory, Applications and Extensions}
+\Pair{Part I gives the abstract order theory used in Chapters 4 and 6. The numbering here follows this version. The journal publication is in \emph{Bull. Amer. Math. Soc.} 63 (2026), 199--331, \href{https://doi.org/10.1090/bull/1880}{DOI 10.1090/bull/1880}.}
+\sourcebook{V}{Volker Strassen. \emph{J. Reine Angew. Math.} 384 (1988), 102--152.}
+{https://doi.org/10.1515/crll.1988.384.102}{The asymptotic spectrum of tensors}
+\Pair{The classical source for spectral comparison. Read [W] first if ordered semirings are unfamiliar.}
+\sourcebook{B}{Felix A. Behrend. \emph{Proc. Natl. Acad. Sci. USA} 32 (1946), 331--332.}
+{https://doi.org/10.1073/pnas.32.12.331}{On sets of integers which contain no three terms in arithmetical progression}
+\Pair{The sphere argument in Exercise 4.3 goes back to this paper. The exercise only needs a sequence of dense sets on a logarithmic scale.}
+
+\Sec{Two further perspectives}
+\sourcebook{Z}{Huanyi Zhou. arXiv:2611.38525v3, 7 December 2026.}
+{https://arxiv.org/abs/2611.38525v3}{Asymptotic Spectral Geometry and the Complexity of Tensors}
+\Pair{A complementary treatment of spectral geometry. For the connection with Chapter 3 see the discussion of geometric cuts in §4.3.}
+\sourcebook{F}{Pengbin Feng. arXiv:2612.21913v1, 14 December 2026.}
+{https://arxiv.org/abs/2612.21913v1}{Arithmetic Tensor Geometry and the Cost of Sharing Information}
+\Pair{A longer exposition with information-theoretic motivation. The rectangle calculation in §7.7 uses exponents of wire dimension per target bit. Always check the choice of exponent before comparing trade-off curves.}

@@ -1,0 +1,45 @@
+\Sec{A rectangle test}{矩形检验}
+\Pair{We close the chapter by using a placement we are free to choose. The calculation gives a lower bound even though every comparison of cut ranks succeeds. This four-site example is related to the rectangle method in \src{F}{arXiv:2612.21913}.}
+{本章最后利用可以自由选择的点的位置做一次计算。即使所有割秩比较都通过，仍能得到非平凡下界。这个四点例子与 \src{F}{arXiv:2612.21913} 的矩形方法有关。}
+\Ex{Three pairings of four sites}{四点的三种配对}
+{Order the vertices $a,b,c,d$ cyclically on a rectangle of horizontal side $s$ and vertical side $t$. Set $q=2^n$. Consider the target $Y_n=B_{ac}(q)\otimes B_{bd}(q)$ and the sum
+\[
+ Z_n=B_{ab}(q)\otimes B_{cd}(q)+B_{ad}(q)\otimes B_{bc}(q)
+\]
+over $\C$. The output spaces are all $\C^q$.}
+{将顶点 $a,b,c,d$ 沿矩形边界依次排列，水平边长 $s$，竖直边长 $t$。令 $q=2^n$。考虑目标 $Y_n=B_{ac}(q)\otimes B_{bd}(q)$ 以及复数域上的和
+\[
+ Z_n=B_{ab}(q)\otimes B_{cd}(q)+B_{ad}(q)\otimes B_{bc}(q).
+\]
+每个点的输出空间都是 $\C^q$。}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x in {0,4.25,8.5}{
+\begin{scope}[shift={(\x,0)}]
+\draw[lightink,dashed](0,0)rectangle(2.55,1.65);
+\foreach \u/\v/\z/\pos in {0/0/a/below,2.55/0/b/below,2.55/1.65/c/above,0/1.65/d/above}{
+\fill[ink](\u,\v)circle(2.3pt) node[\pos]{$\z$};}
+\end{scope}}
+\draw[clay,very thick] (0,0)--(2.55,1.65) (0,1.65)--(2.55,0);
+\draw[sea,very thick] (4.25,0)--(6.8,0) (4.25,1.65)--(6.8,1.65) (8.5,0)--(8.5,1.65) (11.05,0)--(11.05,1.65);
+\node at (3.4,.825){$\overset{?}{\longleftarrow}$};\node at (7.65,.825){$+$};
+\node at (1.275,-.88){$2n\sqrt{s^2+t^2}$};
+\node at (5.525,-.88){$2ns$};
+\node at (9.775,-.88){$2nt$};
+\end{tikzpicture}}{Target and two candidate summands, with their separate costs.}{目标与两个候选加数，下方标出各自代价。}
+\Pair{Across $ab\mid cd$ the vertical term is a permutation matrix. After reversing the order of the column indices, the sum is $I_{q^2}+uu^{\mathsf T}$, $u_{ij}=\delta_{ij}$. It has rank $q^2$ since $1+u^{\mathsf T}u=1+q\ne0$. The cut $ad\mid bc$ is identical by symmetry. Across $ac\mid bd$ the target has rank one. Each singleton cut of $Z_n$ has $q$ nonzero rows with disjoint supports. In fact, fixing three indices determines the remaining one whenever either pairing is consistent. Thus $r_{Z_n}(A)\ge r_{Y_n}(A)$ for every cut.}
+{对割 $ab\mid cd$，竖直配对项是置换阵。把列指标对的次序交换后，和为 $I_{q^2}+uu^{\mathsf T}$，其中 $u_{ij}=\delta_{ij}$。因为 $1+u^{\mathsf T}u=1+q\ne0$，其秩为 $q^2$。对称地，割 $ad\mid bc$ 也一样。对割 $ac\mid bd$，目标秩为一。$Z_n$ 的每个单点割都有 $q$ 个支撑不相交的非零行。事实上，固定三个指标后，只要至少一个配对相容，余下的指标就被唯一确定。因此每个割都满足 $r_{Z_n}(A)\ge r_{Y_n}(A)$。}
+\Pair{On a unit square the target costs $2\sqrt2\,n$ whereas $\mathcal P(Z_n)\le2n+2$. Thus for $n\ge3$ the target is not a restriction of $Z_n$. This conclusion holds even though we let the sum be formed before the final local maps.}
+{在单位正方形上，目标代价为 $2\sqrt2\,n$，而 $\mathcal P(Z_n)\le2n+2$。所以在 $n\ge3$ 时，目标不可能由 $Z_n$ 限制得到。这里甚至允许先求和再做最终的局部映射。}
+\Prop{Optimizing the aspect ratio}{优化长宽比}
+{More generally, allow $2^{o(n)}$ summands. Each is a restriction of either the horizontal pair with at most $\rho n$ bits per wire, or the vertical pair with at most $\sigma n$ bits per wire, where $\rho,\sigma>0$ are fixed. For a successful approximation to $Y_n$ under the hypotheses of the no-saving theorem, it is necessary that
+\[
+ \rho^{-2}+\sigma^{-2}\le1 .
+\]}
+{更一般地，允许 $2^{o(n)}$ 项。每项或者来自水平配对的限制，每条线至多有 $\rho n$ 比特，或者来自竖直配对的限制，每条线至多有 $\sigma n$ 比特，其中 $\rho,\sigma>0$ 固定。若在渐近代价下界定理的假设下能成功逼近 $Y_n$，则必有
+\[
+ \rho^{-2}+\sigma^{-2}\le1 .
+\]}
+\Proof{The coefficient arrays and maps are independent of the drawing. Apply the theorem for any fixed $s,t>0$ and divide by $2n$. It gives $\sqrt{s^2+t^2}\le\max(s\rho,t\sigma)$. Normalize the maximum to one. Then $s\le1/\rho$ and $t\le1/\sigma$. The largest possible left side occurs when both equalities hold. Squaring gives the result.}
+{系数数组与映射不依赖于点的画法。对任意固定的 $s,t>0$ 应用定理并除以 $2n$，得 $\sqrt{s^2+t^2}\le\max(s\rho,t\sigma)$。将最大值归一为一，则 $s\le1/\rho$ 且 $t\le1/\sigma$。左端的最大值在两处同时取等号时达到。平方即得结论。}
+\Pair{This is a necessary condition. No construction at equality was used. In the grid-free norm problem, if the condition fails, the correlation theorem gives more. For the maximizing rectangle the gap is linear in $n$, so every nonzero such approximant has cosine at most $2^{-\Omega(n)}$ with the target. Even the best scalar multiple then has relative error tending to one.}
+{这是一个必要条件。证明没有用到等号处的构造。在不设格条件、只考虑范数误差的问题中，若该条件失效，相关性定理还能给出更强的结论。对最优矩形，代价差随 $n$ 线性增长，故任一这样的非零逼近与目标的余弦至多为 $2^{-\Omega(n)}$。即使选最佳标量倍数，相对误差也趋于一。}

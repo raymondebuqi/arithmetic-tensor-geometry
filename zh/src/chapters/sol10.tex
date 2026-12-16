@@ -1,0 +1,11 @@
+\Sol{10.1}{Scalar multiplication adds $\lambda\log|c|_v$ to $P_v$ and the same number to $\lambda\log F_v$. It leaves $H$ fixed. Hence $G_v$ is unchanged and $L_v$ changes by $-\lambda\log|c|_v$.}
+{标量乘法使 $P_v$ 和 $\lambda\log F_v$ 均增加 $\lambda\log|c|_v$，而 $H$ 不变。因此 $G_v$ 不变，$L_v$ 的改变量是 $-\lambda\log|c|_v$。}
+
+\Sol{10.2}{Put $b=3/2$. At $p=2,3$ the loss is $b\log(3/(1+2p^{-\lambda/b}))$. Differentiation at zero gives $(2/3)\log p$, hence a total $(2/3)\log 6$. Each loss tends to $b\log 3$ at infinity, so the total tends to $3\log 3$.}
+{令 $b=3/2$。在 $p=2,3$ 处损失均为 $b\log(3/(1+2p^{-\lambda/b}))$。在零处求导得到 $(2/3)\log p$，因此一阶损失总和为 $(2/3)\log 6$。每处的损失在尺度趋于无穷时都趋于 $b\log 3$，所以总和趋于 $3\log 3$。}
+
+\Sol{10.3}{The rank drop counts the Smith factors divisible by $p$, so it is at most $\sum_j\operatorname{ord}_p(d_j)$. The product is at most $\prod_j d_j$, bounded as in the matrix estimate. For $M=6I_q$ both sides are $6^q$.}
+{秩的下降量等于可被 $p$ 整除的 Smith 因子的个数，故至多为 $\sum_j\operatorname{ord}_p(d_j)$。题中乘积至多为 $\prod_j d_j$，再用矩阵估计中的界即可。取 $M=6I_q$，两边均为 $6^q$。}
+
+\Sol{10.4}{Apply $a\Pr_p(L_T\ge a)\le\E_p L_T$ and sum. The expected number of threshold crossings is finite, so only finitely many occur almost surely. Using $a=1/n$ for all positive integers $n$ shows that $L_T(\lambda)\to0$ almost surely along the primes for fixed $T,\lambda$. Independence is unnecessary.}
+{应用 $a\Pr_p(L_T\ge a)\le\E_p L_T$ 并求和。达到阈值的次数的期望有限，故几乎必然仅有有限次。对每个正整数 $n$ 取 $a=1/n$，即知固定 $T,\lambda$ 时，沿素数序列几乎必然有 $L_T(\lambda)\to0$。此处无须独立性。}

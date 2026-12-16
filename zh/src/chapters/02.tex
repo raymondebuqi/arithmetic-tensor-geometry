@@ -1,0 +1,94 @@
+\Chap{What a cut can see}{割能看见什么}
+\Pair{Take a tensor at several sites. Permit all sites on one side of a partition to cooperate freely, and do the same on the other side. Every old construction is still allowed. We have obtained a matrix problem and hence an obstruction to the original construction. How much information did this relaxation lose?}
+{取一个放置在多个点上的张量。允许一个划分的同一侧各点自由合作，另一侧也如此。原来可做的构造仍然可做。这样就得到了一个矩阵问题，从而得到原构造的必要条件。这种放宽丢掉了多少信息？}
+
+\Sec{Flattenings}{展平}
+\Def{Cut rank}{割秩}
+{For $A\subseteq I$, group the entries of $T$ into a matrix $T_{A\mid A^c}$ with rows indexed by the tuple on $A$ and columns by the tuple on $A^c=I\setminus A$. Put $r_T(A)=\rk T_{A\mid A^c}$. A trivial cut of a nonzero tensor has rank one.}
+{对 $A\subseteq I$，把 $T$ 的系数排成矩阵 $T_{A\mid A^c}$，其中行由 $A$ 上的指标元组编号，列由 $A^c=I\setminus A$ 上的指标元组编号。令 $r_T(A)=\rk T_{A\mid A^c}$。非零张量的平凡割秩为一。}
+\Prop{Rules for a nontrivial cut}{非平凡割的运算律}
+{For $\varnothing\ne A\ne I$ one has
+\[
+\begin{aligned}
+ X\le Y&\ \Longrightarrow\ r_X(A)\le r_Y(A),\\
+ r_{X\otimes Y}(A)&=r_X(A)r_Y(A),\\
+ r_{X\oplus Y}(A)&=r_X(A)+r_Y(A).
+\end{aligned}
+\]
+In particular $Q(T)\le r_T(A)\le R(T)$.}
+{对 $\varnothing\ne A\ne I$，有
+\[
+\begin{aligned}
+ X\le Y&\ \Longrightarrow\ r_X(A)\le r_Y(A),\\
+ r_{X\otimes Y}(A)&=r_X(A)r_Y(A),\\
+ r_{X\oplus Y}(A)&=r_X(A)+r_Y(A).
+\end{aligned}
+\]
+特别地，$Q(T)\le r_T(A)\le R(T)$。}
+\Proof{Group the maps on the two sides and use the matrix criterion. Products flatten to Kronecker products up to row and column permutations. Reducing both matrices to identity blocks proves the product rule. Each side of a nontrivial cut can read the block of a direct sum, so the flattening is block diagonal with possible extra zero rows and columns. Finally $r_{D_I(d)}(A)=d$.}
+{合并两侧各自的映射，再用矩阵判别法。张量积展平后只差行列置换就是 Kronecker 积。将两个矩阵分别化为单位块即可证明乘法律。非平凡割的每一侧都能读出直和的块号，故展平矩阵呈块对角形，可能另有零行零列。最后用 $r_{D_I(d)}(A)=d$。}
+\Ex{A four-leg array}{四阶数组}
+{Let $T_{ijkl}=\delta_{ik}\delta_{jl}$ with indices from $1$ to $d$. The cut $12\mid34$ sees the identity of order $d^2$. The cut $13\mid24$ sees the outer product $(\delta_{ik})(\delta_{jl})^{\mathsf T}$ of two vectors, of rank one. Order within a side is irrelevant. Membership in a side is decisive.}
+{设 $T_{ijkl}=\delta_{ik}\delta_{jl}$，各指标从 $1$ 到 $d$。割 $12\mid34$ 看到的是 $d^2$ 阶单位阵，割 $13\mid24$ 看到的是两个向量的外积 $(\delta_{ik})(\delta_{jl})^{\mathsf T}$，秩为一。同侧的排序无关紧要，哪些指标在同一侧却至关重要。}
+
+\Sec{Crossing labels}{跨割指标}
+\Def{A product of shared labels}{共享指标的乘积}
+{Let $Y=\bigotimes_{\nu=1}^h D_{S_\nu}(d_\nu)$, with each $S_\nu$ nonempty. A label $\nu$ crosses $A\mid A^c$ if $S_\nu$ meets both sides. Denote the set of such labels by $C(A)$. The other labels are internal to one side.}
+{设 $Y=\bigotimes_{\nu=1}^h D_{S_\nu}(d_\nu)$，其中各 $S_\nu$ 非空。若 $S_\nu$ 与 $A\mid A^c$ 的两侧均相交，就说指标 $\nu$ 跨过该割。所有跨割指标构成 $C(A)$，其余指标只在一侧内部出现。}
+\Thm{Counting crossing symbols}{计数跨割符号}
+{For every cut,
+\[
+ r_Y(A)=\prod_{\nu\in C(A)}d_\nu,\qquad \log r_Y(A)=\sum_{\nu\in C(A)}\log d_\nu .
+\]
+After removal of zero rows and columns the matrix is, up to permutations, $J_{u,v}\otimes I_{r_Y(A)}$, where $J_{u,v}$ is all ones and $u,v$ count internal label assignments on the two sides.}
+{对每个割，
+\[
+ r_Y(A)=\prod_{\nu\in C(A)}d_\nu,\qquad \log r_Y(A)=\sum_{\nu\in C(A)}\log d_\nu .
+\]
+去掉零行零列后，矩阵在行列置换意义下为 $J_{u,v}\otimes I_{r_Y(A)}$，其中 $J_{u,v}$ 是全一矩阵，$u,v$ 分别为两侧内部指标的赋值数。}
+\Proof{A row that gives two different values to one label is zero. Delete these rows and the analogous columns. A surviving row specifies a left internal word and a crossing word. A surviving column specifies a right internal word and a crossing word. Exactly one test remains, equality of the two crossing words. Each fixed pair of internal words therefore gives a full identity block.}
+{同一行若给同一指标两个不同取值，该行就为零。删去这些行及相应情形的列。余下的每行指定一个左侧内部词和一个跨割词，每列指定一个右侧内部词和一个跨割词。唯一剩下的检验是两个跨割词是否相等。因此，每对固定的内部词都给出一个完整的单位块。}
+\Ex{Repeated identity blocks}{重复的单位块}
+{For $B_{ab}(2)\otimes B_{bc}(3)\otimes B_{cd}(2)$ use the cut $ab\mid cd$. The internal bits give four disjoint blocks. Every block equals $I_3$. The rank is three, and the number of ones is twelve. These two numbers will play different roles in Chapter 5.}
+{对 $B_{ab}(2)\otimes B_{bc}(3)\otimes B_{cd}(2)$ 取割 $ab\mid cd$。两个内部比特给出四个互不重叠的块，每块都是 $I_3$。矩阵秩为三，系数中有十二个一。这两个数在第 5 章扮演不同的角色。}
+\diagram{\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \x/\y/\m in {0/1.6/2,1.6/3.2/3,3.2/4.8/2}{\draw[sea,very thick](\x,0)--node[above]{$\m$}(\y,0);}
+\foreach \x/\l in {0/a,1.6/b,3.2/c,4.8/d}{\fill[ink](\x,0)circle(2pt) node[below=2pt]{$\l$};}
+\draw[clay,thick,dashed](2.4,-.95)--(2.4,.95);
+\draw[->,ink](5.3,0)--(6.35,0);
+\begin{scope}[shift={(7,-1.14)},x=.38cm,y=.38cm]
+\foreach \i in {0,...,5}{\foreach \j in {0,...,5}{\pgfmathtruncatemacro\c{mod(\i+\j+1,3)}\ifnum\c=0\fill[sea] (\i,\j) rectangle ++(1,1);\else\fill[mist!65](\i,\j)rectangle ++(1,1);\fi}}
+\draw[white,step=1] (0,0) grid (6,6);\draw[clay,thick] (0,3)--(6,3) (3,0)--(3,6);\draw[ink](0,0) rectangle (6,6);
+\end{scope}\end{tikzpicture}}{Only the label of size three crosses the cut. Dark squares are ones.}{只有大小为三的指标跨割。深色方格表示系数一。}
+
+\Sec{Three vertices}{三个顶点}
+\Prop{The triangle lower bound}{三角形下界}
+{Place wires of capacities $u,v,w$ on the three edges $ab,bc,ca$. If one restriction produces $D_{\{a,b,c\}}(2^n)$, then $u+v+w\ge3n/2$. With one bit as target at least two nontrivial wires are necessary and two binary wires suffice.}
+{在三条边 $ab,bc,ca$ 上分别放置容量为 $u,v,w$ 的线。若一次限制能产生 $D_{\{a,b,c\}}(2^n)$，则 $u+v+w\ge3n/2$。若目标是一个比特，至少要两条非平凡线，而两条二元线已经足够。}
+\Proof{The cuts isolating $a,b,c$ give $u+w\ge n$, $u+v\ge n$, $v+w\ge n$. Add them. For $n=1$ a single wire leaves a vertex isolated. Use the path construction of Chapter 1 for sufficiency.}
+{分别分离 $a,b,c$ 的割给出 $u+w\ge n$，$u+v\ge n$，$v+w\ge n$。相加即可。若 $n=1$，一条线会留下一个孤立顶点。充分性由第 1 章的路径构造得到。}
+\Pair{A stronger problem permits a sum of many constructions, possibly with different wires. For each cut we can select a good summand. Can we select one summand that is expensive overall? In logical terms the difficulty is the order of the quantifiers.}
+{更强的问题允许把许多构造相加，每一项使用的线也可以不同。对每个割，都能选出表现好的一项。能否选出同一项，让它的总代价很大？从逻辑上看，难点在于量词的次序。}
+\Ex{All three cuts agree}{三个割的秩全部相同}
+{Let $e_0,\ldots,e_{d-1}$ be the standard basis and abbreviate $e_i\otimes e_j\otimes e_k$ by $[ijk]$. Put
+\[
+ U_d=\sum_{j=1}^{d-1}\bigl([0jj]+[j0j]+[jj0]\bigr),\qquad Y_d=D_{\{a,b,c\}}(d).
+\]
+Across the first cut, row zero is supported on the pairs $(j,j)$ and row $j>0$ on $(0,j),(j,0)$. The $d$ rows have disjoint nonempty supports. By symmetry every nontrivial cut has rank $d$ for both tensors. But $U_d$ is the sum of just three wires of dimension $d-1$, each with a fixed vector at the remaining site. See \src{T}{§1.2}.}
+{设标准基为 $e_0,\ldots,e_{d-1}$，简记 $[ijk]=e_i\otimes e_j\otimes e_k$。令
+\[
+ U_d=\sum_{j=1}^{d-1}\bigl([0jj]+[j0j]+[jj0]\bigr),\qquad Y_d=D_{\{a,b,c\}}(d).
+\]
+按第一点展平，第零行支撑在 $(j,j)$ 上，第 $j>0$ 行支撑在 $(0,j),(j,0)$ 上。各行支撑非空且互不相交。由对称性，两个张量在每个非平凡割上的秩都是 $d$。然而 $U_d$ 只是三条维数为 $d-1$ 的线之和，每项在剩下的点上附有一个固定向量。参见 \src{T}{§1.2}。}
+\Pair{Equal cut ranks alone prove neither mutual restriction nor its failure. Chapter 4 will supply a monotone quantity that distinguishes this pair for large $d$. Before introducing it, we need a way of measuring a finite configuration of points.}
+{仅凭割秩相等，既不能证明可互相限制，也不能证明不可以。第 4 章将给出一个单调量，在 $d$ 较大时区分这一对张量。引入它之前，我们需要学会度量有限点集。}
+
+\Sec{Exercises}{练习}
+\Prob{For the order-three tensor $\sum_{i,j,k=1}^d e_{ij}\otimes e_{jk}\otimes e_{ki}$, compute every nontrivial cut rank. Which three wires are present?}
+{对三阶张量 $\sum_{i,j,k=1}^d e_{ij}\otimes e_{jk}\otimes e_{ki}$，计算所有非平凡割秩。这里有哪三条线？}
+\Prob{On the path $a,b,c,d$ with wire dimensions $2,3,2$, redo the example for $ac\mid bd$. What is the new rank?}
+{对线维数为 $2,3,2$ 的路径 $a,b,c,d$，改用割 $ac\mid bd$。新的秩是多少？}
+\Prob{Show that a sum of $m$ tensors of cut ranks at most $r$ has cut rank at most $mr$. If the sum is $D_I(2^n)$, what must one summand achieve at this cut?}
+{证明 $m$ 个割秩至多为 $r$ 的张量之和，其割秩至多为 $mr$。若和为 $D_I(2^n)$，在此非平凡割上必有一项达到什么下界？}
+\Prob{At four sites joined by arbitrary pairwise wires, a restriction produces a common $n$-bit label. Prove the total capacity is at least $2n$. Does this argument imply the same lower bound on the total Euclidean length weighted by capacity?}
+{在四点间任意布置两两连接的线，用一次限制产生公共的 $n$ 比特指标。证明总容量至少为 $2n$。这一论证是否也能给出容量加权的欧氏总长度的同样下界？}

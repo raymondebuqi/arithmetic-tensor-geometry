@@ -1,0 +1,145 @@
+\Chap{Modular comparison}{模比较}
+\Pair{An estimate for a single approximation and a definition of asymptotic convertibility serve different purposes. To substitute one approximate construction into another, we must predict how a local map amplifies an error. The size and the denominator of the map enter in different ways.}
+{对一次逼近的估计和渐近可转换性的定义有不同用途。要把一个近似构造代入另一个，必须预先知道局部映射怎样放大误差。映射的大小与分母以不同方式参与其中。}
+
+\Sec{The order of the quantifiers}{量词的次序}
+\Def{Dyadic height}{二进有理数的高度}
+{A dyadic number has height at most $h\ge0$ if its reduced denominator and its absolute value are both at most $2^h$. The height of an array is bounded entrywise. Here height is a bound in one fixed coordinate system. Chapter 8 uses another height adapted to number fields.}
+{若二进有理数的既约分母和通常绝对值都不超过 $2^h$，就称其高度至多为 $h\ge0$。对数组逐项施加这个界。这里的高度依赖于固定的坐标系。第 8 章还会用到适合数域的另一种高度。}
+\Def{Modular preorder}{模预序}
+{For dyadic tensors $X,Y$ at the same set $I$ of at least two sites, write $X\preceq_{\rm M}Y$ if for every $\eta>0$ and every integer $c\ge1$, all sufficiently large $n$ admit
+\[
+ \begin{aligned}
+ X^{\otimes n}&=P_n+G_n+L_n,\\
+ P_n&\le D_I(m_n)\otimes Y^{\otimes n},\qquad m_n\le 2^{\eta n},\\
+ G_n&\in2^{cn}\Z\quad\text{entrywise},\qquad
+ \norm{L_n}_\infty\le 2^{-cn}.
+ \end{aligned}
+\]
+Here $\norm{\cdot}_\infty$ is the maximum of entry magnitudes. The maps giving $P_n$ must be dyadic of height at most $C n$ for some $C=C(X,Y,\eta,c)$. See \src{T}{Def.~5.1}.}
+{对同一组至少含两点的点集 $I$ 上的二进有理张量 $X,Y$，若对任意 $\eta>0$ 和任意整数 $c\ge1$，所有充分大的 $n$ 都容许下列分解，就记 $X\preceq_{\rm M}Y$，
+\[
+ \begin{aligned}
+ X^{\otimes n}&=P_n+G_n+L_n,\\
+ P_n&\le D_I(m_n)\otimes Y^{\otimes n},\qquad m_n\le 2^{\eta n},\\
+ G_n&\text{ 逐项属于 }2^{cn}\Z,\qquad
+ \norm{L_n}_\infty\le 2^{-cn}.
+ \end{aligned}
+\]
+这里 $\norm{\cdot}_\infty$ 是各项绝对值的最大值。产生 $P_n$ 的映射必须是二进有理映射，高度至多为 $C n$，其中 $C=C(X,Y,\eta,c)$。见 \src{T}{定义~5.1}。}
+\Pair{The tester chooses the overhead rate $\eta$ and the accuracy rate $c$ first. The constructor then chooses $C$ and a starting power. In particular $C$ may grow with $c$. It is unjustified to divide the denominator bits by $cn$ and declare the quotient small. Conversely, a single approximation as in Chapter 5 does not assert the existence of this entire family.}
+{先由检验者选定额外副本的指数率 $\eta$ 和精度率 $c$。构造者再选 $C$ 和起始幂次。特别地，$C$ 可能随 $c$ 增长。不能把分母比特数除以 $cn$，便断言商很小。反过来，第 5 章的一次逼近也没有保证这一整族构造存在。}
+\Ex{A scalar multiplier}{标量乘子}
+{Apply a scalar $a=2^{-u}m$ with $m\in\Z$ and $|a|\le2^v$ to an error $G+L$ where $G\in2^q\Z$ and $|L|\le2^{-s}$. Then $aG\in2^{q-u}\Z$ and $|aL|\le2^{v-s}$. Adding $N$ such terms with common bounds costs at most another $\log N$ bits of absolute accuracy and no further divisibility.}
+{设 $G\in2^q\Z$，$|L|\le2^{-s}$，用标量 $a=2^{-u}m$ 乘误差 $G+L$，其中 $m\in\Z$，$|a|\le2^v$。则 $aG\in2^{q-u}\Z$，且 $|aL|\le2^{v-s}$。将有共同上界的 $N$ 项相加，绝对精度至多再损失 $\log N$ 比特，整除性没有额外损失。}
+
+\Sec{Substitution}{代入}
+\Prop{Exact maps and transitivity}{精确映射与传递性}
+{An exact rational restriction between dyadic tensors implies modular comparison. The modular relation is transitive. Consequently it is well defined on rational tensors by taking nonzero scalar multiples that clear denominators.}
+{二进有理张量之间的精确有理限制蕴含模比较。模比较具有传递性。因此，对有理张量可以先乘非零有理数清除分母，以此定义模比较，且定义与选择无关。}
+\Proof{For an exact restriction take the tensor powers of its maps. Each output coordinate is a sum of at most $2^{an}$ terms, each involving a fixed number $k=|I|$ of map entries and one input entry, of magnitudes at most $2^{an}$ for some constant $a$. Round each map entry to $bn$ binary places. Replacing factors one at a time bounds the total error by
+\[
+ 2^{an} k\,2^{-bn}(2^{an}+1)^k .
+\]
+For sufficiently large fixed $b$ this is at most $2^{-cn}$. No divisible error is needed.
+
+Now take $X\preceq_{\rm M}Y\preceq_{\rm M}Z$. Choose the outer construction for $X$ from $Y$ with rates $\eta/2,c+1$. For this fixed construction all products of map entries have a common denominator dividing $2^{an}$, and the sum of their magnitudes for one output coordinate is at most $2^{an}$, increasing the integer $a$ if necessary. Use the inner construction for $Y$ from $Z$ with rates $\eta/2,c+1+a$. Its two errors after substitution retain rates at least $c+1$. The old and new errors together meet rate $c$. The copy counts multiply. Composing maps takes sums of exponentially many products of bounded length, with common dyadic denominators of at most linearly many bits. Their heights remain $O(n)$. Nonzero rational rescalings in either direction are exact rational restrictions.}
+{对于精确限制，将映射取张量幂。每个输出坐标是至多 $2^{an}$ 项之和，每项含固定个数 $k=|I|$ 的映射系数和一个输入系数，各系数的绝对值都至多为 $2^{an}$，其中 $a$ 是常数。把映射系数舍入到二进制小数点后 $bn$ 位。逐个因子替换，总误差至多为
+\[
+ 2^{an} k\,2^{-bn}(2^{an}+1)^k .
+\]
+固定充分大的 $b$，它就不超过 $2^{-cn}$。这里不需要整除误差。
+
+现在设 $X\preceq_{\rm M}Y\preceq_{\rm M}Z$。先取从 $Y$ 产生 $X$ 的外层构造，参数取 $\eta/2,c+1$。固定这一构造后，适当增大整数 $a$，可使映射系数的各乘积的公分母整除 $2^{an}$，并使每个输出坐标上这些乘积的绝对值之和至多为 $2^{an}$。再取从 $Z$ 产生 $Y$ 的内层构造，参数取 $\eta/2,c+1+a$。代入后，内层的两种误差仍至少保有精度率 $c+1$。新旧误差合并后满足精度率 $c$。副本数相乘。复合映射只对指数多个长度有界的乘积求和，公分母所需的二进制位数至多线性增长，故高度仍为 $O(n)$。乘任意非零有理数及其逆都是精确有理限制。}
+
+\Lem{Even bases}{偶数进制}
+{If the test succeeds with a fixed even radix $D$ in place of $2$ in both error bounds and the map height bounds, retaining $m_n\le2^{\eta n}$, then $X\preceq_{\rm M}Y$ for integral $X,Y$. Here denominators divide $D^{O(n)}$.}
+{若对整数张量 $X,Y$，用某个固定偶数 $D$ 代替两个误差界及映射高度界中的 $2$，分母整除 $D^{O(n)}$，仍保持 $m_n\le2^{\eta n}$，且检验成功，则 $X\preceq_{\rm M}Y$。}
+\Proof{Use rate $c+1$. The multiple of $D^{(c+1)n}$ is divisible by $2^{cn}$. Keep it unchanged. Round the maps as in the preceding proof to add at most $2^{-(c+1)n}$ to the small error.}
+{取精度率 $c+1$。$D^{(c+1)n}$ 的倍数能被 $2^{cn}$ 整除，保留该项不变。像前一证明那样舍入映射，给小误差至多再添 $2^{-(c+1)n}$。}
+
+\Sec{Why cut ranks survive}{为什么割秩仍然有效}
+\Thm{Monotonicity of flattening rank}{展平秩的单调性}
+{If $X\preceq_{\rm M}Y$ then $r_X(A)\le r_Y(A)$ at every nontrivial cut. The target here is arbitrary. See \src{T}{Lemma~5.2}.}
+{若 $X\preceq_{\rm M}Y$，则每个非平凡割都满足 $r_X(A)\le r_Y(A)$。这里允许任意目标。见 \src{T}{引理~5.2}。}
+\Proof{Use integral representatives. Suppose $r=r_X(A)>s=r_Y(A)$. Choose an invertible $r$ by $r$ submatrix $U$ of the first flattening and $\eta>0$ with $2^\eta s<r$. Restrict the comparison to the rows and columns of $U^{\otimes n}$. The resulting integer matrix
+\[
+ M_n=U^{\otimes n}-G'_n=P'_n+L'_n
+\]
+is close to a matrix $P'_n$ of rank at most $k_n=\lfloor 2^{\eta n}s^n\rfloor$. Primes denote the selected submatrices.
+
+Take $c$ larger than both $\log r+1$ and the exponent of two in $\det U$. Entries of $(U^{-1})^{\otimes n}$ have denominators dividing $|\det U|^n$. Thus $(U^{-1})^{\otimes n}M_n$ equals the identity modulo two in the ring of fractions with odd denominators. Its determinant is nonzero. Hence $|\det M_n|\ge1$.
+
+On the kernel of $P'_n$ the norm of the operator $M_n$ is at most $\norm{L'_n}_F\le r^n2^{-cn}$. Therefore all but at most $k_n$ singular values of $M_n$ are at most $2^{-n}$. Indeed, any larger collection of right singular vectors with larger values would have span meeting that kernel nontrivially. All singular values are at most $2^{an}$ for some fixed $a$ by the map height bounds. Consequently
+\[
+ 0\le\log|\det M_n|\le an k_n-n(r^n-k_n),
+\]
+which is negative eventually since $k_n/r^n\to0$.}
+{取整数代表元。反设 $r=r_X(A)>s=r_Y(A)$。在前一个展平矩阵中选可逆 $r$ 阶子矩阵 $U$，再选 $\eta>0$ 使 $2^\eta s<r$。把比较限制到 $U^{\otimes n}$ 所对应的行列。所得整数矩阵
+\[
+ M_n=U^{\otimes n}-G'_n=P'_n+L'_n
+\]
+接近一个秩至多为 $k_n=\lfloor2^{\eta n}s^n\rfloor$ 的矩阵 $P'_n$。撇号表示选出的子矩阵。
+
+取 $c$ 严格大于 $\log r+1$ 和 $\det U$ 中因子二的指数。$(U^{-1})^{\otimes n}$ 的各项分母整除 $|\det U|^n$。因此在奇分母分数环中，$(U^{-1})^{\otimes n}M_n$ 模二等于单位阵。其行列式非零，故 $|\det M_n|\ge1$。
+
+在 $P'_n$ 的核上，算子 $M_n$ 的范数至多为 $\norm{L'_n}_F\le r^n2^{-cn}$。因而 $M_n$ 的奇异值中，至多有 $k_n$ 个超过 $2^{-n}$。否则，较大奇异值对应的右奇异向量张成的空间必与该核有非零交。由映射高度界，存在固定的 $a$，使所有奇异值均至多为 $2^{an}$。所以
+\[
+ 0\le\log|\det M_n|\le an k_n-n(r^n-k_n).
+\]
+由于 $k_n/r^n\to0$，右端最终为负，矛盾。}
+\Pair{In this proof $a$ is chosen after $c$. We never need $a<c$. The exponentially small proportion of exceptional singular values is what makes the determinant argument work.}
+{这里的 $a$ 在 $c$ 之后选定，并不需要 $a<c$。行列式论证的关键是例外奇异值所占比例呈指数衰减。}
+
+\Sec{The modular spectrum}{模谱}
+\Def{Modular spectral point}{模谱点}
+{A modular spectral point is a spectral point on rational tensors that is also monotone for $\preceq_{\rm M}$. The preceding theorem gives examples. The new inequalities cut out a closed subset of the ordinary spectrum.}
+{模谱点是对 $\preceq_{\rm M}$ 也单调的有理张量谱点。前面的定理已经给出若干例子。新添的不等式在普通谱内刻画出一个闭子集。}
+\Thm{Modular comparison criterion}{模比较判别法}
+{On a fixed set of at least two sites, $X\preceq_{\rm M}Y$ holds if and only if $f(X)\le f(Y)$ for every modular spectral point $f$. See \src{T}{Lemmas~5.2--5.3}.}
+{在至少含两点的固定点集上，$X\preceq_{\rm M}Y$ 当且仅当对每个模谱点 $f$ 均有 $f(X)\le f(Y)$。见 \src{T}{引理~5.2--5.3}。}
+\Sketch{One implication is the definition. In the other direction the cited semiring argument checks compatibility with direct sum and product. The general asymptotic spectrum theorem \src{W}{Thm.~3.22} then gives
+\[
+ X^{\otimes j}\preceq_{\rm M}D_I(K_j)\otimes Y^{\otimes j},
+ \qquad \log K_j=o(j).
+\]
+Here is the important final step. For $Y\ne0$ scale it to an integral array whose entries have greatest common divisor one. A Bézout combination of coordinate projections on finitely many direct copies gives the unit by integral maps. Hence a fixed multiple of $Y$ supplies an integral $X$ exactly.
+
+Choose $j$ with $\log K_j<\eta j/3$ and write $n=jt+r$, $0\le r<j$. Test the displayed comparison at power $t$ with copy exponent $\eta j/3$. Including $K_j^t$ costs at most $2^{2\eta jt/3}$ copies. Supply the bounded remainder exactly. Raising the block accuracy rate above $cj$ by a fixed amount pays for the remainder and for both error losses. This converts the conclusion on blocks to the required test for all large $n$.}
+{一个方向就是定义。反向先由所引半环论证验证与直和及张量积的相容性。一般渐近谱定理 \src{W}{定理~3.22} 随即给出
+\[
+ X^{\otimes j}\preceq_{\rm M}D_I(K_j)\otimes Y^{\otimes j},
+ \qquad \log K_j=o(j).
+\]
+关键在于最后一步。若 $Y\ne0$，先把它缩放成各项最大公因数为一的整数数组。利用 Bézout 等式，在有限份直和上对坐标投影作整数线性组合，就能通过整数映射得到单位元。因此固定份数的 $Y$ 足以精确产生整数张量 $X$。
+
+选 $j$ 使 $\log K_j<\eta j/3$，写 $n=jt+r$，$0\le r<j$。对上式在幂次 $t$ 做检验，副本指数率取 $\eta j/3$。计入 $K_j^t$ 后，至多需要 $2^{2\eta jt/3}$ 份。余下有界个因子精确补齐。将分块精度率在 $cj$ 之上再提高一个固定量，就能支付余项和两种误差的损失。这样便把对分块的结论转化为对所有充分大 $n$ 的检验。}
+
+\Sec{Where the geometry enters}{几何从哪里进入}
+\Thm{Existence of modular flats}{模谱中平坦子空间的存在性}
+{For every $k\ge1$ there is a compatible system on the whole of $\R^k$ with binary wire values equal to Euclidean distances, induced on each finite set of positive diameter by a modular spectral point. One can also choose a compatible isometry-invariant homogeneous system on Hilbert spaces. These are deep inputs from \src{T}{Thm.~5.8, Cor.~5.9}.}
+{对每个 $k\ge1$，在整个 $\R^k$ 上都存在一个相容系统，使二元线的值等于欧氏距离，且在每个直径为正的有限集上都来自模谱点。还可在 Hilbert 空间上选取相容、等距不变且齐次的系统。这些深层结果引自 \src{T}{定理~5.8、推论~5.9}。}
+\Pair{It is tempting to invoke Chapter 4 directly. That would give ordinary spectral points, with no guarantee that they preserve the stronger preorder. The dimension induction in the proof deserves a careful reading because the next chapter will use its conclusion.}
+{很容易想到直接调用第 4 章。这样得到的是普通谱点，未必保持更强的预序。下一章将用到这个定理的结论，因此值得仔细辨认原证明中的维数归纳。}
+\Sketch{First, segment insertion and completion extend a two-point test to a modular line. In a complete geodesic modular space the ordinary curvature theorem applies. A compactness argument shows that if a $(k+1)$-flat is absent, even the finite distance table of the unit $(k+1)$-cube stays uniformly away from realization. Indeed a limiting realization of the corners fills a solid cube by metric rigidity, and magnification at the center then gives the entire flat. These steps use \src{T}{Lemmas~5.5--5.6, Prop.~5.7}.
+
+Assume the $k$-flat exists. In that dimension alone the proof of Chapter 7 yields a lower bound for $E$ binary wires joining pairs $-e_i,e_i$. Their total length is $2E$. Under the stated error scales in §7.5, losing a fixed positive fraction of this length is impossible.
+
+The difficult construction in \src{T}{§§9--15} uses the missing cube to shorten internal wires of replicated contractions. It encodes the resulting sums by computations, replaces permutations by shorter routing operations and recovers the original equality tensor by subtraction. In the existing dimension this would produce an approximant of value at most $(2-\delta)E$ for fixed $\delta>0$, with denominator exponent $E^{1+o(1)}$ or less and both precisions at least $4E$. The contradiction gives the next flat. This outline omits the compression and routing proofs.}
+{首先，插入线段上的点并作完备化，可把两点检验扩张为模谱中的直线。在完备测地模谱空间里，普通谱的曲率定理仍适用。由紧致性可知，如果不存在 $(k+1)$ 维平坦子空间，那么即使只要求实现单位 $(k+1)$ 维立方体各顶点的有限距离表，也会有一个一致的正误差下界。因为一旦极限中实现了顶点，就能用度量刚性填满立方体，再以中心为基点放大，得到整个平坦子空间。这几步用到 \src{T}{引理~5.5--5.6、命题~5.7}。
+
+假设已有 $k$ 维平坦子空间。只在这一维数上使用第 7 章的论证，就能为连接若干对 $-e_i,e_i$ 的 $E$ 条二元线给出下界。总长度为 $2E$。在第 7.5 节规定的精度下，不可能节省固定正比例的长度。
+
+\src{T}{§§9--15} 的困难构造利用立方体缺失来缩短重复缩并网络中的内部线。它用计算过程编码相应的和，用较短的路由操作代替置换，再通过相减恢复原来的相等约束张量。这样会在已有的维数中得到代价至多为 $(2-\delta)E$ 的逼近，其中 $\delta>0$ 固定，分母指数至多为 $E^{1+o(1)}$，两种精度均至少为 $4E$。矛盾就给出了高一维的平坦子空间。这里省略了压缩和路由的证明。}
+\Pair{The order of dependence is crucial. The estimate in dimension $k$ assumes a modular flat only in dimension $k$. It is then used to produce dimension $k+1$. For the first step from one to two dimensions the matrix estimate of Chapter 5 already suffices for the lower bound.}
+{依赖关系的次序至关重要。$k$ 维估计只假设已有 $k$ 维模谱平坦子空间，再用它推出 $k+1$ 维的存在性。从一维到二维的第一步，用第 5 章的矩阵估计就足以得到所需下界。}
+
+\Sec{Exercises}{练习}
+\Prob{The scalar $3$ has inverse $1/3$ in $\Q$. Construct dyadic maps that recover $1$ from $3^n$ to error $2^{-cn}$ at height $O_c(n)$.}
+{标量 $3$ 在 $\Q$ 中有逆元 $1/3$。构造高度为 $O_c(n)$ 的二进有理映射，从 $3^n$ 恢复 $1$，误差不超过 $2^{-cn}$。}
+\Prob{An output is a sum of at most $2^{5n}$ multiples of errors. Each multiplier has denominator dividing $2^{3n}$ and magnitude at most $2^{4n}$. What inner precision rate suffices to retain $cn$ bits of each kind?}
+{输出至多为 $2^{5n}$ 个误差倍数之和。各乘子的分母整除 $2^{3n}$，绝对值至多为 $2^{4n}$。要保住两类精度各 $cn$ 比特，内层精度率取多少足够？}
+\Prob{Classify modular comparison on two sites over $\Q$. Do tensor powers need to be computed to decide it?}
+{刻画 $\Q$ 上两点情形的模比较。判定时需要计算张量幂吗？}
+\Prob{In the proof for cut ranks, why is it essential to work with the integer matrix $M_n$ instead of directly estimating a determinant of $P'_n$?}
+{在割秩证明中，为何要使用整数矩阵 $M_n$，而不直接估计 $P'_n$ 的行列式？}

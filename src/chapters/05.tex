@@ -1,0 +1,67 @@
+\Chap{Two errors and one determinant}
+\Pair{The integer $2^{100}$ is large in ordinary magnitude and divisible by a high power of two. The rational number $2^{-100}$ has the opposite properties. An approximation may incur both errors in the very same entry. Taking a norm of their sum loses the divisibility. Reducing the sum modulo a power of two need not even make sense with the denominators present. A determinant gives a quantity we can estimate twice.}
+
+\Sec{Size and divisibility}
+\Def{A dyadic approximation}{A dyadic rational is $m/2^b$ with $m\in\Z$, $b\ge0$ an integer. In fixed coordinate bases consider
+\[
+ Y=Z+G+L,\qquad Z\in 2^{-b}\Z,\quad G\in 2^q\Z
+ \quad\text{entrywise},\qquad q\in\Z_{\ge1}.
+\]
+The divisible error $G$ has no magnitude bound. For the small error $L$ use $\epsilon=\norm L_F/\norm Y_F$, with $\norm T_F^2=\sum_i|T_i|^2$. The target $Y$ is a nonzero product of shared labels, so its entries are zeros and ones.}
+\Pair{Here $L$ automatically lies on the same grid as $Z$. An arbitrary change of basis can destroy this information. Also, $2^q\Z$ is an additive subgroup of $\Q$. We ask for membership in this subgroup, even though $2$ is invertible in the ring of dyadic rationals.}
+\Ex{A tempting but invalid shortcut}{For $Y=I_2$ put $M=2^q$ and
+\[
+ Z=\begin{pmatrix}1&M^{-1}\\M&1\end{pmatrix},\quad
+ G=\begin{pmatrix}0&0\\-M&0\end{pmatrix},\quad
+ L=\begin{pmatrix}0&-M^{-1}\\0&0\end{pmatrix}.
+\]
+Then $\rk Z=1$, $\epsilon=1/(\sqrt2 M)$ and $b=q$. Arbitrarily good agreement in both senses need not preserve full rank when the denominator keeps pace with the modulus.}
+
+\Sec{Two elementary inequalities}
+\Lem{A kernel costs norm}{If $B=I_r-E$ has rank $s$, then $r-s\le\norm E_F^2$.}
+\Proof{Choose an orthonormal basis $(u_j)$ beginning with a basis of $\ker B$. For its first $r-s$ members $Eu_j=u_j$. Sum $\norm{Eu_j}_2^2$ over the whole basis to obtain $\Tr(E^*E)=\norm E_F^2$.}
+\Lem{A determinant costs norm}{For any complex $s$ by $s$ matrix $C$ with $s\ge1$,
+\[
+ |\det C|\le\bigl(\norm C_F/\sqrt{s}\bigr)^s .
+\]}
+\Proof{The eigenvalues of $C^*C$ are the squared singular values $\sigma_i^2\ge0$. Their sum is $\norm C_F^2$ and their product is $|\det C|^2$. Apply the arithmetic-geometric mean inequality and take square roots.}
+\Pair{The first estimate controls how large a nonzero minor we can find. The second controls how large its determinant can be. Neither estimates the divisible error itself.}
+
+\Sec{A stable rank inequality}
+\Thm{Rank with two errors}{Use the decomposition in §5.1 with $0\le\epsilon<1$. At a fixed nontrivial cut write $r=r_Y(A)$ and $R=r_Z(A)$, calculated over $\R$ or $\C$. Then
+\[
+ R\ \ge\ (1-\epsilon^2)r\,
+ \frac{q-\log\bigl(1+\epsilon/\sqrt{1-\epsilon^2}\bigr)}{q+b}.
+\]
+This is \src{T}{Thm.~2.1}.}
+\Proof{Let $m$ be the number of identity blocks in Chapter 2. Their squared norms sum to $mr=\norm Y_F^2$. By averaging, on one block $\norm{L_0}_F^2\le\epsilon^2 r$. Put
+\[
+ B=Z_0+G_0=I_r-L_0,\qquad s=\rk B\ge(1-\epsilon^2)r>0 .
+\]
+If $R>s$ the claim follows at once. Otherwise choose an invertible $s$ by $s$ submatrix $C$ of $B$. In its row expansion into $Z_0$ and $G_0$, a term using $j>R$ rows from $Z_0$ vanishes by dependence. Every term that remains lies in
+\[
+ 2^{q(s-j)-bj}\Z\ \subseteq\ 2^{qs-(q+b)R}\Z .
+\]
+Cancellation may give zero or a larger multiple. Our minor is nonzero. Thus $|\det C|\ge2^{qs-(q+b)R}$.
+
+The part of $I_r$ inside the chosen submatrix contains at most $s$ ones. Hence $\norm C_F\le\sqrt s+\epsilon\sqrt r$. The determinant lemma gives
+\[
+ qs-(q+b)R\le\log|\det C|\le s\log(1+\epsilon\sqrt{r/s}).
+\]
+Rearrange and use $\sqrt{r/s}\le(1-\epsilon^2)^{-1/2}$. If the resulting bracket is positive, replace $s$ outside it by its lower bound. Otherwise use $R\ge0$.}
+
+\Cor{Two limiting cases}{If $b=\epsilon=0$, every cut retains at least its target rank. For a sequence with $\epsilon\to0$ and $b/q\to0$, the lower bound is $(1-o(1))r$, uniformly in the cut, even for fixed $q\ge1$.}
+\Proof{Divide numerator and denominator of the fraction by $q$. The logarithmic correction tends to zero uniformly because $1/q\le1$. If $q$ is fixed, the nonnegative integers $b$ must eventually vanish.}
+\Ex{A numerical reading}{For $r=1024$, $q=16$, $b=1$, $\epsilon=0.02$, the bound exceeds $961.6$ and forces $R\ge962$. The large divisible term may have rank $1024$. The proof works because every row it contributes to the determinant brings sixteen powers of two.}
+
+\Sec{Why the denominator matters}
+\Prop{A rank-one near miss}{For $r\ge2$ and $M=2^q$ put $Z_{ij}=M^{i-j}$ for $1\le i,j\le r$. There is a decomposition of $I_r$ as above with $\rk Z=1$, $b=q(r-1)$ and $\epsilon^2\le1/(M^2-1)$.}
+\Proof{The entries factor as $M^i M^{-j}$. Cancel the strict lower triangle by $G$ and the strict upper triangle by $L$. The top right entry requires all $q(r-1)$ denominator bits. Summing squares a diagonal at a time gives
+$\norm L_F^2=\sum_{h=1}^{r-1}(r-h)M^{-2h}\le r/(M^2-1)$.}
+\Pair{For fixed $r$ and $q\to\infty$ the theorem now gives a lower bound tending to one. Its denominator penalty has the right scale. The next challenge is to pass from individual cuts to a bound compatible with sums.}
+
+\Sec{Exercises}
+\Prob{For an integer matrix $Z\equiv I_r\bmod 2$, prove full rank over $\Q$ without the theorem. What if $2$ is replaced by $6$?}
+\Prob{When $G=0$, show that $R\ge(1-\epsilon^2)r$ needs no denominator assumption. Give a case of equality.}
+\Prob{For the rank-one construction take $r=2^m$ and $q=m^2$. Compute $\log(2+b)$ to leading order. Compare with the number of target bits.}
+\Prob{If the theorem gives $r_Z(A)\ge c\,r_Y(A)$ at all cuts with $0<c\le1$, show $J(Z)\ge w(Y)+w(I)\log c$, where $I$ is the set of positions. Why does this still leave the sum problem open?}

@@ -1,0 +1,31 @@
+\clearpage
+\pdfbookmark[0]{A first calculation 开篇算例}{calculation}
+\begingroup\linespread{1.005}\selectfont
+\chapter*{A first calculation\\[-1pt]{\large\sffamily\color{sea}开篇算例}}
+\Pair{Let $U,V$ be arbitrary two-by-two integer matrices. Write
+\[
+ A_+=32(U+\sqrt2\,V),\qquad A_-=32(U-\sqrt2\,V).
+\]
+Can $A_+$ approximate the identity while $A_-$ approximates a matrix $R$ of rank at most one with entries in $\tfrac14\Z$? Measure error by the Frobenius norm, the square root of the sum of the squares of the entries.}
+{任取两个二阶整数矩阵 $U,V$，记
+\[
+ A_+=32(U+\sqrt2\,V),\qquad A_-=32(U-\sqrt2\,V).
+\]
+能否让 $A_+$ 逼近单位阵，同时让 $A_-$ 逼近各项属于 $\tfrac14\Z$、秩至多为一的矩阵 $R$？用 Frobenius 范数衡量误差，即矩阵各项平方和的平方根。}
+\Pair{\textbf{Claim.} The two errors cannot have sum at most $1/3$. In other words,
+\[
+ \norm{I_2-A_+}_F+\norm{A_--R}_F>1/3 .
+\]}
+{\textbf{断言。} 两项误差之和不可能小于或等于 $1/3$，即
+\[
+ \norm{I_2-A_+}_F+\norm{A_--R}_F>1/3 .
+\]}
+\Proof{Suppose otherwise. Put $G=A_++A_-=64U$ and $M=G-R$. Then $\norm{I_2-M}_F\le1/3$ by the triangle inequality. Each column of $M$ has length at most $4/3$. Hence $|\det M|\le16/9$ by the area formula. Also $M$ is invertible, since $Mx=0$ for a unit vector would give $1=\norm{(I_2-M)x}_2\le1/3$.
+
+Expand $\det(G-R)$ in its two rows. The term using two rows of $R$ vanishes. Every other term is a multiple of $64/4=16$. Thus $|\det M|\ge16$, a contradiction.}
+{反设误差之和至多为 $1/3$。令 $G=A_++A_-=64U$，$M=G-R$。由三角不等式有 $\norm{I_2-M}_F\le1/3$。$M$ 的每列长度至多为 $4/3$，故由面积公式有 $|\det M|\le16/9$。而且 $M$ 可逆，否则若单位向量 $x$ 满足 $Mx=0$，便有 $1=\norm{(I_2-M)x}_2\le1/3$。
+
+把 $\det(G-R)$ 按两行展开。两行都取自 $R$ 的项为零。其余各项都是 $64/4=16$ 的倍数。因此 $|\det M|\ge16$，矛盾。}
+\Pair{The sum $A_++A_-$ is a field trace. It removes $\sqrt2$ and produces divisibility. Rank forces that divisibility to survive in a determinant. For many sites we must find a replacement for the last step.}
+{和 $A_++A_-$ 是一个域迹。它消去了 $\sqrt2$，产生了整除性。秩的限制使这种整除性传到了行列式上。对于许多个点，我们要为最后这一步寻找替代方法。}
+\endgroup

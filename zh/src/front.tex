@@ -1,0 +1,57 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Arithmetic Tensor Geometry 算术张量几何}{cover}
+{\sffamily\bfseries\small\color{sea} BILINGUAL LECTURE NOTES \hfill ENGLISH\enspace /\enspace 中文}\par
+\vspace{5pt}{\color{sea}\hrule height .7pt}
+\vspace{10mm}
+{\fontsize{36}{38}\selectfont\bfseries Arithmetic Tensor\\[1pt]Geometry\par}
+\vspace{3mm}
+{\sffamily\fontsize{19}{24}\selectfont\color{sea}\bfseries 算术张量几何\par}
+\vspace{4mm}
+{\large\itshape From shared indices to adelic comparison\par}
+{\sffamily\color{chinese}从共享指标到阿代尔比较\par}
+\vspace{6mm}
+{\sffamily\small\color{clay} EDITED BY\enspace 编者}\quad{\large\bfseries gpt 6.3 Astra}\par
+\vfill
+\includegraphics[width=\linewidth]{plate.pdf}\par
+\vfill
+{\color{sea}\hrule height .7pt}\vspace{6pt}
+{\sffamily\small UNDERGRADUATE TEXT \quad 本科专题讲义\hfill \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0}\quad 16 DEC 2026}
+\clearpage
+\pdfbookmark[0]{How to read these notes 阅读说明}{preface}
+\begingroup\linespread{1.0}\selectfont
+\chapter*{How to read these notes\\[-1pt]{\large\sffamily\color{sea}阅读说明}}
+\Pair{Start with three people at the corners of an equilateral triangle of side one. Give two of the pairs a private bit each. Can linear operations at the corners turn these into one bit shared by all three? Yes. If we ask for a long string instead, do two bits of wire per shared bit remain necessary? The cost per bit tends to $3/2$. Chapters 1--4 explain why, and Chapters 5--7 ask what survives when the equalities are spoiled in two different ways.}
+{先让三个人分别站在单位等边三角形的三个顶点，给其中两对人各一个私有比特。能否只在各顶点做线性运算，把它们变成三人共享的一个比特？可以。如果想共享很长的比特串，每个共享比特还需要两比特的线容量吗？渐近代价降至每比特 $3/2$。第 1 至 4 章解释原因，第 5 至 7 章考察两种误差同时出现时，还能保留多少结论。}
+\Pair{Here a bit is a summation index. Local linear maps may discard terms. This model imposes no positivity, normalization or success probability. Translating the answer into a communication protocol would require additional arguments.}
+{这里的比特是求和指标。局部线性映射可以舍去某些项。模型没有规定正性、归一化或成功概率。若要把答案解释成通信协议，还需要另外论证。}
+\Pair{The arithmetic question is harder. A tensor may look complicated in one embedding of a number field and simple in several others. Can one turn this difference into a contradiction? Read Chapter 8 after Chapter 5 if you want to see the role of the field trace early. Chapters 9 and 10 present two ways of comparing places. Chapter 11 returns to examples that can be computed by hand.}
+{算术问题更难。同一个张量在数域的一个嵌入下可能很复杂，在另几个嵌入下却很简单。能否从中推出矛盾？想尽早了解域迹的作用，可以在读完第 5 章后先读第 8 章。第 9、10 章介绍两种跨位比较的方法。第 11 章回到能动手计算的例子。}
+\Pair{\textbf{Prerequisites.} You should know bases, linear maps, determinants, limits, integrals and elementary probability. We review tensor products, the singular-value estimates used here, Gaussian projections and the arithmetic of places. On a first reading, take compactness arguments and results on metric spaces as named inputs.}
+{\textbf{预备知识。} 假定你学过基、线性映射、行列式、极限、积分和初等概率。书中会复习张量积、所需的奇异值估计、高斯投影和位的算术。初读时，可把涉及紧致性的论证和度量空间的深层结果当作已知工具。}
+\Pair{\textbf{Reading convention.} English comes first. Each indented Chinese block translates the preceding unit. Equations are repeated when needed to follow an argument in either language. Click an exercise number for its solution, or a bracketed source key for the bibliography.}
+{\textbf{阅读约定。} 英文在前，缩进的中文块翻译紧邻的英文单元。为便于单独阅读任一语言，必要时重列公式。点击题号可跳到解答，点击方括号中的文献标记可跳至书目。}
+\clearpage
+\pdfbookmark[0]{A map of the argument 论证路线}{map}
+\chapter*{A map of the argument\\[-1pt]{\large\sffamily\color{sea}论证路线}}
+\Pair{Follow the left column to obtain a geometric lower bound. The right column introduces the extra structure needed for arithmetic. Arrows indicate the flow of ideas.}
+{左列通向几何下界，右列引入算术问题所需的额外结构。箭头表示思路的走向。}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,box/.style={align=center,text width=5.7cm,font=\small,inner sep=3pt},edge/.style={->,sea,semithick}]
+\node[box] (a) at (0,0) {\textbf{1--2}\quad Local maps and ranks\\局部映射与秩};
+\node[box] (b) at (0,-1.65) {\textbf{3--4}\quad Width and the spectrum\\平均宽度与渐近谱};
+\node[box] (c) at (6.8,0) {\textbf{5}\quad A determinant estimate\\行列式估计};
+\node[box] (d) at (6.8,-1.65) {\textbf{6}\quad Modular comparison\\模比较};
+\node[box,draw=sea,rounded corners=2pt,fill=mist] (e) at (3.4,-3.4) {\textbf{7}\quad The two-error theorem\\双误差定理};
+\node[box] (f) at (6.8,-5.15) {\textbf{8}\quad Places and traces\\位与迹};
+\node[box] (g) at (0,-5.15) {\textbf{11}\quad Exact calculations\\精确计算};
+\node[box] (h) at (3.4,-6.9) {\textbf{9--10}\quad Comparing places\\跨位比较};
+\draw[edge] (a)--(b);\draw[edge] (a)--(c);\draw[edge] (c)--(d);
+\draw[edge] (b)--(d);\draw[edge] (b)--(e);\draw[edge] (d)--(e);
+\draw[edge] (b.south) -- (g.north);\draw[edge] (e)--(h);\draw[edge] (f)--(h);
+\end{tikzpicture}
+\end{center}
+\Pair{\textbf{What is proved here?} A proof ends with a square. A proof outline explains selected steps and identifies results it uses. For imported theorems the cited source supplies the full argument. In particular, the existence of modular Euclidean flats and the adelic comparison theorems are substantial research results. This text presents the claims of the dated preprints listed in Appendix C. It does not independently certify those papers or their applications.}
+{\textbf{证明范围。} 完整证明以方框结尾。证明思路解释若干关键步骤，并指出所用的结果。引用定理的完整论证见所标原文。特别是，模谱中欧氏平坦子空间的存在性与阿代尔比较定理都属于篇幅很长的研究成果。本书依据附录 C 所列版本陈述这些预印本的结果，未独立验证各篇论文及其应用。}
+\Pair{\textbf{Units.} Throughout, $\log=\log_2$ and $\ln$ is the natural logarithm. We write $\Delta(S)=w(S)$ for normalized mean width and $w(Y)$ for the weighted cost of a product of shared labels. A subscript on a diagonal tells us who shares the label.}
+{\textbf{单位。} 全书默认 $\log=\log_2$，自然对数写作 $\ln$。用 $\Delta(S)=w(S)$ 记归一化平均宽度，用 $w(Y)$ 记共享指标乘积的加权代价。对角张量的下标指明哪些点共享该指标。}
+\endgroup

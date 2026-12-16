@@ -1,0 +1,348 @@
+\Chap{Adelic comparison}{阿代尔比较}
+
+\Pair{A prime may divide the determinant of a matrix without dividing any entry. How can we measure the loss of information at that prime when the array has no preferred matrix shape? The answer will depend on where we put its legs. We shall first learn to compute a local value, then see what ties the different places together.}
+{一个素数可能整除矩阵的行列式，却不整除任何矩阵元。如果一个数组没有天然的矩阵形状，怎样衡量它在这个素数处损失了多少信息？答案取决于各条腿放在何处。我们先学习计算局部值，再看不同的位如何相互制约。}
+
+\Pair{The word \emph{adelic} signals that we work at all the completions of a number field together. An adele is a tuple $(a_v)_v$ with $a_v\in K_v$ and $a_v\in\mathcal O_{K_v}$ at all but finitely many finite places. A number in $K$ gives such a tuple by its images. Here we need only the local norms, the degree weights and the product formula of Chapter 8.}
+{\emph{阿代尔}一词表示把数域的各个完备化放在一起考虑。一个阿代尔是一个元组 $(a_v)_v$，其中 $a_v\in K_v$，且除有限多个有限处以外都有 $a_v\in\mathcal O_{K_v}$。数域 $K$ 中的一个数在各处的像就组成这样的元组。本章只需要第 8 章的局部范数、次数权重与乘积公式。}
+
+\Sec{Local rules}{局部规则}
+
+\Pair{All legs in this chapter are placed in the Euclidean plane $\R^2$. We keep logarithms to base two. Both \src{A}{§A1} and \src{S}{§1} use natural logarithms. Divide their functionals and logarithmic heights by $\ln 2$, leaving lengths and the positive parameter $\lambda$ unchanged. Write $S$ for a finite nonempty set of sites containing all the legs, and $w(S)$ for the width of Chapter~3.}
+{本章所有腿都放在欧氏平面 $\R^2$ 内。仍以 $2$ 为对数的底。\src{A}{§A1} 和 \src{S}{§1} 均用自然对数。将原文中的泛函值和对数高度除以 $\ln 2$ 即可换算，长度与正参数 $\lambda$ 均保持不变。用 $S$ 表示包含所有腿所在位置的非空有限点集，用 $w(S)$ 表示第 3 章的宽度。}
+
+\Def{The direct sum formula}{直和公式}
+{For $b>0$ set
+\[
+ B_b(a_1,\ldots,a_r)=b\log\Big(\sum_j 2^{a_j/b}\Big),
+ \qquad B_0(a_1,\ldots,a_r)=\max_j a_j .
+\]
+Use $2^{-\infty}=0$ and $\log 0=-\infty$. A functional $V$ has direct sum parameter $b$ on $S$ if $V(\bigoplus_S T_j)=B_b((V(T_j))_j)$. The subscript $S$ specifies all sites at which the blocks must be disjoint.}
+{对于 $b>0$ 定义
+\[
+ B_b(a_1,\ldots,a_r)=b\log\Big(\sum_j 2^{a_j/b}\Big),
+ \qquad B_0(a_1,\ldots,a_r)=\max_j a_j .
+\]
+约定 $2^{-\infty}=0$，$\log 0=-\infty$。若 $V(\bigoplus_S T_j)=B_b((V(T_j))_j)$，就称泛函 $V$ 在 $S$ 上的直和参数为 $b$。下标 $S$ 指明在哪些点上各块都必须互不相交。}
+
+\Def{Geometric and local values}{几何值与局部值}
+{Our functionals are finite off zero, take $-\infty$ at zero and add under grouped tensor product. The geometric value $H$ vanishes on nonzero scalars, is nonincreasing under restrictions, and scales linearly under positive dilation of all positions. Its direct sum parameter is $w(S)$.
+
+At a place $v$, the value $P_{v,\lambda}$ assigns $\lambda\log|c|_v$ to a scalar $c$. A map of operator norm at most one at a single site cannot increase this value. We use the maximum norm at finite places and the Euclidean norm at infinity. The direct sum parameter is $w(S)$ at a finite place and $w(S)+\lambda/2$ at infinity.}
+{以下泛函在非零张量上取有限值，在零张量上取 $-\infty$，对逐点合并的张量积满足可加性。几何值 $H$ 在非零标量上取零，经过限制不会增大，且所有位置按正比例伸缩时它也按同一比例伸缩。它的直和参数为 $w(S)$。
+
+在位 $v$ 上，局部值 $P_{v,\lambda}$ 赋予标量 $c$ 以数值 $\lambda\log|c|_v$。单个点上算子范数不超过一的映射不会使此值增大。有限处用最大范数，无穷处用欧氏范数。有限处的直和参数是 $w(S)$，无穷处则是 $w(S)+\lambda/2$。}
+
+\Pair{At a finite place the operator norm of a matrix is the largest absolute value of its entries. The ultrametric inequality gives one direction and a coordinate vector gives the other. Thus a change of basis preserves the local value if both the matrix and its inverse are integral there. At infinity unitary changes preserve it. In contrast, $H$ is unchanged by every invertible local change of basis over its field.}
+{在有限处，矩阵的算子范数等于矩阵元绝对值的最大值。超度量不等式给出上界，取坐标向量便得到反向不等式。因此若换基矩阵及其逆在该处都整，则换基保持局部值。无穷处的酉变换保持局部值。几何值 $H$ 则在其定义域上任意逐点可逆换基下保持不变。}
+
+\Pair{For $w(S)>0$, the map $T\mapsto 2^{H(T)/w(S)}$ on $S$ is a spectral point of Chapter~4. The direct sum formula gives its additivity. In this chapter $H$ denotes a single geometric functional. Taking a supremum over different choices could destroy additivity on tensor products.}
+{当 $w(S)>0$ 时，$S$ 上的映射 $T\mapsto 2^{H(T)/w(S)}$ 就是第 4 章的谱点，直和公式给出它的可加性。本章的 $H$ 代表单个几何泛函。若对不同的选择取上确界，则可能失去对张量积的可加性。}
+
+\Ex{One point and many points}{一点与多点}
+{For $D_S(q)=\sum_{j=1}^q\bigotimes_{x\in S}e_j$, the direct sum of $q$ units, the three values are
+\[
+ H=w(S)\log q,\qquad P_{v,\lambda}=
+ \begin{cases}H&v\nmid\infty,\\ H+\lambda\log\sqrt q&v\mid\infty.\end{cases}
+\]
+The second term at infinity is already forced on a singleton. A unitary matrix sends the all-ones vector to $\sqrt q\,e_1$. In fact at one site, the value of any vector $z\ne0$ is $\lambda\log\norm{z}_v$ by the direct sum rule applied to its coordinates.}
+{共享指标 $D_S(q)=\sum_{j=1}^q\bigotimes_{x\in S}e_j$ 是 $q$ 个单位的直和，三种值分别为
+\[
+ H=w(S)\log q,\qquad P_{v,\lambda}=
+ \begin{cases}H&v\nmid\infty,\\ H+\lambda\log\sqrt q&v\mid\infty.\end{cases}
+\]
+单点的情形已经决定了无穷处的第二项，因为酉矩阵可将全一向量映到 $\sqrt q\,e_1$。事实上，在一个点上对坐标应用直和公式就得到任意非零向量 $z$ 的局部值 $\lambda\log\norm{z}_v$。}
+
+\Lem{Moving a leg at a finite place}{在有限处移动一条腿}
+{Let $V$ denote $H$ or a finite-place functional. Moving a single leg of dimension $q$ through distance $d$ changes $V$ on a nonzero tensor by at most $d\log q$ in absolute value.}
+{设 $V$ 为几何泛函 $H$ 或有限处的局部泛函。将非零张量的一条 $q$ 维腿移动距离 $d$，$V$ 的改变量的绝对值至多为 $d\log q$。}
+\Proof{Multiply by a $q$-wire joining the two sites. At the old site apply $e_i\otimes e_j\mapsto\delta_{ij}$ to the original leg and the near end. Its entries are integral, and the far end now carries the original index. The wire costs $d\log q$. Reverse the move to get the opposite inequality. The same argument at infinity would pay an extra $\lambda\log\sqrt q$ for the wire and the contraction there has norm $\sqrt q$.}
+{乘上一条连接两点的 $q$ 值线。在旧位置对原来的腿和线近端施行 $e_i\otimes e_j\mapsto\delta_{ij}$。这个映射的矩阵元全都整，而远端此时带有原来的指标。线的代价为 $d\log q$。将移动反向执行即得另一侧的不等式。在无穷处照搬此论证，线本身就会多花 $\lambda\log\sqrt q$，且缩并映射的范数为 $\sqrt q$。}
+
+\Sec{The product inequality}{乘积不等式}
+
+\Pair{Fix a totally imaginary number field $K$ (one with no real embedding), adjoining $i$ if necessary. Put $n_v=[K_v:\Q_{v_0}]/[K:\Q]$ for $v$ above $v_0$, and normalize $|p|_v=p^{-1}$ above $p$. On a coefficient array $T$, let $F_v$ be the maximum of the entry norms at finite places and the Frobenius norm at infinity. Then
+\[
+ h(T)=\sum_v n_v\log F_v(T)\ge0\qquad(T\ne0)
+\]
+by the product formula applied to any nonzero coordinate. Only finitely many summands are nonzero.}
+{固定一个全虚数域 $K$，即没有实嵌入的数域，必要时可先添加 $i$。当 $v$ 位于 $v_0$ 之上，令 $n_v=[K_v:\Q_{v_0}]/[K:\Q]$，并在 $p$ 上方归一化为 $|p|_v=p^{-1}$。对系数数组 $T$，有限处的 $F_v$ 取各项绝对值的最大值，无穷处取 Frobenius 范数。对任意一个非零坐标应用乘积公式便得到
+\[
+ h(T)=\sum_v n_v\log F_v(T)\ge0\qquad(T\ne0).
+\]
+这时仅有有限个和项非零。}
+
+\Thm{Adelic comparison over a number field}{数域上的阿代尔比较}
+{There exists a geometric $H$ over $K$ such that, for each $\lambda>0$, there are probability laws on local functionals $P_v=P_{v,\lambda}$ over $K_v$ satisfying, for every nonzero placed $T$ over $K$,
+\[
+ P_v(T)\le H(T)+\lambda\log F_v(T),\qquad
+ \sum_v n_v\big(\E P_v(T)-H(T)\big)\ge0.
+\]
+The first inequality holds throughout the support at each place. The series converges. For these choices the movement bound above holds also at infinity. This is the product comparison in \src{A}{Thm.~A.1}, used here without a full proof.}
+{在 $K$ 上存在几何泛函 $H$，使得对任意 $\lambda>0$，可在各个 $K_v$ 上选取局部泛函 $P_v=P_{v,\lambda}$ 的概率分布，使得每个定义在 $K$ 上的非零带位置张量 $T$ 都满足
+\[
+ P_v(T)\le H(T)+\lambda\log F_v(T),\qquad
+ \sum_v n_v\big(\E P_v(T)-H(T)\big)\ge0.
+\]
+第一个不等式在各处分布的整个支集上成立，级数收敛。对这些选择，无穷处也满足上文移动一条腿的界。这是 \src{A}{定理 A.1} 中的乘积比较，此处引用，不给出完整证明。}
+
+\Pair{The expectation averages the choice of a functional, with $T$ held fixed. No random tensor is involved. Keep the subtraction inside the sum. A positive constant $H(T)$ summed over the places with weights $n_v$ would diverge, since each rational prime carries total weight one.}
+{取期望时固定 $T$，对泛函的选取求平均。这里没有随机张量。相减必须在求和号内完成。若 $H(T)$ 是正常数，单独把它按 $n_v$ 对所有位加权求和就会发散，因为每个有理素数上方的总权重都是一。}
+
+\Cor{Two ways to measure the deficit}{两种差额}
+{The gap $G_v=H(T)+\lambda\log F_v(T)-P_v(T)$ is nonnegative and $\sum_v n_v\E G_v\le\lambda h(T)$. If all entries are algebraic integers, the finite losses $L_v=H(T)-P_v(T)$ are also nonnegative and
+\[
+ \sum_{v\nmid\infty} n_v\E L_v
+ \le \lambda h_\infty(T),\qquad
+ h_\infty(T)=\frac{\sum_{\sigma:K\hookrightarrow\C}\log\norm{\sigma T}_{\rm F}}{[K:\Q]} .
+\]}
+{差额 $G_v=H(T)+\lambda\log F_v(T)-P_v(T)$ 非负，且 $\sum_v n_v\E G_v\le\lambda h(T)$。若各项均为代数整数，有限处的损失 $L_v=H(T)-P_v(T)$ 也非负，且
+\[
+ \sum_{v\nmid\infty} n_v\E L_v
+ \le \lambda h_\infty(T),\qquad
+ h_\infty(T)=\frac{\sum_{\sigma:K\hookrightarrow\C}\log\norm{\sigma T}_{\rm F}}{[K:\Q]} .
+\]}
+\Proof{Sum the gaps and use the second inequality of the theorem. For the loss bound, integrality gives $F_v(T)\le1$ at finite places. Transfer the finite terms of the second inequality to the other side and use the first inequality at infinity. Conjugate embeddings give equal Frobenius norms.}
+{将差额求和并使用定理的第二个不等式。要估计损失，先由整性得到有限处 $F_v(T)\le1$。把第二个不等式的有限处各项移到另一边，在无穷处使用第一个不等式。一对共轭嵌入给出相等的 Frobenius 范数。}
+
+\Ex{A scalar and a triangle}{标量与三角形}
+{For the scalar $12$ every gap is zero. Its finite losses above $2$ and $3$ are $2\lambda$ and $\lambda\log 3$, so the weighted total is $\lambda\log 12$. Now take an equilateral triangle of side one and
+\[
+ T=2e_1^{\otimes3}+3e_2^{\otimes3}+6e_3^{\otimes3},
+ \qquad \lambda=w(S)=3/2 .
+\]
+Here $H=(3/2)\log 3$. The three blocks contribute $|2|_v,|3|_v,|6|_v$ inside the local logarithm at finite places. Their sum equals $2$ above $2$, $5/3$ above $3$, and $3$ elsewhere. Thus
+\[
+ \sum_{v\nmid\infty}n_v\E L_v
+ =\tfrac32\log(27/10)<\tfrac32\log 7
+ =\lambda h_\infty(T).
+\]
+There is no common prime divisor of all three coefficients, yet two primes contribute.}
+{对标量 $12$，每一处的差额均为零。在 $2$ 与 $3$ 上方的有限处，损失分别为 $2\lambda$ 与 $\lambda\log 3$，加权总数为 $\lambda\log 12$。再取边长为一的正三角形，令
+\[
+ T=2e_1^{\otimes3}+3e_2^{\otimes3}+6e_3^{\otimes3},
+ \qquad \lambda=w(S)=3/2 .
+\]
+此时 $H=(3/2)\log 3$。有限处局部值的对数内有三项 $|2|_v,|3|_v,|6|_v$。在 $2$ 上方它们的和是 $2$，在 $3$ 上方是 $5/3$，其余有限处是 $3$。所以
+\[
+ \sum_{v\nmid\infty}n_v\E L_v
+ =\tfrac32\log(27/10)<\tfrac32\log 7
+ =\lambda h_\infty(T).
+\]
+三个系数没有公共素因子，却有两个素数贡献了损失。}
+
+\Ex{A split prime}{分裂素数}
+{In $K=\Q(i)$ one has $5=(2+i)(2-i)$. The two factors give distinct places over $5$, each with completion $\Q_5$ and weight $1/2$. For $c=2+i$ the absolute values at those places are $1/5$ and $1$. Sampling a place with its degree weight gives expected loss $(\lambda/2)\log5$. This is precisely $\lambda\log|2+i|$ at infinity.}
+{在 $K=\Q(i)$ 中有 $5=(2+i)(2-i)$。这两个因子给出 $5$ 上方两个不同的位，其完备化均为 $\Q_5$，权重各为 $1/2$。标量 $c=2+i$ 在这两处的绝对值分别为 $1/5$ 和 $1$。按局部次数对应的权重随机选一个位，损失的期望为 $(\lambda/2)\log5$。这恰好等于无穷处的 $\lambda\log|2+i|$。}
+
+\Sec{Why a product bound survives}{乘积界为何能保留}
+
+\Pair{The entrywise product formula works for a single global coordinate. The difficulty is that an efficient decomposition at one place may have little to do with a decomposition at another. Here is the deep input that allows the decompositions to vary.}
+{逐坐标应用乘积公式时，所使用的是同一个全局坐标。困难在于，在一处很有效的分解，可能与另一处的分解毫无关系。以下是容许各处分解不同的关键深层结果。}
+
+\Lem{The height estimate of \src{A}{Lem.~A.6}}{\src{A}{引理 A.6} 的高度估计}
+{Use the specific $H$ constructed in \src{A}{Lem.~A.5}. Fix $T\ne0$ over $K$ and a finite $\Sigma$ containing all infinite places, those over $2$, and those where $T$ is nonintegral. If $\delta>0$ and $\sum_{v\in\Sigma}n_v a_v<0$, then for all sufficiently large $m$ there cannot be decompositions over $K$ at every $v\in\Sigma$ with
+\[
+ T^{\otimes m}=E_v+Z_v,\quad
+ H(Z_v)\le m(H(T)-\delta),\quad
+ \log F_v(E_v)\le ma_v.
+\]
+We invoke the lemma. Its proof in \src{A}{§§A3--A6} combines amplification on a square with a lift and a field trace.}
+{取 \src{A}{引理 A.5} 构造的特定 $H$。固定 $K$ 上的 $T\ne0$ 及由有限多个位组成的集合 $\Sigma$，后者含所有无穷处、$2$ 上方各处及 $T$ 不整的各处。若 $\delta>0$ 且 $\sum_{v\in\Sigma}n_v a_v<0$，则对一切充分大的 $m$，不可能在每个 $v\in\Sigma$ 都有如下定义在 $K$ 上的分解
+\[
+ T^{\otimes m}=E_v+Z_v,\quad
+ H(Z_v)\le m(H(T)-\delta),\quad
+ \log F_v(E_v)\le ma_v.
+\]
+这里引用该引理。\src{A}{§§A3--A6} 的证明结合了正方形上的放大、提升和域迹。}
+
+\Pair{Fix $S$ and $\lambda$. To permit ordinary sums in the same coordinates we enlarge the direct sum parameter temporarily to $b=w(S)+\lambda$. Following \src{A}{§A7}, define for $U\ne0$
+\[
+ \begin{aligned}
+ c_v(U)&=H(U)+\lambda\log F_v(U),\\
+ r_v(U)&=\inf_{U=\sum_i U_i}B_b\big((c_v(U_i))_i\big),\\
+ p_v(U)&=\inf_{n\ge1}n^{-1}r_v(U^{\otimes n}).
+ \end{aligned}
+\]
+The decompositions are finite, over $K$, and in the format of $U$. The triangle inequality gives $r_v(U)\ge\lambda\log F_v(U)$ since $H\ge0$ on nonzero tensors and $b\ge\lambda$. A single term gives $r_v(U)\le c_v(U)$. These bounds pass to $p_v$.}
+{固定 $S$ 和 $\lambda$。为了处理在同一坐标中相加的普通和，暂把直和参数放宽到 $b=w(S)+\lambda$。依照 \src{A}{§A7}，对 $U\ne0$ 定义
+\[
+ \begin{aligned}
+ c_v(U)&=H(U)+\lambda\log F_v(U),\\
+ r_v(U)&=\inf_{U=\sum_i U_i}B_b\big((c_v(U_i))_i\big),\\
+ p_v(U)&=\inf_{n\ge1}n^{-1}r_v(U^{\otimes n}).
+ \end{aligned}
+\]
+所取分解均为有限和，在 $K$ 上且各项与 $U$ 同型。由于非零张量的 $H\ge0$ 且 $b\ge\lambda$，三角不等式给出 $r_v(U)\ge\lambda\log F_v(U)$。单项分解给出 $r_v(U)\le c_v(U)$。这些界对 $p_v$ 也成立。}
+
+\Prop{A product bound for the envelope}{包络的乘积界}
+{For every $\Sigma$ as in the lemma, $\sum_{v\in\Sigma}n_v(p_v(T)-H(T))\ge0$.}
+{对引理中的任一 $\Sigma$，都有 $\sum_{v\in\Sigma}n_v(p_v(T)-H(T))\ge0$。}
+\Proof{Fix $\epsilon>0$. At each place take a power $n$ and a decomposition of $T^{\otimes n}$ whose $B_b$ value is at most $n(p_v(T)+\epsilon)$. Take $m$ arbitrarily large and divisible by every chosen $n$. Raise each decomposition to the power $m/n$, collecting words with the same multiplicities. If the original list has $r$ terms, there are at most $(m/n+1)^r$ groups.
+
+In a group of $M$ words each word $U$ has the same $c_v$. The group's sum costs at most $c_v(U)+b\log M$, by folding direct sum blocks and using the triangle inequality. This is bounded by $m(p_v(T)+\epsilon)$ because $M 2^{c_v(U)/b}$ is part of the exponential sum for the entire expansion.
+
+Suppose the asserted sum were negative. Choose $\epsilon$ so small that it stays negative after adding $4\epsilon$ to each difference. Collect groups with $H<m(H(T)-2\epsilon)$ in $Z_v$ and the rest in $E_v$. The polynomial number of groups contributes only $O(\log m)$ to either estimate. Thus for large $m$,
+\[
+ \begin{aligned}
+ H(Z_v)&\le m(H(T)-\epsilon),\\
+ \lambda\log F_v(E_v)&\le m(p_v(T)-H(T)+4\epsilon).
+ \end{aligned}
+\]
+The lemma with $\delta=\epsilon$ and $a_v=(p_v(T)-H(T)+4\epsilon)/\lambda$ rules this out.}
+{固定 $\epsilon>0$。在每一处各取一个幂次 $n$ 及 $T^{\otimes n}$ 的一个分解，使其 $B_b$ 值至多为 $n(p_v(T)+\epsilon)$。取任意大的 $m$，使它是所有已选 $n$ 的公倍数。将每个分解取 $m/n$ 次张量幂，再把各项出现次数相同的词合为一组。若原来有 $r$ 项，组数至多为 $(m/n+1)^r$。
+
+含 $M$ 个词的一组中，每个词 $U$ 的 $c_v$ 值相同。折叠直和的块并利用三角不等式，得该组之和的代价至多为 $c_v(U)+b\log M$。它不超过 $m(p_v(T)+\epsilon)$，因为 $M 2^{c_v(U)/b}$ 是整个展开式所对应指数和的一部分。
+
+假设命题中的和为负。取充分小的 $\epsilon$，使每个差加上 $4\epsilon$ 后加权和仍为负。把 $H<m(H(T)-2\epsilon)$ 的各组合并为 $Z_v$，其余的合并为 $E_v$。组数仅按多项式增长，故对两项估计都只增加 $O(\log m)$。于是当 $m$ 足够大时，
+\[
+ \begin{aligned}
+ H(Z_v)&\le m(H(T)-\epsilon),\\
+ \lambda\log F_v(E_v)&\le m(p_v(T)-H(T)+4\epsilon).
+ \end{aligned}
+\]
+取 $\delta=\epsilon$ 和 $a_v=(p_v(T)-H(T)+4\epsilon)/\lambda$ 即与引理矛盾。}
+
+\Pair{One still has to pass from an envelope to additive functionals. Two further inputs from \src{A}{Lems.~A.10--A.11} are essential. On a fixed set of sites the envelope is a pointwise maximum of suitable functions additive on tensor products. Moreover, each shared binary factor improves the global lower bound by $\lambda/2$. Parity constraints and an average over signs give the latter gain by reducing squared norms at infinity.}
+{还须把包络换成可加泛函。\src{A}{引理 A.10--A.11} 提供了另两项关键结果。在固定点集上，包络是一族适当的、对张量积可加的函数的逐点最大值。此外，每个共享二元指标因子都使全局下界提高 $\lambda/2$。后一项增益来自奇偶约束及符号平均，它们降低了无穷处的范数平方。}
+
+\Sketch{Here is the selection step for finitely many test tensors. A choice of one admissible function per place produces a vector of surpluses above the required lower bounds. For any nonnegative integer weights, maximize at the product of the tests raised to these powers, using a common finite set of places containing all those needed in the height lemma. Additivity gives a surplus vector with nonnegative weighted sum. Scaling and continuity extend this assertion to nonnegative real weights. If the compact convex hull of the surplus vectors missed the nonnegative orthant, strict separation would give a nonnegative weight vector contradicting this assertion. A convex combination therefore works for all the tests. Its coefficients are probabilities. Compactness, sharpness on shared labels and the direct sum argument complete the selection in \src{A}{§§A8--A9}.}
+{看有限多个测试张量的选取步骤。在每处各选一个容许函数，将各个测试超过所需下界的余量排成一个向量。给定非负整数权重，把测试张量各取相应次幂后相乘，在这一乘积上取到最大值，计算时统一选取一个有限的位集，包含各测试在高度引理中所需的所有位。由可加性，所得余量向量的加权和非负。利用缩放与连续性，结论扩展到非负实权重。若余量向量的紧凸包与非负正交象限不相交，严格分离便给出一个与此矛盾的非负权重向量。因此存在同时适用于各个测试的凸组合，其系数就是概率。\src{A}{§§A8--A9} 再用紧性、共享指标上的等号及直和论证完成选取。}
+
+\Sec{One law for all scales}{所有尺度共用一个分布}
+
+\Pair{For integral $T$, the corollary in §10.2 has eliminated the infinite-place functionals. Can we also eliminate the need to choose new laws every time we enlarge the field or change $\lambda$? Write $\mathbf x$ for the ordered list of leg positions.}
+{对于整张量 $T$，第 10.2 节的推论已消去了无穷处的泛函。每次扩大数域或改变 $\lambda$ 时，能否也省去重新选择分布这一步？下文以 $\mathbf x$ 表示按顺序列出的各条腿的位置。}
+
+\Thm{Simultaneous comparison}{同时比较}
+{There exist a geometric $H$ over $\overline{\Q}$ and, for each prime $p$, a Borel probability law on pairs $(v,P_1)$, with $v$ above $p$ on $\overline{\Q}$ and $P_1$ a local value of scale one there. On every number field $K$ the probability that $v$ restricts to $u\mid p$ is $n_u$. For each pair in the support,
+\[
+ P_\lambda(T;\mathbf x)=\lambda P_1(T;\mathbf x/\lambda)
+\]
+is a local functional of scale $\lambda$, varying continuously for $\lambda>0$. For every nonzero placed tensor $T$ with algebraic integer entries, simultaneously at every positive scale,
+\[
+ L_T(\lambda)=H(T)-P_\lambda(T)\ge0,\qquad
+ \sum_p\E_p L_T(\lambda)\le\lambda h_\infty(T).
+\]
+Here $\E_p$ averages the scale-one pair and $h_\infty$ uses any field of definition. This is \src{S}{Thm.~1.3}.}
+{存在 $\overline{\Q}$ 上的几何泛函 $H$，且对每个素数 $p$ 存在二元组 $(v,P_1)$ 的 Borel 概率分布，其中 $v$ 为 $\overline{\Q}$ 上位于 $p$ 上方的位，$P_1$ 为该处尺度为一的局部泛函。对任意数域 $K$，$v$ 限制到 $K$ 后为 $u\mid p$ 的概率为 $n_u$。对支集中的每个二元组，
+\[
+ P_\lambda(T;\mathbf x)=\lambda P_1(T;\mathbf x/\lambda)
+\]
+都是尺度为 $\lambda$ 的局部泛函，随 $\lambda>0$ 连续变化。对每个各项均为代数整数的非零带位置张量 $T$，以下结论在所有正尺度上同时成立
+\[
+ L_T(\lambda)=H(T)-P_\lambda(T)\ge0,\qquad
+ \sum_p\E_p L_T(\lambda)\le\lambda h_\infty(T).
+\]
+这里 $\E_p$ 对尺度为一的二元组求平均，计算 $h_\infty$ 可用任一包含所有系数的数域。这是 \src{S}{定理 1.3}。}
+
+\Sketch{At scale one over a totally imaginary $K$, sample $v\mid p$ with probabilities $n_v$, then sample the local functional at $v$. The corollary gives the bound. Along a tower exhausting $\overline{\Q}$ one needs compatible limits. On each fixed field, extracting a coordinate bounds values below and the coordinate expansion bounds them above. These bounds give compact intervals for each nonzero evaluation. The rules are closed under pointwise limits, and by the movement lemma rational positions suffice to distinguish functionals. Compactness of probability measures on compact metric spaces and diagonal extraction then give limiting laws for every prime. First pass to the limit over finitely many primes, then increase that finite set using nonnegativity. See \src{S}{§2.1} for the details of this passage.}
+{在一个全虚数域 $K$ 上，先令尺度为一，按概率 $n_v$ 抽取 $v\mid p$，再从该处抽取局部泛函。前述推论给出所需界。沿着并集为 $\overline{\Q}$ 的数域塔，需要取相容的极限。在每个固定数域上，抽取坐标给出下界，按坐标展开给出上界，从而每个非零张量的取值都落在一个紧区间内。各条规则在逐点极限下封闭，而根据移动引理，仅用有理坐标的位置就能区分泛函。利用紧度量空间上概率测度的紧性和对角选取，即可对每个素数得到极限分布。先对有限多个素数取极限，再利用非负性扩大这个有限集。极限步骤详见 \src{S}{§2.1}。}
+
+\Prop{Rescaling}{尺度变换}
+{The scale-one conclusion for all placements implies the full statement at every $\lambda>0$ on the same probability spaces.}
+{若尺度为一的结论对所有位置配置成立，则同一批概率空间给出每个 $\lambda>0$ 的完整结论。}
+\Proof{Scalar values scale correctly and integral maps remain integral. Since $w(S/\lambda)=w(S)/\lambda$ and $\lambda B_{b/\lambda}(a_j)=B_b(\lambda a_j)$, the direct sum rule persists, even for $b=0$. Continuity follows by moving one leg at a time. Homogeneity of $H$ gives
+\[
+ L_T(\lambda;\mathbf x)=\lambda L_T(1;\mathbf x/\lambda).
+\]
+Now $h_\infty(T)$ is independent of the placement.}
+{标量值按所需比例变化，整映射仍是整映射。由于 $w(S/\lambda)=w(S)/\lambda$ 且 $\lambda B_{b/\lambda}(a_j)=B_b(\lambda a_j)$，直和公式保持成立，包括 $b=0$ 的情形。逐条移动各条腿就得到连续性。由 $H$ 的齐次性，
+\[
+ L_T(\lambda;\mathbf x)=\lambda L_T(1;\mathbf x/\lambda).
+\]
+最后只须注意 $h_\infty(T)$ 与位置无关。}
+
+\Pair{A useful consequence concerns two nonzero integral tensors $T,U$. Write $\Delta V=V(U)-V(T)$. On the same sample $\Delta P_\lambda-\Delta H=L_T-L_U$, whence
+\[
+ \sum_p\E_p|\Delta P_\lambda-\Delta H|
+ \le\lambda\big(h_\infty(T)+h_\infty(U)\big).
+\]
+This controls an absolute difference before averaging. Choosing an unrelated functional for each tensor would lose the interpretation as the increment of a single functional.}
+{对两个非零整张量 $T,U$，记 $\Delta V=V(U)-V(T)$。在同一样本上有 $\Delta P_\lambda-\Delta H=L_T-L_U$，因而
+\[
+ \sum_p\E_p|\Delta P_\lambda-\Delta H|
+ \le\lambda\big(h_\infty(T)+h_\infty(U)\big).
+\]
+此处先取差的绝对值，再求平均。如果对两个张量分开选取互不相干的泛函，所求的差就失去了同一个泛函的增量这一意义。}
+
+\Sec{First-order loss and matrices}{一阶损失与矩阵}
+
+\Prop{The small-scale limit}{小尺度极限}
+{For $T$ as in simultaneous comparison the function $L_T$ is concave and nondecreasing for each sample in the support. Its first-order loss satisfies
+\[
+ D_T=\lim_{\lambda\downarrow0}\frac{L_T(\lambda)}{\lambda}\in[0,+\infty],
+ \qquad \sum_p\E_p D_T\le h_\infty(T).
+\]
+In particular, for fixed $T$ it is finite almost surely at each prime. See \src{S}{Cor.~2.2}.}
+{对同时比较定理中的张量 $T$，支集中每个样本对应的 $L_T$ 都是非减凹函数。其一阶损失满足
+\[
+ D_T=\lim_{\lambda\downarrow0}\frac{L_T(\lambda)}{\lambda}\in[0,+\infty],
+ \qquad \sum_p\E_p D_T\le h_\infty(T).
+\]
+特别地，对固定的 $T$，在每一个素数处它都几乎处处有限。见 \src{S}{推论 2.2}。}
+\Proof{We use joint convexity of $P_1(T;\mathbf x)$ in all positions, a separate theorem proved by exterior algebra in \src{S}{Lem.~2.1}. If $\lambda=t\lambda_1+(1-t)\lambda_2$ with $0<t<1$, then $\mathbf x/\lambda$ is the average of $\mathbf x/\lambda_i$ with weights $t\lambda_1/\lambda$ and $(1-t)\lambda_2/\lambda$. Multiply the convexity inequality by $\lambda$ to see that $P_\lambda$ is convex in $\lambda$.
+
+Consequently $L_T$ is concave. Any negative chord slope would force negative values eventually, impossible here. For $0<u<v$, use concavity between $\epsilon$ and $v$ with $0<\epsilon<u$ and drop the nonnegative contribution at $\epsilon$. Letting $\epsilon$ tend to zero gives $L_T(u)/u\ge L_T(v)/v$. Divide the simultaneous bound by $\lambda$ and apply monotone convergence to the expectations and the prime sum.}
+{我们引用 \src{S}{引理 2.1} 用外代数证明的另一结果，即 $P_1(T;\mathbf x)$ 对所有位置联合凸。若 $\lambda=t\lambda_1+(1-t)\lambda_2$，其中 $0<t<1$，则 $\mathbf x/\lambda$ 是 $\mathbf x/\lambda_i$ 按权重 $t\lambda_1/\lambda$ 和 $(1-t)\lambda_2/\lambda$ 的加权平均。将凸性不等式乘以 $\lambda$，就得到 $P_\lambda$ 关于 $\lambda$ 凸。
+
+因此 $L_T$ 是凹函数。若有一条弦斜率为负，函数最终就会取负值，这是不可能的。对 $0<u<v$，取 $0<\epsilon<u$，在 $\epsilon$ 与 $v$ 之间利用凹性，舍去 $\epsilon$ 处的非负贡献。令 $\epsilon$ 趋于零即得 $L_T(u)/u\ge L_T(v)/v$。再将同时比较界除以 $\lambda$，对期望及素数求和应用单调收敛定理即可。}
+
+\Pair{For matrices we can prove a sharper bound by elementary means. Recall the Smith normal form theorem. Integer row and column operations invertible over $\Z$ turn an integer matrix of rank $q$ into a rectangular diagonal with positive entries $d_1\mid\cdots\mid d_q$ and zeros elsewhere. The Euclidean algorithm constructs these entries by reducing a pivot until it divides every entry, clearing its row and column, and repeating on the remaining block.}
+{对矩阵，可以用初等方法得到更强的界。回忆 Smith 标准形定理。对秩为 $q$ 的整数矩阵，施行在 $\Z$ 上可逆的整行、列变换，可化为矩形对角阵，非零项为 $d_1\mid\cdots\mid d_q$，均为正数。可用辗转相除法不断减小主元，直到它整除所有元素，再消去其所在行列的其余元素，对剩下的块重复此过程。}
+
+\Thm{A matrix estimate}{矩阵估计}
+{Place the indices of a nonzero integer matrix $M$ one unit apart. For $\lambda>0$ the loss at $p$ is deterministic and
+\[
+ \sum_p \underbrace{\log\frac{q}{\sum_{j=1}^q |d_j|_p^\lambda}}_{L_{M,p}(\lambda)}
+ \le \frac{\lambda}{q}\log\prod_{j=1}^q d_j
+ \le \lambda\log\frac{\norm{M}_{\rm F}}{\sqrt q}.
+\]}
+{把非零整数矩阵 $M$ 的两个指标放在相距一单位的两点。对于 $\lambda>0$，在 $p$ 处的损失不依赖抽样，且
+\[
+ \sum_p \underbrace{\log\frac{q}{\sum_{j=1}^q |d_j|_p^\lambda}}_{L_{M,p}(\lambda)}
+ \le \frac{\lambda}{q}\log\prod_{j=1}^q d_j
+ \le \lambda\log\frac{\norm{M}_{\rm F}}{\sqrt q}.
+\]}
+\Proof{Smith operations preserve finite values, and zero padding can be removed or restored by integral maps. Hence the direct sum rule gives the indicated loss since $H(M)=\log q$. The arithmetic mean of $|d_j|_p^\lambda$ is at least its geometric mean. Taking negative logarithms and summing gives the first bound.
+
+Let $s_1,\ldots,s_q$ be the positive singular values. Every $q$-rowed square minor is divisible by $\prod_j d_j$, by Smith form and Cauchy--Binet. At least one is nonzero. The sum of the squares of these minors is $\prod_j s_j^2$ by Cauchy--Binet applied to the Gram matrix and summation over column sets. Thus
+\[
+ \Big(\prod_j d_j\Big)^{2/q}\le\Big(\prod_j s_j^2\Big)^{1/q}
+ \le\frac1q\sum_j s_j^2=\frac{\norm{M}_{\rm F}^2}{q}.
+\]
+Take logarithms to conclude.}
+{Smith 变换保持有限处的值，补零也可以用整映射去掉或恢复。由于 $H(M)=\log q$，直和公式即给出所写的损失。$|d_j|_p^\lambda$ 的算术平均值不小于几何平均值。取负对数后再求和，便得到第一重界。
+
+设 $s_1,\ldots,s_q$ 为正奇异值。由 Smith 标准形与 Cauchy--Binet 公式，所有 $q$ 阶子式均可被 $\prod_j d_j$ 整除，且至少有一个非零。对 Gram 矩阵应用 Cauchy--Binet 公式再对各列集求和，可知这些子式的平方和等于 $\prod_j s_j^2$。于是
+\[
+ \Big(\prod_j d_j\Big)^{2/q}\le\Big(\prod_j s_j^2\Big)^{1/q}
+ \le\frac1q\sum_j s_j^2=\frac{\norm{M}_{\rm F}^2}{q}.
+\]
+取对数便得到结论。}
+
+\Ex{A nondiagonal test}{非对角算例}
+{Take $M=\left(\begin{smallmatrix}2&1\\0&3\end{smallmatrix}\right)$. Its entries have gcd one and its determinant is six, so $(d_1,d_2)=(1,6)$. At scale one, the losses at $2$ and $3$ add up to $\log(4/3)+\log(3/2)=1$. The two bounds are $\frac12\log 6$ and $\frac12\log 7$. Differentiating at zero gives
+\[
+ D_{M,p}=\frac{\log p}{q}\sum_{j=1}^q\operatorname{ord}_p(d_j)
+\]
+for any such matrix. Thus the first bound is exact to first order.}
+{取 $M=\left(\begin{smallmatrix}2&1\\0&3\end{smallmatrix}\right)$。所有元素的最大公因数为一，行列式为六，故 $(d_1,d_2)=(1,6)$。在尺度为一时，$2$ 和 $3$ 处的损失之和为 $\log(4/3)+\log(3/2)=1$。两重界分别为 $\frac12\log 6$ 和 $\frac12\log 7$。在零处求导，对任意这样的矩阵均得
+\[
+ D_{M,p}=\frac{\log p}{q}\sum_{j=1}^q\operatorname{ord}_p(d_j).
+\]
+因此第一重界在一阶上是精确的。}
+
+\Sec{Exercises}{练习}
+
+\Prob{Prove directly that $G_v(cT)=G_v(T)$ for $c\in K^\times$. How does $L_v$ change when both $T$ and $cT$ are integral?}
+{对 $c\in K^\times$ 直接证明 $G_v(cT)=G_v(T)$。若 $T$ 与 $cT$ 均整，$L_v$ 如何变化？}
+
+\Prob{For the triangle with coefficients $2,3,6$, compute the total first-order loss and the limit of the total loss as $\lambda\to\infty$.}
+{对系数为 $2,3,6$ 的三角形，计算一阶损失总和及 $\lambda\to\infty$ 时损失总和的极限。}
+
+\Prob{Given a nonzero integral matrix $M$ over $\Z$ of rank $q$, show that $\prod_p p^{q-\rk(M\bmod p)}\le (\norm{M}_{\rm F}/\sqrt q)^q$. Give an equality case in every rank.}
+{设 $M$ 为秩为 $q$ 的非零整数矩阵，证明 $\prod_p p^{q-\rk(M\bmod p)}\le (\norm{M}_{\rm F}/\sqrt q)^q$。对每个秩给出取等号的例子。}
+
+\Prob{Let $T$ be a nonzero tensor of algebraic integers. Show that for $a>0$ the sum over primes of $\Pr_p(L_T(\lambda)\ge a)$ is at most $\lambda h_\infty(T)/a$. What can one conclude about a sequence of samples, one per prime, drawn under any joint law with the given marginals?}
+{设 $T$ 为非零代数整数张量。证明对 $a>0$，$\Pr_p(L_T(\lambda)\ge a)$ 对所有素数的和至多为 $\lambda h_\infty(T)/a$。若在每个素数处抽取一个样本，所用联合分布具有给定的边缘分布，能对所得样本序列作何断言？}
